@@ -1,0 +1,58 @@
+import { LaminationOption } from "../types";
+
+export const LAMINATION_OPTIONS: LaminationOption[] = [
+  {
+    id: "none",
+    name: "No Lamination",
+    thickness: "0 Micron",
+    finish: "Glossy",
+    price: 0,
+    description: "Plain printed paper without protective film layer",
+    recommendedFor: "Temporary notes, rough drafts & short-term prints",
+  },
+  {
+    id: "id_80_micron",
+    name: "ID Card / Pocket Pouch",
+    thickness: "80 Micron",
+    finish: "Glossy",
+    price: 10,
+    description: "Compact 80-micron glossy pouch seal for driving license, voter slips, student ID & visiting cards",
+    recommendedFor: "Pocket ID cards, tags, bus passes & visiting cards",
+  },
+  {
+    id: "a4_125_glossy",
+    name: "A4 Standard Glossy Thermal",
+    thickness: "125 Micron",
+    finish: "Glossy",
+    price: 15,
+    description: "Crystal-clear high-gloss thermal pouch. 100% moisture-proof, spill-resistant & UV-protected",
+    recommendedFor: "Govt certificates, mark sheets, Bhoomi RTC, Aadhaar prints & shop menus",
+  },
+  {
+    id: "a4_150_matte",
+    name: "A4 Premium Velvet Matte (Anti-Glare)",
+    thickness: "150 Micron",
+    finish: "Matte",
+    price: 25,
+    description: "Non-reflective luxury matte finish. Smudge & fingerprint resistant, ideal for photography & premium diplomas",
+    recommendedFor: "Portfolios, diplomas, awards, art prints & executive resumes",
+  },
+  {
+    id: "a3_250_rigid",
+    name: "A3 / A4 Heavy Duty Rigid Thermal",
+    thickness: "250 Micron",
+    finish: "Rigid",
+    price: 35,
+    description: "Ultra-thick, rigid plastic lamination. Unbendable, heavy duty waterproof shield for blueprints & land maps",
+    recommendedFor: "Land deed maps, engineering blueprints, outdoor notices & restaurant menus",
+  },
+  {
+    id: "pvc_heat_fusion",
+    name: "CR80 PVC Smart Card Heat Fusion",
+    thickness: "760 Micron (30 Mil)",
+    finish: "Heat Seal",
+    price: 30,
+    description: "ISO/IEC 7810 ID-1 standard PVC thermal fusion with dual-sided protective overlay film",
+    recommendedFor: "Permanent Aadhaar PVC cards, PAN cards, Ayushman Bharat & Employee Badges",
+  },
+];

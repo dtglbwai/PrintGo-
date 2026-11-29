@@ -1,0 +1,6 @@
+{
+  "name": "ePOG - Print on Go",
+  "description": "ePOG Print on Go - Instant Self-Service Cloud Printing, Kiosk Release Code Engine, QR Counter Spooling, Retail DTP & Xerox SaaS Platform.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
