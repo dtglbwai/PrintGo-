@@ -7,7 +7,8 @@ import {
 import { PrintQR } from "./PrintQR";
 import { EpogLogo } from "./EpogLogo";
 import confetti from "canvas-confetti";
-import { MessageSquare, Download, Volume2 } from "lucide-react";
+import { MessageSquare, Download, Volume2, Trash2 } from "lucide-react";
+import { holdFileInCache, purgeCachedFile, recordMinimalPrintLog } from "../utils/epogCacheMemory";
 
 export interface HeroProps {
   onSpoolJobToApp?: (job: any) => void;
@@ -22,11 +23,21 @@ export const Hero: React.FC<HeroProps> = ({
 }) => {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
 
-  // Step 1: Upload state
-  const [fileName, setFileName] = useState("Annual_Project_Report_Final.pdf");
-  const [fileSize, setFileSize] = useState("2.4 MB");
-  const [totalPages, setTotalPages] = useState(8);
+  // Step 1: Multiple Documents Upload state
+  const [batchFiles, setBatchFiles] = useState<
+    { id: string; name: string; size: string; pages: number; cacheId?: string }[]
+  >([
+    { id: "hero-init-1", name: "Annual_Project_Report_Final.pdf", size: "2.4 MB", pages: 8 },
+  ]);
+  const [customerMobile, setCustomerMobile] = useState("9876543210");
   const [showMobileUploadQR, setShowMobileUploadQR] = useState(false);
+
+  const fileName =
+    batchFiles.length <= 1
+      ? batchFiles[0]?.name || "No document"
+      : `${batchFiles[0].name} (+${batchFiles.length - 1} more)`;
+  const fileSize = `${batchFiles.length} file${batchFiles.length !== 1 ? "s" : ""}`;
+  const totalPages = batchFiles.reduce((sum, f) => sum + f.pages, 0);
 
   // Step 2: Print options state
   const [copies, setCopies] = useState(1);
@@ -46,16 +57,47 @@ export const Hero: React.FC<HeroProps> = ({
   // Calculate live price
   const pricePerPage = colorMode === "color" ? 7 : sides === "double" ? 1.5 : 2;
   const laminationCost = lamination ? totalPages * 15 : 0;
-  const totalAmount = Math.max(5, Math.round(totalPages * copies * pricePerPage + laminationCost));
+  const totalAmount = totalPages > 0 ? Math.max(5, Math.round(totalPages * copies * pricePerPage + laminationCost)) : 0;
 
-  const handleUploadSimulate = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      const file = e.target.files[0];
-      setFileName(file.name);
-      setFileSize(`${(file.size / (1024 * 1024)).toFixed(1)} MB`);
-      setTotalPages(Math.floor(Math.random() * 10) + 1);
-      setStep(2);
+  const handleUploadSimulate = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+    const uploaded: { id: string; name: string; size: string; pages: number; cacheId?: string }[] = [];
+    for (const file of Array.from(files) as File[]) {
+      const isImage = /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name);
+      const pages = isImage ? 1 : Math.floor(Math.random() * 10) + 1;
+      const cached = await holdFileInCache(file, { ttlSeconds: 300 });
+      uploaded.push({
+        id: `HERO-${Date.now().toString(36)}-${Math.floor(100 + Math.random() * 900)}`,
+        name: file.name,
+        size: `${Math.max(0.1, file.size / (1024 * 1024)).toFixed(1)} MB`,
+        pages,
+        cacheId: cached.cacheId,
+      });
     }
+    setBatchFiles(uploaded);
+    setStep(2);
+    e.target.value = "";
+  };
+
+  const handleAppendMoreFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+    const extra: { id: string; name: string; size: string; pages: number; cacheId?: string }[] = [];
+    for (const file of Array.from(files) as File[]) {
+      const isImage = /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name);
+      const pages = isImage ? 1 : Math.floor(Math.random() * 10) + 1;
+      const cached = await holdFileInCache(file, { ttlSeconds: 300 });
+      extra.push({
+        id: `HERO-${Date.now().toString(36)}-${Math.floor(100 + Math.random() * 900)}`,
+        name: file.name,
+        size: `${Math.max(0.1, file.size / (1024 * 1024)).toFixed(1)} MB`,
+        pages,
+        cacheId: cached.cacheId,
+      });
+    }
+    setBatchFiles((prev) => [...prev, ...extra]);
+    e.target.value = "";
   };
 
   const handleProceedToPay = () => {
@@ -67,6 +109,17 @@ export const Hero: React.FC<HeroProps> = ({
     setPinCode(generatedPin);
     setStep(4);
     confetti({ particleCount: 70, spread: 80, origin: { y: 0.6 } });
+
+    const totalPrints = totalPages * copies;
+    recordMinimalPrintLog({
+      mobileNumber: customerMobile,
+      bwPrints: colorMode === "bw" ? totalPrints : 0,
+      colorPrints: colorMode === "color" ? totalPrints : 0,
+      paperSize,
+    });
+    batchFiles.forEach((f) => {
+      if (f.cacheId) purgeCachedFile(f.cacheId);
+    });
 
     if (onSpoolJobToApp) {
       onSpoolJobToApp({
@@ -169,21 +222,22 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="border-2 border-dashed border-cyan-400/50 hover:border-cyan-400 bg-cyan-500/5 hover:bg-cyan-500/10 rounded-2xl p-8 text-center transition-all cursor-pointer relative group">
                 <input
                   type="file"
+                  multiple
                   onChange={handleUploadSimulate}
                   className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10"
-                  accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
+                  accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp"
                 />
                 <div className="w-14 h-14 rounded-2xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                   <Upload size={28} />
                 </div>
                 <h3 className="text-base font-bold text-white font-sans">
-                  Drop your PDF, Word document, or image here
+                  Drop multiple PDFs, Word documents, or images here
                 </h3>
                 <p className="text-xs text-gray-400 mt-1">
-                  Supports PDF, DOCX, JPG, PNG up to 100MB • Auto page count calculation
+                  Supports batch upload (PDF, DOCX, JPG, PNG) held in temporary cache • Auto page count calculation
                 </p>
                 <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-400 text-slate-950 font-black text-xs shadow-md">
-                  <span>Select File from Phone / PC</span>
+                  <span>Select Files from Phone / PC</span>
                   <ArrowRight size={14} />
                 </div>
               </div>
@@ -237,22 +291,23 @@ export const Hero: React.FC<HeroProps> = ({
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => {
-                      setFileName("College_Thesis_Final_Report.pdf");
-                      setFileSize("3.2 MB");
-                      setTotalPages(12);
+                      setBatchFiles([
+                        { id: "hero-s1", name: "College_Thesis_Final_Report.pdf", size: "3.2 MB", pages: 12 },
+                        { id: "hero-s2", name: "Aadhaar_PVC_SmartCard.pdf", size: "820 KB", pages: 1 },
+                      ]);
                       setStep(2);
                     }}
                     className="px-3 py-1.5 rounded-xl bg-[#131c44] hover:bg-[#1a265c] text-cyan-300 font-bold border border-[#232d5c] text-xs flex items-center gap-1.5"
                   >
                     <FileText size={13} />
-                    <span>Thesis (12 Pgs)</span>
+                    <span>Sample Batch (2 Docs · 13 Pgs)</span>
                   </button>
 
                   <button
                     onClick={() => {
-                      setFileName("Aadhaar_PVC_SmartCard.pdf");
-                      setFileSize("820 KB");
-                      setTotalPages(1);
+                      setBatchFiles([
+                        { id: "hero-s3", name: "Aadhaar_PVC_SmartCard.pdf", size: "820 KB", pages: 1 },
+                      ]);
                       setStep(2);
                     }}
                     className="px-3 py-1.5 rounded-xl bg-[#131c44] hover:bg-[#1a265c] text-amber-300 font-bold border border-[#232d5c] text-xs flex items-center gap-1.5"
@@ -268,23 +323,75 @@ export const Hero: React.FC<HeroProps> = ({
           {/* STEP 2: PRINT OPTIONS CONFIGURATOR */}
           {step === 2 && (
             <div className="space-y-5">
-              <div className="bg-[#11193d] border border-[#232d5c] rounded-2xl p-4 flex items-center justify-between flex-wrap gap-2">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold">
-                    <FileText size={20} />
+              <div className="bg-[#11193d] border border-[#232d5c] rounded-2xl p-4 space-y-3">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold">
+                      <FileText size={20} />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-white truncate max-w-xs">{fileName}</div>
+                      <div className="text-[11px] text-gray-400 font-mono">{fileSize} • {totalPages} Total Pages Detected</div>
+                    </div>
                   </div>
-                  <div>
-                    <div className="text-xs font-bold text-white truncate max-w-xs">{fileName}</div>
-                    <div className="text-[11px] text-gray-400 font-mono">{fileSize} • {totalPages} Pages Detected</div>
+
+                  <div className="flex items-center gap-3">
+                    <label className="text-xs text-emerald-300 hover:underline font-bold cursor-pointer">
+                      <input
+                        type="file"
+                        multiple
+                        onChange={handleAppendMoreFiles}
+                        accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp"
+                        className="hidden"
+                      />
+                      + Add More Files
+                    </label>
+                    <button
+                      onClick={() => setStep(1)}
+                      className="text-xs text-cyan-300 hover:underline font-bold"
+                    >
+                      Replace Batch
+                    </button>
                   </div>
                 </div>
 
-                <button
-                  onClick={() => setStep(1)}
-                  className="text-xs text-cyan-300 hover:underline font-bold"
-                >
-                  Change File
-                </button>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {batchFiles.map((f) => (
+                    <div
+                      key={f.id}
+                      className="bg-[#080d26] border border-[#1d2858] rounded-xl px-3 py-2 flex items-center justify-between text-xs gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-semibold text-white truncate">{f.name}</div>
+                        <div className="text-[10px] font-mono text-gray-400">{f.size} · {f.pages} pg</div>
+                      </div>
+                      {batchFiles.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (f.cacheId) purgeCachedFile(f.cacheId);
+                            setBatchFiles((prev) => prev.filter((item) => item.id !== f.id));
+                          }}
+                          className="p-1 text-rose-300 hover:text-rose-200 shrink-0"
+                          title="Remove document"
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-2 border-t border-[#1c2854] flex items-center justify-between gap-3 text-xs flex-wrap">
+                  <label className="text-gray-400">Customer Mobile (Print Log Only):</label>
+                  <input
+                    type="tel"
+                    value={customerMobile}
+                    onChange={(e) => setCustomerMobile(e.target.value)}
+                    placeholder="10-digit mobile number"
+                    className="bg-[#080d26] border border-[#232d5c] rounded-lg px-3 py-1.5 text-white font-mono text-xs w-44 focus:outline-none focus:border-cyan-400"
+                  />
+                </div>
               </div>
 
               {/* OPTIONS GRID */}

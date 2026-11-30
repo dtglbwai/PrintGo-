@@ -9,7 +9,7 @@ import {
 import confetti from "canvas-confetti";
 import { EpogLogo } from "./EpogLogo";
 import { playIndianLanguageVoiceAnnouncement } from "../data/languages";
-import { recordMinimalPrintLog } from "../utils/epogCacheMemory";
+import { holdFileInCache, purgeCachedFile, recordMinimalPrintLog } from "../utils/epogCacheMemory";
 
 // ---------------------------------------------------------------------------
 // Design Tokens & Color Palette
@@ -164,12 +164,22 @@ export function EpogQRPrintSuite({
     },
   ]);
 
-  // Customer Scan & Print Wizard State
-  const [uploadedFile, setUploadedFile] = useState<{
+  // Customer Scan & Print Wizard State (Multiple Documents Batch)
+  const [uploadedFiles, setUploadedFiles] = useState<{
+    id: string;
     name: string;
     size: string;
     pages: number;
-  } | null>(SAMPLE_DOCS[0]);
+    cacheId?: string;
+  }[]>([{ id: "qsp-init-1", name: SAMPLE_DOCS[0].name, size: SAMPLE_DOCS[0].size, pages: SAMPLE_DOCS[0].pages }]);
+  const [customerPhoneInput, setCustomerPhoneInput] = useState("9876543210");
+  const uploadedFile = uploadedFiles.length > 0
+    ? {
+        name: uploadedFiles.length === 1 ? uploadedFiles[0].name : `${uploadedFiles[0].name} (+${uploadedFiles.length - 1} more)`,
+        size: `${uploadedFiles.length} file${uploadedFiles.length !== 1 ? "s" : ""}`,
+        pages: uploadedFiles.reduce((sum, f) => sum + f.pages, 0),
+      }
+    : null;
   const [colorMode, setColorMode] = useState<"bw" | "color">("bw");
   const [sides, setSides] = useState<"single" | "double">("double");
   const [pageSelectionType, setPageSelectionType] = useState<"all" | "custom" | "odd" | "even">("all");
@@ -309,7 +319,7 @@ export function EpogQRPrintSuite({
       const newJob: EpogQRPrintJob = {
         id: `QSP-${Math.floor(1000 + Math.random() * 9000)}`,
         customerName: "Mobile User (Tabletop QR)",
-        phone: "+91 98XXX X" + Math.floor(1000 + Math.random() * 9000),
+        phone: customerPhoneInput.trim() || "+91 98XXX X" + Math.floor(1000 + Math.random() * 9000),
         fileName: uploadedFile?.name || "Document.pdf",
         fileSize: uploadedFile?.size || "1.2 MB",
         totalPages: uploadedFile?.pages || 1,
@@ -354,6 +364,9 @@ export function EpogQRPrintSuite({
           bwPrints: colorMode === "bw" ? pagesToPrint * copies : 0,
           colorPrints: colorMode === "color" ? pagesToPrint * copies : 0,
           paperSize,
+        });
+        uploadedFiles.forEach((f) => {
+          if (f.cacheId) purgeCachedFile(f.cacheId);
         });
         setJobs((prev) =>
           prev.map((j) =>
@@ -601,52 +614,130 @@ export function EpogQRPrintSuite({
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Left 2 Cols: File Upload & Print Settings */}
                 <div className="lg:col-span-2 space-y-5">
-                  {/* Document Uploader Area */}
-                  <div className="bg-[#0c1230] border-2 border-dashed border-[#2a3875] hover:border-cyan-400/60 rounded-2xl p-5 text-center transition-all">
-                    <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto mb-3 text-cyan-400">
-                      <FileText size={24} />
-                    </div>
-                    <div className="font-bold text-sm text-white mb-1">
-                      Drag & Drop your Document here or Tap to Upload
-                    </div>
-                    <p className="text-xs text-gray-400 mb-3">
-                      Supports PDF, Word (.docx), PPT, Excel, JPG, PNG & Scanned ID Cards (Max 50MB)
-                    </p>
+                  {/* Document Uploader Area (Multiple Files + Temp Cache) */}
+                  <div className="bg-[#0c1230] border-2 border-dashed border-[#2a3875] hover:border-cyan-400/60 rounded-2xl p-5 text-center transition-all space-y-3">
+                    <label className="block cursor-pointer">
+                      <input
+                        type="file"
+                        multiple
+                        accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.webp"
+                        onChange={async (e) => {
+                          const files = e.target.files;
+                          if (!files || files.length === 0) return;
+                          const added: { id: string; name: string; size: string; pages: number; cacheId?: string }[] = [];
+                          for (const file of Array.from(files) as File[]) {
+                            const isImg = /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name);
+                            const pages = isImg ? 1 : Math.floor(Math.random() * 7) + 2;
+                            const cached = await holdFileInCache(file, { ttlSeconds: 300 });
+                            added.push({
+                              id: `QSPDOC-${Date.now().toString(36)}-${Math.floor(100 + Math.random() * 900)}`,
+                              name: file.name,
+                              size: `${Math.max(0.1, file.size / (1024 * 1024)).toFixed(1)} MB`,
+                              pages,
+                              cacheId: cached.cacheId,
+                            });
+                          }
+                          setUploadedFiles((prev) => [...prev, ...added]);
+                          e.target.value = "";
+                        }}
+                        className="hidden"
+                      />
+                      <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto mb-3 text-cyan-400">
+                        <FileText size={24} />
+                      </div>
+                      <div className="font-bold text-sm text-white mb-1">
+                        Tap to Select Multiple Documents, PDFs, or Images
+                      </div>
+                      <p className="text-xs text-gray-400 mb-2">
+                        Supports batch upload (PDF, DOCX, PPT, Excel, JPG, PNG) held temporarily in volatile RAM cache
+                      </p>
+                    </label>
 
-                    {/* Quick Demo Document Loader Chips */}
-                    <div className="flex items-center justify-center gap-2 flex-wrap mb-3">
-                      <span className="text-[10px] text-gray-400 font-mono">QUICK TEST SAMPLES:</span>
-                      {SAMPLE_DOCS.map((doc, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => setUploadedFile(doc)}
-                          className={`text-[10px] font-semibold px-2.5 py-1 rounded-lg border transition-all ${
-                            uploadedFile?.name === doc.name
-                              ? "bg-cyan-500 text-slate-950 border-cyan-400 font-bold"
-                              : "bg-[#161f4a] text-gray-300 border-[#232d5c] hover:border-cyan-500/40"
-                          }`}
-                        >
-                          📄 {doc.name.split(".")[0].substring(0, 15)}... ({doc.pages}p)
-                        </button>
-                      ))}
+                    <div className="flex items-center justify-center gap-2 text-xs">
+                      <span className="text-gray-400">Customer Mobile:</span>
+                      <input
+                        type="tel"
+                        value={customerPhoneInput}
+                        onChange={(e) => setCustomerPhoneInput(e.target.value)}
+                        placeholder="10-digit mobile"
+                        className="bg-[#111a3d] border border-[#232d5c] rounded-lg px-2.5 py-1 text-white font-mono text-xs w-40 focus:outline-none focus:border-cyan-400"
+                      />
                     </div>
 
-                    {uploadedFile && (
-                      <div className="bg-[#111a3d] border border-cyan-500/40 rounded-xl p-3 flex items-center justify-between text-left mt-2">
-                        <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold text-xs">
-                            PDF
-                          </div>
-                          <div>
-                            <div className="text-xs font-bold text-white">{uploadedFile.name}</div>
-                            <div className="text-[11px] text-gray-400 font-mono">
-                              {uploadedFile.size} • {uploadedFile.pages} Total Pages Detected
+                    {/* Quick Demo Document Loader Chips (Multi-select) */}
+                    <div className="flex items-center justify-center gap-2 flex-wrap">
+                      <span className="text-[10px] text-gray-400 font-mono">ADD / TOGGLE SAMPLES:</span>
+                      {SAMPLE_DOCS.map((doc, idx) => {
+                        const isChosen = uploadedFiles.some((f) => f.name === doc.name);
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => {
+                              setUploadedFiles((prev) => {
+                                const exists = prev.some((f) => f.name === doc.name);
+                                if (exists && prev.length > 1) {
+                                  const target = prev.find((f) => f.name === doc.name);
+                                  if (target?.cacheId) purgeCachedFile(target.cacheId);
+                                  return prev.filter((f) => f.name !== doc.name);
+                                }
+                                if (!exists) {
+                                  return [...prev, { id: `qsp-s-${idx}-${Date.now()}`, name: doc.name, size: doc.size, pages: doc.pages }];
+                                }
+                                return prev;
+                              });
+                            }}
+                            className={`text-[10px] font-semibold px-2.5 py-1 rounded-lg border transition-all ${
+                              isChosen
+                                ? "bg-cyan-500 text-slate-950 border-cyan-400 font-bold"
+                                : "bg-[#161f4a] text-gray-300 border-[#232d5c] hover:border-cyan-500/40"
+                            }`}
+                          >
+                            {doc.name.split(".")[0].substring(0, 15)} ({doc.pages}p)
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {uploadedFiles.length > 0 && (
+                      <div className="space-y-1.5 text-left mt-2">
+                        <div className="flex items-center justify-between text-[11px] text-gray-400 font-mono px-1">
+                          <span>Queued Documents ({uploadedFiles.length})</span>
+                          <span className="text-cyan-300 font-bold">{uploadedFile?.pages} Total Pages</span>
+                        </div>
+                        {uploadedFiles.map((doc) => (
+                          <div key={doc.id} className="bg-[#111a3d] border border-cyan-500/40 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <div className="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold text-[10px] shrink-0">
+                                DOC
+                              </div>
+                              <div className="min-w-0">
+                                <div className="text-xs font-bold text-white truncate">{doc.name}</div>
+                                <div className="text-[11px] text-gray-400 font-mono">
+                                  {doc.size} • {doc.pages} Pages
+                                </div>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2 shrink-0">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">
+                                READY
+                              </span>
+                              {uploadedFiles.length > 1 && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (doc.cacheId) purgeCachedFile(doc.cacheId);
+                                    setUploadedFiles((prev) => prev.filter((f) => f.id !== doc.id));
+                                  }}
+                                  className="p-1 rounded hover:bg-rose-500/20 text-rose-300"
+                                  title="Remove document"
+                                >
+                                  <Trash2 size={13} />
+                                </button>
+                              )}
                             </div>
                           </div>
-                        </div>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                          READY
-                        </span>
+                        ))}
                       </div>
                     )}
                   </div>
@@ -1122,7 +1213,14 @@ export function EpogQRPrintSuite({
                       <button
                         onClick={() => {
                           setActiveCustomerStep("configure");
-                          setUploadedFile(SAMPLE_DOCS[1]);
+                          setUploadedFiles([
+                            {
+                              id: `qsp-next-${Date.now()}`,
+                              name: SAMPLE_DOCS[1].name,
+                              size: SAMPLE_DOCS[1].size,
+                              pages: SAMPLE_DOCS[1].pages,
+                            },
+                          ]);
                         }}
                         className="px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-bold text-xs hover:bg-cyan-500/30"
                       >

@@ -8,7 +8,7 @@ import {
 import confetti from 'canvas-confetti';
 import { PrintQR } from './PrintQR';
 import { EpogLogo } from './EpogLogo';
-import { holdFileInCache, recordMinimalPrintLog } from '../utils/epogCacheMemory';
+import { holdFileInCache, purgeCachedFile, recordMinimalPrintLog } from '../utils/epogCacheMemory';
 
 export interface CustomerPhoneLoginPrintProps {
   initialSessionId?: string;
@@ -31,18 +31,20 @@ export interface CustomerPhoneLoginPrintProps {
 }
 
 interface UploadedDoc {
+  id: string;
   name: string;
   size: string;
   pages: number;
   type: string;
   previewUrl?: string;
+  cacheId?: string;
 }
 
 const PRESET_DEMO_DOCS: UploadedDoc[] = [
-  { name: 'College_Notes_Unit4.pdf', size: '1.8 MB', pages: 6, type: 'PDF Document' },
-  { name: 'eAadhaar_PVC_SmartCard.pdf', size: '640 KB', pages: 1, type: 'Govt KYC Card' },
-  { name: 'Resume_Job_Application.docx', size: '420 KB', pages: 2, type: 'Word Document' },
-  { name: 'Passport_Size_Photos_8Pack.jpg', size: '3.2 MB', pages: 1, type: 'Photo Sheet' },
+  { id: 'preset-1', name: 'College_Notes_Unit4.pdf', size: '1.8 MB', pages: 6, type: 'PDF Document' },
+  { id: 'preset-2', name: 'eAadhaar_PVC_SmartCard.pdf', size: '640 KB', pages: 1, type: 'Govt KYC Card' },
+  { id: 'preset-3', name: 'Resume_Job_Application.docx', size: '420 KB', pages: 2, type: 'Word Document' },
+  { id: 'preset-4', name: 'Passport_Size_Photos_8Pack.jpg', size: '3.2 MB', pages: 1, type: 'Photo Sheet' },
 ];
 
 export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = ({
@@ -67,9 +69,8 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
   const [kioskId] = useState(initialKioskId);
   const [kioskName] = useState(initialKioskName);
 
-  // Document details
-  const [selectedDoc, setSelectedDoc] = useState<UploadedDoc>(PRESET_DEMO_DOCS[0]);
-  const [activeCacheId, setActiveCacheId] = useState<string | undefined>(undefined);
+  // Multiple Document Queue
+  const [uploadedDocs, setUploadedDocs] = useState<UploadedDoc[]>([PRESET_DEMO_DOCS[0]]);
   const [colorMode, setColorMode] = useState<'bw' | 'color'>('bw');
   const [copies, setCopies] = useState<number>(1);
   const [duplex, setDuplex] = useState<'single' | 'double'>('double');
@@ -120,33 +121,55 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const isPdf = file.name.endsWith('.pdf');
-      const estimatedPages = isPdf ? Math.floor(Math.random() * 5) + 2 : 1;
-      setSelectedDoc({
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const newEntries: UploadedDoc[] = [];
+    for (const file of Array.from(files) as File[]) {
+      const isImage = /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name);
+      const estimatedPages = isImage ? 1 : Math.floor(Math.random() * 5) + 2;
+      const cached = await holdFileInCache(file, { ttlSeconds: 300 });
+      newEntries.push({
+        id: `MOBDOC-${Date.now().toString(36)}-${Math.floor(100 + Math.random() * 900)}`,
         name: file.name,
-        size: `${(file.size / (1024 * 1024)).toFixed(1)} MB`,
+        size: `${Math.max(0.1, file.size / (1024 * 1024)).toFixed(1)} MB`,
         pages: estimatedPages,
         type: file.type || 'Custom Upload',
+        cacheId: cached.cacheId,
       });
-      const cached = await holdFileInCache(file, { ttlSeconds: 300 });
-      setActiveCacheId(cached.cacheId);
     }
+    setUploadedDocs((prev) => [...prev, ...newEntries]);
+    e.target.value = '';
   };
+
+  const togglePresetDoc = (doc: UploadedDoc) => {
+    setUploadedDocs((prev) => {
+      const exists = prev.some((d) => d.name === doc.name);
+      if (exists && prev.length > 1) {
+        return prev.filter((d) => d.name !== doc.name);
+      }
+      if (!exists) {
+        return [...prev, { ...doc, id: `${doc.id}-${Date.now()}` }];
+      }
+      return prev;
+    });
+  };
+
+  const totalDocPages = uploadedDocs.reduce((sum, d) => sum + d.pages, 0);
 
   // Pricing calculation in Indian Rupees (₹)
   const calculateTotal = () => {
+    if (totalDocPages === 0) return 0;
     const pageRate = colorMode === 'bw' ? 2 : 10;
-    let base = selectedDoc.pages * pageRate * copies;
-    if (duplex === 'double' && selectedDoc.pages > 1) {
+    let base = totalDocPages * pageRate * copies;
+    if (duplex === 'double' && totalDocPages > 1) {
       base = Math.max(2, Math.round(base * 0.9)); // 10% eco discount
     }
-    if (paperType === 'bond') base += selectedDoc.pages * copies * 2;
-    if (paperType === 'glossy') base += selectedDoc.pages * copies * 15;
+    if (paperType === 'bond') base += totalDocPages * copies * 2;
+    if (paperType === 'glossy') base += totalDocPages * copies * 15;
     if (binding === 'staple') base += 2 * copies;
     if (binding === 'spiral') base += 35 * copies;
-    if (binding === 'lamination') base += 15 * selectedDoc.pages * copies;
+    if (binding === 'lamination') base += 15 * totalDocPages * copies;
     return base;
   };
 
@@ -154,13 +177,14 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
 
   // Spooling to Kiosk
   const handleSendAndPrint = () => {
+    if (uploadedDocs.length === 0) return;
     setStep('payment');
     setSpoolProgress(15);
     setSpoolStatusText(`Handshaking with ${kioskName.split(' - ')[0]}...`);
 
     setTimeout(() => {
       setSpoolProgress(45);
-      setSpoolStatusText('Uploading document over encrypted TLS channel...');
+      setSpoolStatusText(`Uploading ${uploadedDocs.length} file${uploadedDocs.length > 1 ? 's' : ''} over encrypted TLS channel...`);
     }, 700);
 
     setTimeout(() => {
@@ -174,11 +198,16 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
       setStep('printing_success');
       confetti({ particleCount: 75, spread: 80, origin: { y: 0.6 } });
 
+      const batchLabel =
+        uploadedDocs.length === 1
+          ? uploadedDocs[0].name
+          : `${uploadedDocs[0].name} (+${uploadedDocs.length - 1} more)`;
+
       const newJob = {
         id: `MOB-${releasePin}`,
         source: 'Phone QR Scan',
-        file: selectedDoc.name,
-        pages: selectedDoc.pages,
+        file: batchLabel,
+        pages: totalDocPages,
         copies: copies,
         color: colorMode === 'bw' ? 'B/W' : 'Color',
         type: `${paperType.toUpperCase()} • ${duplex === 'double' ? 'Duplex' : 'Single'}${binding !== 'none' ? ` +${binding}` : ''}`,
@@ -192,16 +221,20 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
         onJobSpoolComplete(newJob);
       }
 
-      // Log strictly Customer Mobile Number, B/W or Colour prints, Paper Size & purge temp file cache
-      const totalPrints = selectedDoc.pages * copies;
+      // Log strictly Customer Mobile Number, B/W or Colour prints, Paper Size & purge temp file caches
+      const totalPrints = totalDocPages * copies;
       recordMinimalPrintLog({
         mobileNumber: userProfile?.phone || phone,
         bwPrints: colorMode === 'bw' ? totalPrints : 0,
         colorPrints: colorMode === 'color' ? totalPrints : 0,
         paperSize: paperType,
-        purgeCacheId: activeCacheId,
+        purgeCacheId: uploadedDocs[0]?.cacheId,
       });
-      setActiveCacheId(undefined);
+      uploadedDocs.forEach((d) => {
+        if (d.cacheId) {
+          purgeCachedFile(d.cacheId);
+        }
+      });
 
       // Also dispatch cross-tab event
       try {
@@ -414,32 +447,33 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
               </div>
             </div>
 
-            {/* NATIVE FILE PICKER ZONE */}
+            {/* NATIVE MULTIPLE FILE PICKER ZONE */}
             <div className="bg-[#0c1230] border-2 border-dashed border-cyan-400/50 hover:border-cyan-400 rounded-2xl p-4 text-center relative group cursor-pointer transition-all">
               <input
                 type="file"
+                multiple
                 onChange={handleFileUpload}
-                accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"
                 className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10"
               />
               <Upload size={24} className="text-cyan-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
-              <div className="font-bold text-xs text-white">Tap to Choose File from Phone</div>
-              <div className="text-[10px] text-gray-400 mt-0.5">PDF, Photos, Word Docs (Max 50MB)</div>
+              <div className="font-bold text-xs text-white">Tap to Add Multiple Files from Phone</div>
+              <div className="text-[10px] text-gray-400 mt-0.5">Select multiple PDFs, Photos &amp; Docs</div>
             </div>
 
             {/* OR 1-TAP DEMO PRESET PICKER */}
             <div>
               <div className="text-[10.5px] font-bold text-gray-400 uppercase tracking-wider mb-1.5 flex items-center justify-between">
-                <span>Or Select Preset File to Test</span>
-                <span className="text-[9.5px] text-cyan-400 font-mono">Quick 1-Tap</span>
+                <span>Tap to Add / Toggle Preset Docs</span>
+                <span className="text-[9.5px] text-cyan-400 font-mono">Multi-Select</span>
               </div>
               <div className="grid grid-cols-2 gap-1.5">
                 {PRESET_DEMO_DOCS.map((doc) => {
-                  const isChosen = selectedDoc.name === doc.name;
+                  const isChosen = uploadedDocs.some((d) => d.name === doc.name);
                   return (
                     <button
                       key={doc.name}
-                      onClick={() => setSelectedDoc(doc)}
+                      onClick={() => togglePresetDoc(doc)}
                       className={`p-2 rounded-xl text-left border transition-all ${
                         isChosen
                           ? 'bg-cyan-500/15 border-cyan-400 shadow-md shadow-cyan-500/10'
@@ -456,22 +490,42 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
               </div>
             </div>
 
-            {/* SELECTED DOCUMENT DETAILS CARD */}
-            <div className="bg-[#0e163b] border border-[#232f62] rounded-2xl p-3 flex items-center justify-between text-xs">
-              <div className="flex items-center gap-2 overflow-hidden">
-                <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0">
-                  <FileText size={16} />
-                </div>
-                <div className="truncate">
-                  <div className="font-bold text-white text-[11px] truncate">{selectedDoc.name}</div>
-                  <div className="text-[10px] text-cyan-300 font-mono">
-                    {selectedDoc.pages} Pages • {selectedDoc.size}
-                  </div>
-                </div>
+            {/* QUEUED MULTIPLE DOCUMENTS LIST */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-[10.5px] text-gray-400 font-mono">
+                <span>Queued Files ({uploadedDocs.length})</span>
+                <span className="text-cyan-300 font-bold">{totalDocPages} Total Pages</span>
               </div>
-              <span className="shrink-0 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">
-                Ready to Print
-              </span>
+              {uploadedDocs.map((doc) => (
+                <div
+                  key={doc.id}
+                  className="bg-[#0e163b] border border-[#232f62] rounded-xl p-2.5 flex items-center justify-between text-xs gap-2"
+                >
+                  <div className="flex items-center gap-2 overflow-hidden">
+                    <div className="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0">
+                      <FileText size={14} />
+                    </div>
+                    <div className="truncate">
+                      <div className="font-bold text-white text-[11px] truncate">{doc.name}</div>
+                      <div className="text-[10px] text-cyan-300 font-mono">
+                        {doc.pages} Pages • {doc.size}
+                      </div>
+                    </div>
+                  </div>
+                  {uploadedDocs.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (doc.cacheId) purgeCachedFile(doc.cacheId);
+                        setUploadedDocs((prev) => prev.filter((d) => d.id !== doc.id));
+                      }}
+                      className="text-rose-300 hover:text-rose-200 text-[10px] font-bold px-2 py-1 rounded bg-rose-500/10 shrink-0"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+              ))}
             </div>
 
             {/* PRINT SETTINGS MATRIX */}
@@ -596,7 +650,7 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
                 <div className="text-[9.5px] font-mono text-gray-400 font-bold uppercase">TOTAL PAYABLE</div>
                 <div className="text-2xl font-black text-cyan-300 font-mono">₹{totalAmount}</div>
                 <div className="text-[9.5px] text-gray-400">
-                  {selectedDoc.pages * copies} pages • {colorMode === 'bw' ? 'B/W' : 'Color'}
+                  {uploadedDocs.length} file{uploadedDocs.length > 1 ? 's' : ''} · {totalDocPages * copies} pages • {colorMode === 'bw' ? 'B/W' : 'Color'}
                 </div>
               </div>
 
@@ -686,7 +740,7 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
               {/* OPTIONAL MINI PICKUP QR */}
               <div className="bg-white p-2.5 rounded-xl inline-block shadow-inner">
                 <PrintQR
-                  value={`epog://pickup?pin=${releasePin}&kiosk=${kioskId}&file=${encodeURIComponent(selectedDoc.name)}`}
+                  value={`epog://pickup?pin=${releasePin}&kiosk=${kioskId}&files=${uploadedDocs.length}`}
                   size={100}
                 />
               </div>

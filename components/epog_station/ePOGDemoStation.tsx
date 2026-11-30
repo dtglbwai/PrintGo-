@@ -38,6 +38,18 @@ export interface DemoStationJob {
   createdAt: string;
   customerMobile: string;
   cacheId?: string;
+  cacheIds?: string[];
+}
+
+export interface DemoBatchDoc {
+  docId: string;
+  fileName: string;
+  fileSizeMb: number;
+  totalPages: number;
+  pageColorMap: Record<number, boolean>;
+  selectedPages: number[];
+  rangeInput: string;
+  cacheId?: string;
 }
 
 export interface EPOGDemoStationProps {
@@ -82,23 +94,40 @@ export const EPOGDemoStation: React.FC<EPOGDemoStationProps> = ({
   const [trayGlossy, setTrayGlossy] = useState(90);
   const [tonerLevels, setTonerLevels] = useState({ black: 86, cyan: 74, magenta: 79, yellow: 82 });
 
-  // Customer Document Upload & Configuration State
+  // Customer Multiple Document Upload & Configuration State
   const [customerMobile, setCustomerMobile] = useState("9876543210");
-  const [activeCacheId, setActiveCacheId] = useState<string | undefined>(undefined);
-  const [fileName, setFileName] = useState(SAMPLE_FILES[0].name);
-  const [fileSizeMb, setFileSizeMb] = useState(SAMPLE_FILES[0].sizeMb);
-  const [totalPages, setTotalPages] = useState(SAMPLE_FILES[0].pages);
-  const [pageColorMap, setPageColorMap] = useState<Record<number, boolean>>(() => {
+  const [batchDocs, setBatchDocs] = useState<DemoBatchDoc[]>(() => {
+    const first = SAMPLE_FILES[0];
     const map: Record<number, boolean> = {};
-    for (let i = 1; i <= SAMPLE_FILES[0].pages; i++) {
-      map[i] = SAMPLE_FILES[0].colorIndices.includes(i);
+    for (let i = 1; i <= first.pages; i++) {
+      map[i] = first.colorIndices.includes(i);
     }
-    return map;
+    return [
+      {
+        docId: "DOC-INIT-1",
+        fileName: first.name,
+        fileSizeMb: first.sizeMb,
+        totalPages: first.pages,
+        pageColorMap: map,
+        selectedPages: Array.from({ length: first.pages }, (_, i) => i + 1),
+        rangeInput: `1-${first.pages}`,
+      },
+    ];
   });
-  const [selectedPages, setSelectedPages] = useState<number[]>(() =>
-    Array.from({ length: SAMPLE_FILES[0].pages }, (_, i) => i + 1)
+  const [activeDocId, setActiveDocId] = useState<string>("DOC-INIT-1");
+
+  const activeDoc = useMemo(
+    () => batchDocs.find((d) => d.docId === activeDocId) || batchDocs[0],
+    [batchDocs, activeDocId]
   );
-  const [rangeInput, setRangeInput] = useState(`1-${SAMPLE_FILES[0].pages}`);
+
+  const fileName = activeDoc?.fileName || "No file selected";
+  const fileSizeMb = activeDoc?.fileSizeMb || 0;
+  const totalPages = activeDoc?.totalPages || 0;
+  const pageColorMap = activeDoc?.pageColorMap || {};
+  const selectedPages = activeDoc?.selectedPages || [];
+  const rangeInput = activeDoc?.rangeInput || "";
+  const activeCacheId = activeDoc?.cacheId;
 
   const [colorMode, setColorMode] = useState<"auto" | "bw" | "color">("auto");
   const [duplex, setDuplex] = useState<"single" | "duplex_long" | "duplex_short">("duplex_long");
@@ -178,9 +207,8 @@ export const EPOGDemoStation: React.FC<EPOGDemoStationProps> = ({
           }
           if (job.status === "completed") {
             if (job.shredSecondsLeft <= 1) {
-              if (job.cacheId) {
-                purgeCachedFile(job.cacheId);
-              }
+              if (job.cacheId) purgeCachedFile(job.cacheId);
+              if (job.cacheIds) job.cacheIds.forEach((cid) => purgeCachedFile(cid));
               return { ...job, status: "shredded", shredSecondsLeft: 0 };
             }
             return { ...job, shredSecondsLeft: job.shredSecondsLeft - 1 };
@@ -192,96 +220,151 @@ export const EPOGDemoStation: React.FC<EPOGDemoStationProps> = ({
     return () => clearInterval(interval);
   }, []);
 
-  // Parse selective page range input
+  // Parse selective page range input for active document
   const handleRangeChange = (val: string) => {
-    setRangeInput(val);
+    if (!activeDoc) return;
     const parsed = new Set<number>();
     val.split(",").forEach((part) => {
       const trimmed = part.trim();
       if (trimmed.includes("-")) {
         const [startStr, endStr] = trimmed.split("-");
         const start = Math.max(1, parseInt(startStr, 10) || 1);
-        const end = Math.min(totalPages, parseInt(endStr, 10) || totalPages);
+        const end = Math.min(activeDoc.totalPages, parseInt(endStr, 10) || activeDoc.totalPages);
         for (let i = start; i <= end; i++) parsed.add(i);
       } else {
         const single = parseInt(trimmed, 10);
-        if (!isNaN(single) && single >= 1 && single <= totalPages) {
+        if (!isNaN(single) && single >= 1 && single <= activeDoc.totalPages) {
           parsed.add(single);
         }
       }
     });
-    if (parsed.size > 0) {
-      setSelectedPages(Array.from(parsed).sort((a, b) => a - b));
-    }
+    setBatchDocs((prev) =>
+      prev.map((d) =>
+        d.docId === activeDoc.docId
+          ? {
+              ...d,
+              rangeInput: val,
+              selectedPages: parsed.size > 0 ? Array.from(parsed).sort((a, b) => a - b) : d.selectedPages,
+            }
+          : d
+      )
+    );
   };
 
   const toggleSinglePage = (pageNum: number) => {
-    setSelectedPages((prev) => {
-      const exists = prev.includes(pageNum);
-      if (exists && prev.length === 1) return prev; // Keep at least 1 page
-      const next = exists ? prev.filter((p) => p !== pageNum) : [...prev, pageNum].sort((a, b) => a - b);
-      setRangeInput(next.join(", "));
-      return next;
-    });
+    if (!activeDoc) return;
+    setBatchDocs((prev) =>
+      prev.map((d) => {
+        if (d.docId !== activeDoc.docId) return d;
+        const exists = d.selectedPages.includes(pageNum);
+        if (exists && d.selectedPages.length === 1) return d;
+        const next = exists
+          ? d.selectedPages.filter((p) => p !== pageNum)
+          : [...d.selectedPages, pageNum].sort((a, b) => a - b);
+        return { ...d, selectedPages: next, rangeInput: next.join(", ") };
+      })
+    );
   };
 
   const loadSampleFile = async (sample: typeof SAMPLE_FILES[0]) => {
-    setFileName(sample.name);
-    setFileSizeMb(sample.sizeMb);
-    setTotalPages(sample.pages);
     const map: Record<number, boolean> = {};
     for (let i = 1; i <= sample.pages; i++) {
       map[i] = sample.colorIndices.includes(i);
     }
-    setPageColorMap(map);
     const all = Array.from({ length: sample.pages }, (_, i) => i + 1);
-    setSelectedPages(all);
-    setRangeInput(`1-${sample.pages}`);
-    setCheckoutStep("configure");
     const cached = await holdVolatileSampleInCache({
       name: sample.name,
-      mimeType: sample.name.endsWith(".png") ? "image/png" : sample.name.endsWith(".docx") ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : "application/pdf",
+      mimeType: sample.name.endsWith(".png")
+        ? "image/png"
+        : sample.name.endsWith(".docx")
+        ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        : "application/pdf",
       sizeBytes: Math.round(sample.sizeMb * 1024 * 1024),
       ttlSeconds: 300,
     });
-    setActiveCacheId(cached.cacheId);
+    const newDoc: DemoBatchDoc = {
+      docId: `DOC-${Date.now().toString(36)}-${Math.floor(100 + Math.random() * 900)}`,
+      fileName: sample.name,
+      fileSizeMb: sample.sizeMb,
+      totalPages: sample.pages,
+      pageColorMap: map,
+      selectedPages: all,
+      rangeInput: `1-${sample.pages}`,
+      cacheId: cached.cacheId,
+    };
+    setBatchDocs((prev) => [...prev, newDoc]);
+    setActiveDocId(newDoc.docId);
+    setCheckoutStep("configure");
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const isImage = /\.(jpg|jpeg|png|webp)$/i.test(file.name);
-    const detectedPages = isImage ? 1 : Math.floor(Math.random() * 6) + 3;
-    setFileName(file.name);
-    setFileSizeMb(Math.max(0.2, Math.round((file.size / (1024 * 1024)) * 10) / 10));
-    setTotalPages(detectedPages);
-    const map: Record<number, boolean> = {};
-    for (let i = 1; i <= detectedPages; i++) {
-      map[i] = isImage || i === 1;
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const addedDocs: DemoBatchDoc[] = [];
+    for (const file of Array.from(files) as File[]) {
+      const isImage = /\.(jpg|jpeg|png|webp|gif|bmp)$/i.test(file.name);
+      const detectedPages = isImage ? 1 : Math.floor(Math.random() * 6) + 3;
+      const map: Record<number, boolean> = {};
+      for (let i = 1; i <= detectedPages; i++) {
+        map[i] = isImage || i === 1;
+      }
+      const all = Array.from({ length: detectedPages }, (_, i) => i + 1);
+      const cached = await holdFileInCache(file, { ttlSeconds: 300 });
+      addedDocs.push({
+        docId: `DOC-${Date.now().toString(36)}-${Math.floor(100 + Math.random() * 900)}`,
+        fileName: file.name,
+        fileSizeMb: Math.max(0.1, Math.round((file.size / (1024 * 1024)) * 10) / 10),
+        totalPages: detectedPages,
+        pageColorMap: map,
+        selectedPages: all,
+        rangeInput: detectedPages === 1 ? "1" : `1-${detectedPages}`,
+        cacheId: cached.cacheId,
+      });
     }
-    setPageColorMap(map);
-    const all = Array.from({ length: detectedPages }, (_, i) => i + 1);
-    setSelectedPages(all);
-    setRangeInput(detectedPages === 1 ? "1" : `1-${detectedPages}`);
+
+    setBatchDocs((prev) => [...prev, ...addedDocs]);
+    if (addedDocs.length > 0) {
+      setActiveDocId(addedDocs[addedDocs.length - 1].docId);
+    }
     setCheckoutStep("configure");
-    const cached = await holdFileInCache(file, { ttlSeconds: 300 });
-    setActiveCacheId(cached.cacheId);
+    e.target.value = "";
   };
 
-  // Cost calculation engine
+  const removeBatchDoc = (docId: string) => {
+    const target = batchDocs.find((d) => d.docId === docId);
+    if (target?.cacheId) {
+      purgeCachedFile(target.cacheId);
+    }
+    setBatchDocs((prev) => {
+      const remaining = prev.filter((d) => d.docId !== docId);
+      if (activeDocId === docId && remaining.length > 0) {
+        setActiveDocId(remaining[0].docId);
+      }
+      return remaining;
+    });
+  };
+
+  // Cost calculation engine across all documents in batch
   const pricing = useMemo(() => {
     let bwCount = 0;
     let colorCount = 0;
+    let totalSelectedPages = 0;
+    let totalBatchPages = 0;
 
-    selectedPages.forEach((p) => {
-      if (colorMode === "bw") {
-        bwCount++;
-      } else if (colorMode === "color") {
-        colorCount++;
-      } else {
-        if (pageColorMap[p]) colorCount++;
-        else bwCount++;
-      }
+    batchDocs.forEach((doc) => {
+      totalBatchPages += doc.totalPages;
+      totalSelectedPages += doc.selectedPages.length;
+      doc.selectedPages.forEach((p) => {
+        if (colorMode === "bw") {
+          bwCount++;
+        } else if (colorMode === "color") {
+          colorCount++;
+        } else {
+          if (doc.pageColorMap[p]) colorCount++;
+          else bwCount++;
+        }
+      });
     });
 
     const effectiveSheetsFactor = nUp === 2 ? 0.5 : 1;
@@ -289,36 +372,47 @@ export const EPOGDemoStation: React.FC<EPOGDemoStationProps> = ({
 
     let pagesSubtotal =
       (bwCount * bwRate + colorCount * colorRate) * effectiveSheetsFactor +
-      selectedPages.length * effectiveSheetsFactor * paperSurchargePerSheet;
+      totalSelectedPages * effectiveSheetsFactor * paperSurchargePerSheet;
 
-    if (duplex !== "single" && selectedPages.length > 1) {
+    if (duplex !== "single" && totalSelectedPages > 1) {
       pagesSubtotal = pagesSubtotal * (1 - duplexDiscountPct / 100);
     }
 
     const finishingCost = finishing === "staple" ? 3 : finishing === "spiral" ? 35 : 0;
-    const perCopyCost = Math.max(2, Math.round(pagesSubtotal + finishingCost));
+    const perCopyCost = totalSelectedPages > 0 ? Math.max(2, Math.round(pagesSubtotal + finishingCost)) : 0;
     const totalPayable = perCopyCost * copies;
-    const physicalSheetsNeeded = Math.ceil((selectedPages.length * effectiveSheetsFactor) / (duplex === "single" ? 1 : 2)) * copies;
+    const physicalSheetsNeeded =
+      totalSelectedPages > 0
+        ? Math.ceil((totalSelectedPages * effectiveSheetsFactor) / (duplex === "single" ? 1 : 2)) * copies
+        : 0;
 
     return {
       bwCount,
       colorCount,
+      totalSelectedPages,
+      totalBatchPages,
       perCopyCost,
       totalPayable,
       physicalSheetsNeeded,
     };
-  }, [selectedPages, colorMode, pageColorMap, bwRate, colorRate, nUp, paperStock, duplex, duplexDiscountPct, finishing, copies]);
+  }, [batchDocs, colorMode, bwRate, colorRate, nUp, paperStock, duplex, duplexDiscountPct, finishing, copies]);
 
   const handleConfirmAndGeneratePin = () => {
+    if (batchDocs.length === 0) return;
     const newPin = Math.floor(1000 + Math.random() * 9000).toString();
     const jobId = `STN-${Math.floor(1000 + Math.random() * 9000)}`;
+    const batchLabel =
+      batchDocs.length === 1
+        ? batchDocs[0].fileName
+        : `${batchDocs[0].fileName} (+${batchDocs.length - 1} more files)`;
+    const allCacheIds = batchDocs.map((d) => d.cacheId).filter(Boolean) as string[];
 
     const newJob: DemoStationJob = {
       id: jobId,
       pin: newPin,
-      fileName,
-      pages: selectedPages.length,
-      selectedPages: [...selectedPages],
+      fileName: batchLabel,
+      pages: pricing.totalSelectedPages,
+      selectedPages: batchDocs.flatMap((d) => d.selectedPages),
       bwPages: pricing.bwCount,
       colorPages: pricing.colorCount,
       copies,
@@ -335,7 +429,8 @@ export const EPOGDemoStation: React.FC<EPOGDemoStationProps> = ({
       source: "Web Upload",
       createdAt: "Just now",
       customerMobile,
-      cacheId: activeCacheId,
+      cacheId: allCacheIds[0],
+      cacheIds: allCacheIds,
     };
 
     setStationQueue((prev) => [newJob, ...prev]);
@@ -348,8 +443,8 @@ export const EPOGDemoStation: React.FC<EPOGDemoStationProps> = ({
       onSpoolJob({
         id: jobId,
         source: "ePOG Demo Station",
-        file: fileName,
-        pages: selectedPages.length,
+        file: batchLabel,
+        pages: pricing.totalSelectedPages,
         copies,
         color: pricing.colorCount > 0 ? "Smart Color/B&W" : "B/W",
         type: `${paperStock.toUpperCase()} • ${duplex === "single" ? "Single" : "Duplex"} • PIN ${newPin}`,
@@ -388,6 +483,9 @@ export const EPOGDemoStation: React.FC<EPOGDemoStationProps> = ({
       paperSize: target.paperStock,
       purgeCacheId: target.cacheId,
     });
+    if (target.cacheIds) {
+      target.cacheIds.forEach((cid) => purgeCachedFile(cid));
+    }
 
     setStationQueue((prev) =>
       prev.map((j) => (j.id === target.id ? { ...j, status: "rasterizing", progress: 25 } : j))
@@ -512,30 +610,82 @@ export const EPOGDemoStation: React.FC<EPOGDemoStationProps> = ({
               <label className="block border-2 border-dashed border-cyan-500/40 hover:border-cyan-400 bg-[#080c22] rounded-xl p-6 text-center cursor-pointer transition-colors">
                 <input
                   type="file"
+                  multiple
                   onChange={handleFileUpload}
-                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"
                   className="hidden"
                 />
                 <Upload size={24} className="mx-auto text-cyan-400 mb-2" />
-                <div className="text-sm font-bold text-white">Drop file here or click to hold in temp cache</div>
+                <div className="text-sm font-bold text-white">Drop multiple PDFs, documents, or images here</div>
                 <div className="text-xs text-slate-400 mt-1">
-                  Loaded: <span className="text-cyan-300 font-mono">{fileName}</span> ({fileSizeMb} MB · {totalPages} pages)
+                  {batchDocs.length} document{batchDocs.length !== 1 ? "s" : ""} queued · {pricing.totalSelectedPages} total pages selected
                 </div>
               </label>
 
+              {/* UPLOADED MULTIPLE DOCUMENTS QUEUE */}
+              {batchDocs.length > 0 && (
+                <div className="space-y-2">
+                  <div className="text-xs text-slate-400 flex items-center justify-between">
+                    <span>Batch Documents ({batchDocs.length}) · Click a file to inspect pages</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        batchDocs.forEach((d) => {
+                          if (d.cacheId) purgeCachedFile(d.cacheId);
+                        });
+                        setBatchDocs([]);
+                      }}
+                      className="text-rose-300 hover:text-rose-200 font-semibold"
+                    >
+                      Clear All
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {batchDocs.map((doc) => {
+                      const isCurrent = activeDoc?.docId === doc.docId;
+                      return (
+                        <div
+                          key={doc.docId}
+                          onClick={() => setActiveDocId(doc.docId)}
+                          className={`p-2.5 rounded-xl border cursor-pointer flex items-center justify-between gap-2 text-xs transition-colors ${
+                            isCurrent
+                              ? "bg-[#111b45] border-cyan-400 text-white"
+                              : "bg-[#070b1f] border-[#1d2754] text-slate-300 hover:border-slate-500"
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <div className="font-semibold truncate">{doc.fileName}</div>
+                            <div className="text-[11px] font-mono text-slate-400">
+                              {doc.selectedPages.length}/{doc.totalPages} pg · {doc.fileSizeMb} MB
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              removeBatchDoc(doc.docId);
+                            }}
+                            className="p-1.5 rounded-lg hover:bg-rose-500/20 text-rose-300 shrink-0"
+                            title="Remove document from print batch"
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="text-slate-400">Sample files:</span>
+                <span className="text-slate-400">Add sample docs:</span>
                 {SAMPLE_FILES.map((s) => (
                   <button
                     key={s.name}
                     onClick={() => loadSampleFile(s)}
-                    className={`px-2.5 py-1 rounded-lg border transition-colors ${
-                      fileName === s.name
-                        ? "bg-cyan-500/20 border-cyan-400 text-cyan-200 font-semibold"
-                        : "bg-[#080c22] border-[#1f2957] text-slate-300 hover:text-white"
-                    }`}
+                    className="px-2.5 py-1 rounded-lg border bg-[#080c22] border-[#1f2957] text-slate-300 hover:text-white hover:border-cyan-400 transition-colors"
                   >
-                    {s.name.split("_")[0]} ({s.pages}p)
+                    + {s.name.split("_")[0]} ({s.pages}p)
                   </button>
                 ))}
               </div>
@@ -559,29 +709,35 @@ export const EPOGDemoStation: React.FC<EPOGDemoStationProps> = ({
                 />
               </div>
 
-              <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
-                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => {
-                  const isSelected = selectedPages.includes(pageNum);
-                  const hasColorContent = pageColorMap[pageNum];
-                  const effectiveColor = colorMode === "color" || (colorMode === "auto" && hasColorContent);
-                  return (
-                    <button
-                      key={pageNum}
-                      onClick={() => toggleSinglePage(pageNum)}
-                      className={`p-2 rounded-xl border text-center transition-all ${
-                        isSelected
-                          ? "bg-[#111b45] border-cyan-400 text-white"
-                          : "bg-[#070a1c] border-[#182046] text-slate-500 opacity-60"
-                      }`}
-                    >
-                      <div className="text-xs font-mono font-bold">Pg {pageNum}</div>
-                      <div className={`text-[10px] font-mono mt-1 ${effectiveColor ? "text-amber-300" : "text-slate-400"}`}>
-                        {effectiveColor ? "Color" : "B&W"}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              {totalPages === 0 ? (
+                <div className="py-6 text-center text-xs text-slate-400 border border-dashed border-[#1d2754] rounded-xl">
+                  Upload or add one or more documents above to inspect and select pages.
+                </div>
+              ) : (
+                <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                  {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => {
+                    const isSelected = selectedPages.includes(pageNum);
+                    const hasColorContent = pageColorMap[pageNum];
+                    const effectiveColor = colorMode === "color" || (colorMode === "auto" && hasColorContent);
+                    return (
+                      <button
+                        key={pageNum}
+                        onClick={() => toggleSinglePage(pageNum)}
+                        className={`p-2 rounded-xl border text-center transition-all ${
+                          isSelected
+                            ? "bg-[#111b45] border-cyan-400 text-white"
+                            : "bg-[#070a1c] border-[#182046] text-slate-500 opacity-60"
+                        }`}
+                      >
+                        <div className="text-xs font-mono font-bold">Pg {pageNum}</div>
+                        <div className={`text-[10px] font-mono mt-1 ${effectiveColor ? "text-amber-300" : "text-slate-400"}`}>
+                          {effectiveColor ? "Color" : "B&W"}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {/* Print Options Matrix */}
@@ -706,8 +862,8 @@ export const EPOGDemoStation: React.FC<EPOGDemoStationProps> = ({
 
                 <div className="space-y-2 text-xs font-mono">
                   <div className="flex justify-between text-slate-300">
-                    <span>Selected Pages</span>
-                    <span>{selectedPages.length} of {totalPages} pages</span>
+                    <span>Batch Documents</span>
+                    <span>{batchDocs.length} files · {pricing.totalSelectedPages} of {pricing.totalBatchPages} pages</span>
                   </div>
                   <div className="flex justify-between text-slate-300">
                     <span>B&amp;W Pages (₹{bwRate}/pg)</span>
@@ -729,7 +885,8 @@ export const EPOGDemoStation: React.FC<EPOGDemoStationProps> = ({
 
                 <button
                   onClick={() => setCheckoutStep("pay_upi")}
-                  className="w-full py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition-colors flex items-center justify-center gap-2"
+                  disabled={batchDocs.length === 0 || pricing.totalSelectedPages === 0}
+                  className="w-full py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-bold text-sm transition-colors flex items-center justify-center gap-2"
                 >
                   <span>Proceed to UPI Payment (₹{pricing.totalPayable})</span>
                   <ArrowRight size={16} />
