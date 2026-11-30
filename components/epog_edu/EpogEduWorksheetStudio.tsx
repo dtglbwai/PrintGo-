@@ -20,7 +20,7 @@ export interface WorksheetItem {
   companionVideoTopic: string;
 }
 
-export const OLA_WORKSHEETS: WorksheetItem[] = [
+export const EPOG_EDU_WORKSHEETS: WorksheetItem[] = [
   {
     id: "ws-shapes-01",
     title: "Geometric Shapes & Pattern Discovery",
@@ -40,7 +40,7 @@ export const OLA_WORKSHEETS: WorksheetItem[] = [
       { id: "shape-triangle", name: "Equilateral Triangle", path: "M 150 240 L 210 340 L 90 340 Z", defaultColor: "#bbf7d0" },
       { id: "shape-heart", name: "Loving Heart", path: "M 320 250 C 320 220, 280 220, 280 255 C 280 290, 320 320, 320 340 C 320 320, 360 290, 360 255 C 360 220, 320 220, 320 250 Z", defaultColor: "#fbcfe8" }
     ],
-    companionVideoTopic: "Ola Colour Shapes Song & Pronunciation Masterclass"
+    companionVideoTopic: "ePOG EduPrint Shapes Song & Pronunciation Masterclass"
   },
   {
     id: "ws-anatomy-02",
@@ -60,7 +60,7 @@ export const OLA_WORKSHEETS: WorksheetItem[] = [
       { id: "organ-lungs", name: "Respiratory Lungs (Pair)", path: "M 170 210 C 140 210, 130 250, 150 280 C 170 310, 190 280, 190 240 Z M 250 210 C 280 210, 290 250, 270 280 C 250 310, 230 280, 230 240 Z", defaultColor: "#bae6fd" },
       { id: "organ-heart", name: "Cardiac Muscle (Heart)", path: "M 210 240 C 200 225, 185 225, 185 245 C 185 265, 210 285, 210 295 C 210 285, 235 265, 235 245 C 235 225, 220 225, 210 240 Z", defaultColor: "#fca5a5" }
     ],
-    companionVideoTopic: "Ola Colour Human Anatomy Tour & Organ Sounds"
+    companionVideoTopic: "ePOG EduPrint Human Anatomy Tour & Organ Sounds"
   },
   {
     id: "ws-animals-03",
@@ -79,7 +79,7 @@ export const OLA_WORKSHEETS: WorksheetItem[] = [
       { id: "animal-lion", name: "Savanna Lion Mane", path: "M 210 140 m -50,0 a 50,50 0 1,0 100,0 a 50,50 0 1,0 -100,0 M 180 130 A 10 10 0 1 1 200 130 M 220 130 A 10 10 0 1 1 240 130 M 210 155 L 205 165 L 215 165 Z", defaultColor: "#fde047" },
       { id: "animal-tree", name: "Acacia Tree Shade", path: "M 205 210 L 215 210 L 215 290 L 205 290 Z M 160 210 Q 210 170 260 210 Z", defaultColor: "#86efac" }
     ],
-    companionVideoTopic: "Ola Colour Safari Wildlife Adventure"
+    companionVideoTopic: "ePOG EduPrint Safari Wildlife Adventure"
   },
   {
     id: "ws-alphabet-04",
@@ -102,7 +102,7 @@ export const OLA_WORKSHEETS: WorksheetItem[] = [
   }
 ];
 
-interface OlaColourWorksheetStudioProps {
+interface EpogEduWorksheetStudioProps {
   onSpoolJob?: (jobData: {
     id: string;
     productName: string;
@@ -114,12 +114,12 @@ interface OlaColourWorksheetStudioProps {
   onLaunchCompanionPlayer?: (worksheet: WorksheetItem) => void;
 }
 
-export const OlaColourWorksheetStudio: React.FC<OlaColourWorksheetStudioProps> = ({
+export const EpogEduWorksheetStudio: React.FC<EpogEduWorksheetStudioProps> = ({
   onSpoolJob,
   onLaunchCompanionPlayer
 }) => {
   // Active worksheet
-  const [selectedWs, setSelectedWs] = useState<WorksheetItem>(OLA_WORKSHEETS[0]);
+  const [selectedWs, setSelectedWs] = useState<WorksheetItem>(EPOG_EDU_WORKSHEETS[0]);
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [levelFilter, setLevelFilter] = useState<string>("all");
 
@@ -143,7 +143,7 @@ export const OlaColourWorksheetStudio: React.FC<OlaColourWorksheetStudioProps> =
   const [showBookletModal, setShowBookletModal] = useState(false);
 
   // Filtered worksheets
-  const filteredWorksheets = OLA_WORKSHEETS.filter(ws => {
+  const filteredWorksheets = EPOG_EDU_WORKSHEETS.filter(ws => {
     if (categoryFilter !== "all" && ws.category !== categoryFilter) return false;
     if (levelFilter !== "all" && ws.levelTier !== levelFilter) return false;
     return true;
@@ -187,7 +187,7 @@ export const OlaColourWorksheetStudio: React.FC<OlaColourWorksheetStudioProps> =
     if (onSpoolJob) {
       onSpoolJob({
         id: `OLA-WS-${Math.floor(10000 + Math.random() * 90000)}`,
-        productName: `Ola Colour Printable: ${selectedWs.title}`,
+        productName: `ePOG EduPrint Printable: ${selectedWs.title}`,
         specs: `Personalized for "${childName}", ${paperFormat.toUpperCase()}, ${printEcoMode === "outline_ink_saver" ? "Eco Ink-Saver Outline" : "Full Vibrant Color"}, Audio QR: ${includeAudioQr ? "Yes" : "No"}`,
         qty: 1,
         totalAmount: singleSheetRate
@@ -207,7 +207,7 @@ export const OlaColourWorksheetStudio: React.FC<OlaColourWorksheetStudioProps> =
     if (onSpoolJob) {
       onSpoolJob({
         id: `OLA-BK-${Math.floor(10000 + Math.random() * 90000)}`,
-        productName: `Ola Colour ${bookletPages}-Page Activity Workbook`,
+        productName: `ePOG EduPrint ${bookletPages}-Page Activity Workbook`,
         specs: `Student: "${childName}", Binding: ${bookletBinding.toUpperCase()}, ${printEcoMode.toUpperCase()}, 300 GSM Laminated Cover`,
         qty: bookletCopies,
         totalAmount: bookletTotal
@@ -223,20 +223,20 @@ export const OlaColourWorksheetStudio: React.FC<OlaColourWorksheetStudioProps> =
 
   return (
     <div className="space-y-6">
-      {/* Hero Banner: Ola Colour Screen-Free Learning Worksheets & Video Companions */}
+      {/* Hero Banner: ePOG EduPrint Screen-Free Learning Worksheets & Video Companions */}
       <div className="p-6 md:p-8 rounded-2xl bg-gradient-to-br from-[#140b2e] via-[#0d0924] to-[#060414] border border-purple-500/30 shadow-2xl relative overflow-hidden">
         <div className="absolute right-0 top-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/40 text-purple-300 text-xs font-bold tracking-wide">
               <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-              OLACOLOUR.COM STANDARDS • SCREEN-FREE INTERACTIVE LEARNING &amp; PRINTABLES
+              EPOG EDUPRINT STANDARDS • SCREEN-FREE INTERACTIVE LEARNING &amp; PRINTABLES
             </div>
             <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
               Educational Printable Worksheets &amp; Companion Pronunciation Studio
             </h2>
             <p className="text-sm text-gray-300 leading-relaxed">
-              Generate 300 DPI vector worksheets personalized with your child’s name, school, and encouragement badge. Pair every sheet with the <span className="text-purple-300 font-semibold">Ola Colour Interactive Companion Player</span> for British English, American English, and Hindi pronunciation, or bundle into a bound 24-page activity workbook with instant on-spot printing!
+              Generate 300 DPI vector worksheets personalized with your child’s name, school, and encouragement badge. Pair every sheet with the <span className="text-purple-300 font-semibold">ePOG EduPrint Interactive Companion Player</span> for British English, American English, and Hindi pronunciation, or bundle into a bound 24-page activity workbook with instant on-spot printing!
             </p>
           </div>
 
@@ -524,7 +524,7 @@ export const OlaColourWorksheetStudio: React.FC<OlaColourWorksheetStudioProps> =
                 <div className="text-left">
                   <div className="flex items-center gap-1 text-[11px] font-black text-purple-700 uppercase tracking-widest">
                     <Sparkles className="w-3 h-3" />
-                    OLA COLOUR • CALM LEARNING SERIES
+                    EPOG EDUPRINT • CALM LEARNING SERIES
                   </div>
                   <h4 className="text-sm font-extrabold text-gray-900 leading-tight">
                     {selectedWs.title}
@@ -598,7 +598,7 @@ export const OlaColourWorksheetStudio: React.FC<OlaColourWorksheetStudioProps> =
 
               {/* Footer Copyright */}
               <div className="mt-3 pt-2 border-t border-dashed border-gray-300 flex items-center justify-between text-[8px] text-gray-500 font-mono">
-                <span>© Ola Colour Learning Systems • Screen-Free Activity Sheet</span>
+                <span>© ePOG EduPrint Learning Systems • Screen-Free Activity Sheet</span>
                 <span>Print-Ready 300 DPI Vector Impose</span>
               </div>
             </div>
@@ -645,7 +645,7 @@ export const OlaColourWorksheetStudio: React.FC<OlaColourWorksheetStudioProps> =
             <div className="flex items-center justify-between pb-3 border-b border-[#241752]">
               <div>
                 <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">
-                  Ola Colour Curriculum Compiler
+                  ePOG EduPrint Curriculum Compiler
                 </span>
                 <h3 className="text-lg font-black text-white mt-0.5">
                   Bound Activity Workbook Imposition

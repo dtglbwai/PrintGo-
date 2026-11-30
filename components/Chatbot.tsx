@@ -1,11 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { GoogleGenAI, Chat } from "@google/genai";
-import { PrintGoLogo } from './PrintGoLogo';
+import { EpogLogo } from './EpogLogo';
 
 const Chatbot: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<{ role: 'user' | 'bot'; text: string; }[]>([
-        { role: 'bot', text: 'Hello! I am your PrintGo AI Print & KYC assistant. How can I help you today with your prints, documents, or PVC smart cards?' }
+        { role: 'bot', text: 'Hello! I am your ePOG AI Print & KYC assistant. How can I help you today with your prints, documents, or PVC smart cards?' }
     ]);
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -25,12 +25,12 @@ const Chatbot: React.FC = () => {
                 chatRef.current = ai.chats.create({
                     model: 'gemini-2.5-flash',
                     config: {
-                         systemInstruction: 'You are a friendly and helpful customer support assistant for PrintGo, an on-demand retail DTP, Xerox, and Government KYC printing platform. Answer questions about 15-minute doorstep delivery, binding, PVC smart cards, thermal lamination, and Aadhaar/PAN services concisely and accurately.',
+                         systemInstruction: 'You are a friendly and helpful customer support assistant for ePOG, an on-demand retail DTP, Xerox, and Government KYC printing platform. Answer questions about 15-minute doorstep delivery, binding, PVC smart cards, thermal lamination, and Aadhaar/PAN services concisely and accurately.',
                     }
                 });
             } catch (error) {
                 console.error("Failed to initialize Gemini Chat:", error);
-                setMessages(prev => [...prev, { role: 'bot', text: 'Sorry, I am unable to connect to PrintGo AI right now.' }]);
+                setMessages(prev => [...prev, { role: 'bot', text: 'Sorry, I am unable to connect to ePOG AI right now.' }]);
             }
         }
     }, [isOpen]);
@@ -89,7 +89,7 @@ const Chatbot: React.FC = () => {
                 ) : (
                     <>
                       <div className="w-2 h-2 rounded-full bg-black animate-ping" />
-                      <span>PrintGo AI Help</span>
+                      <span>ePOG AI Help</span>
                     </>
                 )}
             </button>
@@ -97,7 +97,7 @@ const Chatbot: React.FC = () => {
             {isOpen && (
                 <div className="fixed bottom-20 right-6 w-80 sm:w-96 h-[28rem] sm:h-[32rem] bg-[#0c1230] border border-[#232d5c] rounded-2xl shadow-2xl flex flex-col z-50 transform transition-all duration-300 ease-in-out origin-bottom-right scale-100 opacity-100 overflow-hidden">
                     <header className="bg-[#111a3d] text-white p-3.5 border-b border-[#232d5c] flex justify-between items-center">
-                        <PrintGoLogo size="sm" showTagline={false} />
+                        <EpogLogo size="sm" showTagline={false} />
                         <button onClick={() => setIsOpen(false)} className="text-gray-400 hover:text-white">
                           ✕
                         </button>
@@ -118,7 +118,7 @@ const Chatbot: React.FC = () => {
                                 type="text"
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
-                                placeholder="Ask PrintGo Assistant..."
+                                placeholder="Ask ePOG Assistant..."
                                 className="flex-1 px-3 py-2 bg-[#161f4a] border border-[#232d5c] rounded-xl text-white text-xs focus:outline-none focus:border-cyan-400"
                                 disabled={isLoading}
                                 aria-label="Chat input"

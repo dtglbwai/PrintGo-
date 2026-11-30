@@ -101,7 +101,7 @@ export const UPIPaymentGatewayModal: React.FC<UPIPaymentGatewayModalProps> = ({
   const [aepsBank, setAepsBank] = useState(AEPS_BANKS[0]);
   const [aepsAadhaar, setAepsAadhaar] = useState("XXXX-XXXX-8472");
 
-  const storeVpa = "printgo.dtp@icici";
+  const storeVpa = "epog.dtp@icici";
   const upiDeepLink = `upi://pay?pa=${storeVpa}&pn=${encodeURIComponent(storeName)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(orderDescription.substring(0, 30))}`;
 
   // Countdown timer for QR

@@ -4,6 +4,7 @@ import {
   ArrowRight, Lock, Zap, Clock, Store, UserCheck, Sparkles, AlertCircle
 } from 'lucide-react';
 import { PrintQR } from './PrintQR';
+import { EpogLogo } from './EpogLogo';
 import confetti from 'canvas-confetti';
 
 export interface CustomerQREntryGateProps {
@@ -106,9 +107,8 @@ export const CustomerQREntryGate: React.FC<CustomerQREntryGateProps> = ({
 
         {/* HEADER BRANDING */}
         <div className="text-center mb-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold tracking-wider mb-2">
-            <Zap size={13} className="text-cyan-400 animate-pulse" />
-            <span>TOUCHLESS CUSTOMER CHECK-IN</span>
+          <div className="flex justify-center mb-3">
+            <EpogLogo size="lg" />
           </div>
 
           <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">

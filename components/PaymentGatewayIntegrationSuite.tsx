@@ -7,7 +7,7 @@ import {
   Globe, Radio, ArrowRight, Play, CheckCircle, XCircle, Clock
 } from "lucide-react";
 import confetti from "canvas-confetti";
-import { EPOGLogo } from "./PrintGoLogo";
+import { EPOGLogo } from "./EpogLogo";
 import { INDIAN_LANGUAGES, playIndianLanguageVoiceAnnouncement } from "../data/languages";
 
 export interface GatewayProviderConfig {

@@ -12,7 +12,7 @@ import {
   SAMPLE_CREDIT_REPORTS,
   generateCreditScoreReport,
 } from "../data/creditScoreData";
-import { PrintGoLogo } from "./PrintGoLogo";
+import { EpogLogo } from "./EpogLogo";
 import { BiometricAuthModal } from "./BiometricAuthModal";
 
 interface CreditScoreCheckerProps {
@@ -138,7 +138,7 @@ export const CreditScoreChecker: React.FC<CreditScoreCheckerProps> = ({
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-[#232d5c]">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <PrintGoLogo size="sm" showTagline={false} />
+              <EpogLogo size="sm" showTagline={false} />
               <span className="text-cyan-400 font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1">
                 <Landmark size={14} /> BANKING & FINANCIAL SERVICES
               </span>
@@ -745,7 +745,7 @@ export const CreditScoreChecker: React.FC<CreditScoreCheckerProps> = ({
                   <div className="bg-[#111a3d] border border-cyan-500/30 rounded-xl p-3.5 space-y-2">
                     <div className="flex items-center gap-2 text-cyan-300 font-bold text-xs">
                       <Sparkles size={14} />
-                      <span>PrintGo AI Bureau Health Score Optimizer</span>
+                      <span>ePOG AI Bureau Health Score Optimizer</span>
                     </div>
                     <ul className="space-y-1.5 text-xs text-gray-300">
                       {activeReport.recommendations.map((rec, i) => (

@@ -9,7 +9,7 @@ import {
   QrCode, Copy, ExternalLink, Calendar, Globe, Database, Table
 } from "lucide-react";
 import confetti from "canvas-confetti";
-import { PrintGoLogo } from "./PrintGoLogo";
+import { EpogLogo } from "./EpogLogo";
 import { playIndianLanguageVoiceAnnouncement } from "../data/languages";
 import { TenantFrontPageCreator } from "./TenantFrontPageCreator";
 import { SpreadsheetDBMS } from "./SpreadsheetDBMS";
@@ -875,7 +875,7 @@ export function CommercialSaaSHub({
                           <rect x="132" y="144" width="6" height="6" />
                         </g>
 
-                        {/* Center TruePrintOnGo Security Hologram Emblem */}
+                        {/* Center ePOG Print on Go Security Hologram Emblem */}
                         <rect x="64" y="64" width="32" height="32" rx="7" fill="#080b1a" />
                         <rect x="66" y="66" width="28" height="28" rx="5" fill="#06b6d4" />
                         <text
@@ -1569,7 +1569,7 @@ export function CommercialSaaSHub({
               <div className="bg-[#0b1028] px-3 py-2 border-b border-[#232d5c] flex items-center justify-between text-[11px]">
                 <div className="flex items-center gap-1.5 text-gray-300 font-mono truncate max-w-[240px]">
                   <Lock size={10} className="text-emerald-400 shrink-0" />
-                  <span className="truncate">trueprintongo.in/t/{tenantId}</span>
+                  <span className="truncate">epog.print/t/{tenantId}</span>
                 </div>
                 <button
                   onClick={() => setShowPhoneSimulator(false)}

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MerchProductCatalog, MerchProduct } from './MerchProductCatalog';
 import { DesignMockupStudio } from './DesignMockupStudio';
-import { MyPrintWarriorStudio } from './MyPrintWarriorStudio';
+import { EpogDtfGangStudio } from './EpogDtfGangStudio';
 
 export const MerchPODHub: React.FC = () => {
   const [activeView, setActiveView] = useState<'catalog' | 'studio' | 'gang_sheet'>('catalog');
@@ -17,7 +17,7 @@ export const MerchPODHub: React.FC = () => {
 
       {activeView === 'catalog' && <MerchProductCatalog onSelect={(p) => { setSelectedProduct(p); setActiveView('studio'); }} />}
       {activeView === 'studio' && <DesignMockupStudio />}
-      {activeView === 'gang_sheet' && <MyPrintWarriorStudio />}
+      {activeView === 'gang_sheet' && <EpogDtfGangStudio />}
     </div>
   );
 };

@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 
-export interface VistaprintCorporateGstDeskProps {
+export interface EpogPressCorporateGstDeskProps {
   onSpoolJob?: (job: any) => void;
 }
 
@@ -70,7 +70,7 @@ const CORPORATE_PACKS: CorporatePackage[] = [
   },
 ];
 
-export const VistaprintCorporateGstDesk: React.FC<VistaprintCorporateGstDeskProps> = ({
+export const EpogPressCorporateGstDesk: React.FC<EpogPressCorporateGstDeskProps> = ({
   onSpoolJob,
 }) => {
   const [companyName, setCompanyName] = useState("Swiggy Technologies Pvt Ltd");
@@ -118,7 +118,7 @@ export const VistaprintCorporateGstDesk: React.FC<VistaprintCorporateGstDeskProp
     if (onSpoolJob) {
       onSpoolJob({
         id: `INV-${Math.floor(1000 + Math.random() * 9000)}`,
-        source: "Vistaprint B2B",
+        source: "ePOG BrandPress B2B",
         file: `${companyName.replace(/\s+/g, "_")}_Tax_Invoice.pdf`,
         pages: selectedPack.units,
         copies: 1,
@@ -137,7 +137,7 @@ export const VistaprintCorporateGstDesk: React.FC<VistaprintCorporateGstDeskProp
         <div>
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-300 font-bold px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40">
-              VISTAPRINT B2B & GST DESK
+              EPOG B2B & GST DESK
             </span>
             <span className="text-xs text-gray-400 font-mono">HSN 4911 / 4817 / 6109</span>
           </div>
@@ -167,7 +167,7 @@ export const VistaprintCorporateGstDesk: React.FC<VistaprintCorporateGstDeskProp
           <div className="bg-[#0c1230] border border-[#232d5c] rounded-2xl p-4 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold text-white uppercase tracking-wider">
-                Vistaprint India Corporate Brand Bundles
+                ePOG BrandPress Corporate Brand Bundles
               </h3>
               <span className="text-[10px] text-cyan-300 font-mono">B2B Volume Tier</span>
             </div>
@@ -334,7 +334,7 @@ export const VistaprintCorporateGstDesk: React.FC<VistaprintCorporateGstDeskProp
             <div className="flex items-center justify-between pb-2 border-b border-[#1b2654]">
               <div>
                 <div className="text-xs font-bold text-white">GST TAX INVOICE</div>
-                <div className="text-[9.5px] text-gray-400">ePOG Vistaprint Hub • B2B Desk</div>
+                <div className="text-[9.5px] text-gray-400">ePOG ePOG BrandPress Hub • B2B Desk</div>
               </div>
               <span className="text-[10px] text-emerald-400 font-bold bg-emerald-500/20 px-2 py-0.5 rounded border border-emerald-500/30">
                 100% ITC ELIGIBLE
@@ -405,4 +405,4 @@ export const VistaprintCorporateGstDesk: React.FC<VistaprintCorporateGstDeskProp
   );
 };
 
-export default VistaprintCorporateGstDesk;
+export default EpogPressCorporateGstDesk;

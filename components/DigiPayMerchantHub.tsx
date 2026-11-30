@@ -18,7 +18,7 @@ import { BiometricAuthModal, BiometricAuthResult } from "./BiometricAuthModal";
 import { CameraCaptureModal } from "./CameraCaptureModal";
 import { DigiPayThermalReceiptModal } from "./DigiPayThermalReceiptModal";
 import { UPIPaymentGatewayModal } from "./UPIPaymentGatewayModal";
-import { EPOGLogo } from "./PrintGoLogo";
+import { EPOGLogo } from "./EpogLogo";
 import { CreditScoreChecker } from "./CreditScoreChecker";
 import { CREDIT_CHECK_PRICING } from "../data/creditScoreData";
 import { PaymentGatewayIntegrationSuite } from "./PaymentGatewayIntegrationSuite";
@@ -596,7 +596,7 @@ export const DigiPayMerchantHub: React.FC<DigiPayMerchantHubProps> = ({
     } else if (onSpoolJobToPrinter) {
       onSpoolJobToPrinter({
         id: `JOB-CR-${Date.now().toString().slice(-4)}`,
-        source: "PrintGo Pay CSP",
+        source: "ePOG Pay CSP",
         file: `${report.bureau}_Credit_Health_Report_${report.citizenName.replace(/\s+/g, "_")}.pdf`,
         pages: format === "pvc_card" ? 1 : 2,
         copies: 1,

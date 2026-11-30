@@ -17,7 +17,7 @@ export const INDIAN_LANGUAGES: LanguageOption[] = [
     script: "Latin",
     region: "Pan-India / Central",
     ttsCode: "en-IN",
-    greeting: "Welcome to PrintGo Retail Hub & State Services",
+    greeting: "Welcome to ePOG Retail Hub & State Services",
     welcomeMessage: "Select any Central or State Government citizen certificate, land record, or smart PVC card.",
   },
   {

@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 
-export interface PrintoDocumentPrintingSuiteProps {
+export interface EpogHubDocumentPrintingSuiteProps {
   onSpoolJob?: (job: {
     id: string;
     source: string;
@@ -21,10 +21,10 @@ export interface PrintoDocumentPrintingSuiteProps {
   selectedStoreName?: string;
 }
 
-export function PrintoDocumentPrintingSuite({
+export function EpogHubDocumentPrintingSuite({
   onSpoolJob,
-  selectedStoreName = "Printo Koramangala Hub"
-}: PrintoDocumentPrintingSuiteProps) {
+  selectedStoreName = "ePOG Hub Koramangala Hub"
+}: EpogHubDocumentPrintingSuiteProps) {
   // Document Parameters
   const [docType, setDocType] = useState<"thesis" | "report" | "manual" | "portfolio" | "legal">("thesis");
   const [totalPages, setTotalPages] = useState<number>(120);
@@ -109,7 +109,7 @@ export function PrintoDocumentPrintingSuite({
     if (onSpoolJob) {
       onSpoolJob({
         id: jobId,
-        source: "Printo Document Suite",
+        source: "ePOG Hub Document Suite",
         file: `${thesisTitle.slice(0, 24).trim()}.pdf`,
         pages: totalPages,
         copies,
@@ -142,7 +142,7 @@ export function PrintoDocumentPrintingSuite({
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs font-bold mb-2">
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Printo Fast Document & Dissertation Binding OS</span>
+              <span>ePOG Hub Fast Document & Dissertation Binding OS</span>
             </div>
             <h2 className="text-2xl font-black text-white flex items-center gap-2">
               Document Printing & Thesis Hardbound Workshop

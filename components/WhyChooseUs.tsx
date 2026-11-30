@@ -18,9 +18,9 @@ const WhyChooseUs: React.FC = () => {
         <div className="container mx-auto px-6 relative z-10">
             <div className="text-center mb-12">
                 <span className="text-cyan-400 font-bold font-mono tracking-wider text-xs bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-400/30">
-                  PRINTGO RETAIL ADVANTAGE
+                  EPOG RETAIL ADVANTAGE
                 </span>
-                <h2 className="text-3xl md:text-4xl font-extrabold mt-3">Why Thousands Choose PrintGo</h2>
+                <h2 className="text-3xl md:text-4xl font-extrabold mt-3">Why Thousands Choose ePOG</h2>
                 <p className="text-gray-300 max-w-2xl mx-auto mt-2 text-sm">
                   The quickest, most reliable retail printing and digital fulfillment network delivered to your doorstep in 15 minutes.
                 </p>
@@ -38,7 +38,7 @@ const WhyChooseUs: React.FC = () => {
                 <Feature icon={<svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>} title="Multi-Grade Hot Thermal Lamination">
                     Wide selection of 80 to 250 Micron glossy, matte anti-glare, and heavy-duty rigid thermal protective seals.
                 </Feature>
-                <Feature icon={<svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>} title="Integrated PrintGo Merchant Banking">
+                <Feature icon={<svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>} title="Integrated ePOG Merchant Banking">
                     Full AePS biometric cash withdrawals, Micro-ATM, 24x7 IMPS remittance, and instant Soundbox payment alerts.
                 </Feature>
                 <Feature icon={<svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>} title="Automated Windows Print Agent">

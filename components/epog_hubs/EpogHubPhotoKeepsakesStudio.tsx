@@ -66,7 +66,7 @@ export const PHOTO_PRODUCTS: Record<PhotoProductType, PhotoProductConfig> = {
   }
 };
 
-export interface PrintoPhotoKeepsakesStudioProps {
+export interface EpogHubPhotoKeepsakesStudioProps {
   onSpoolJob?: (job: {
     id: string;
     source: string;
@@ -81,10 +81,10 @@ export interface PrintoPhotoKeepsakesStudioProps {
   selectedStoreName?: string;
 }
 
-export function PrintoPhotoKeepsakesStudio({
+export function EpogHubPhotoKeepsakesStudio({
   onSpoolJob,
-  selectedStoreName = "Printo Koramangala Hub"
-}: PrintoPhotoKeepsakesStudioProps) {
+  selectedStoreName = "ePOG Hub Koramangala Hub"
+}: EpogHubPhotoKeepsakesStudioProps) {
   const [selectedProduct, setSelectedProduct] = useState<PhotoProductType>("acrylic_panel");
   const [selectedSize, setSelectedSize] = useState<string>(PHOTO_PRODUCTS.acrylic_panel.defaultSize);
   const [activeFilter, setActiveFilter] = useState<"vibrant" | "natural" | "bw" | "sepia">("vibrant");
@@ -120,7 +120,7 @@ export function PrintoPhotoKeepsakesStudio({
     if (onSpoolJob) {
       onSpoolJob({
         id: jobId,
-        source: "Printo Photo Keepsakes Studio",
+        source: "ePOG Hub Photo Keepsakes Studio",
         file: `${product.title} (${selectedSize})`,
         pages: 1,
         copies: qty,
@@ -141,7 +141,7 @@ export function PrintoPhotoKeepsakesStudio({
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs font-bold mb-2">
               <Camera className="w-3.5 h-3.5" />
-              <span>Printo Photo Decor & Premium Keepsakes Studio</span>
+              <span>ePOG Hub Photo Decor & Premium Keepsakes Studio</span>
             </div>
             <h2 className="text-2xl font-black text-white flex items-center gap-2">
               Frameless Acrylic, Canvas Gallery Wraps & Magic Photo Gifts

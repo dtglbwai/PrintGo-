@@ -701,7 +701,7 @@ export const KYCFulfillmentHub: React.FC<KYCFulfillmentHubProps> = ({
                   <span className="text-[10px] font-mono text-emerald-400 font-bold">⚡ Express</span>
                 </div>
                 <p className="text-[10.5px] text-gray-400">
-                  Dispatched via local PrintGo Electric EV Partner in a sealed waterproof tamper-proof security cover.
+                  Dispatched via local ePOG Electric EV Partner in a sealed waterproof tamper-proof security cover.
                 </p>
               </div>
 

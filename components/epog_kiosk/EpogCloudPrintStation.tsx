@@ -5,10 +5,10 @@ import {
   Lock, ArrowRight, Clock, Award, ShieldAlert, Sparkles, Check
 } from "lucide-react";
 import confetti from "canvas-confetti";
-import { VendoprintKiosk } from "./VendoprintKioskNetwork";
+import { EpogKiosk } from "./EpogKioskNetwork";
 
-interface VendoprintCloudPrintStationProps {
-  selectedKiosk: VendoprintKiosk;
+interface EpogCloudPrintStationProps {
+  selectedKiosk: EpogKiosk;
   onSpoolJob?: (jobData: {
     id: string;
     productName: string;
@@ -20,7 +20,7 @@ interface VendoprintCloudPrintStationProps {
   onLaunchKioskSimulator?: (pinCode: string, token: string, jobDetails: any) => void;
 }
 
-export const VendoprintCloudPrintStation: React.FC<VendoprintCloudPrintStationProps> = ({
+export const EpogCloudPrintStation: React.FC<EpogCloudPrintStationProps> = ({
   selectedKiosk,
   onSpoolJob,
   onLaunchKioskSimulator
@@ -105,7 +105,7 @@ export const VendoprintCloudPrintStation: React.FC<VendoprintCloudPrintStationPr
       if (onSpoolJob) {
         onSpoolJob({
           id: token,
-          productName: `Vendoprint 60s Kiosk Print: ${fileName}`,
+          productName: `ePOG AutoKiosk 60s Kiosk Print: ${fileName}`,
           specs: `${totalPages} Pages (${effectiveBwPages} B&W, ${effectiveColorPages} Color), ${paperStock.toUpperCase()}, ${duplexMode.toUpperCase()}`,
           qty: copies,
           totalAmount: totalAmount,
@@ -128,7 +128,7 @@ export const VendoprintCloudPrintStation: React.FC<VendoprintCloudPrintStationPr
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 text-xs font-bold mb-2">
             <Zap className="w-3.5 h-3.5" />
-            VENDOPRINT CLOUD PRINT STATION • DISPATCH TO ROBOTIC KIOSK
+            EPOG AUTOKIOSK CLOUD PRINT STATION • DISPATCH TO ROBOTIC KIOSK
           </div>
           <h2 className="text-xl md:text-2xl font-black text-white">
             Instant Cloud Print &amp; Smart-Slot Dispenser

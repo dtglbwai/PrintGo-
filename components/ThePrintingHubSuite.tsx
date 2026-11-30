@@ -12,19 +12,19 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import QRCode from "qrcode";
-import { PrintoStoreLocator, PRINTO_STORES, PrintoStore } from "./printo/PrintoStoreLocator";
-import { PrintoDocumentPrintingSuite } from "./printo/PrintoDocumentPrintingSuite";
-import { PrintoCorporateGiftsHub } from "./printo/PrintoCorporateGiftsHub";
-import { PrintoPhotoKeepsakesStudio } from "./printo/PrintoPhotoKeepsakesStudio";
-import { PrintoDesignAssistModal } from "./printo/PrintoDesignAssistModal";
-import { PrintoCorporateBusinessDesk } from "./printo/PrintoCorporateBusinessDesk";
-import { VendoprintKioskNetwork, VENDOPRINT_KIOSKS, VendoprintKiosk } from "./vendoprint/VendoprintKioskNetwork";
-import { VendoprintCloudPrintStation } from "./vendoprint/VendoprintCloudPrintStation";
-import { VendoprintSmartSlotSimulator } from "./vendoprint/VendoprintSmartSlotSimulator";
-import { OlaColourWorksheetStudio, OLA_WORKSHEETS, WorksheetItem } from "./olacolour/OlaColourWorksheetStudio";
-import { OlaColourCompanionPlayer } from "./olacolour/OlaColourCompanionPlayer";
-import { MyPrintWarriorStudio } from "./dtf_warrior/MyPrintWarriorStudio";
-import { EddiesPdfToolbox } from "./eddies_pdf/EddiesPdfToolbox";
+import { EpogHubStoreLocator, EPOG_HUB_STORES, EpogHubStore } from "./epog_hubs/EpogHubStoreLocator";
+import { EpogHubDocumentPrintingSuite } from "./epog_hubs/EpogHubDocumentPrintingSuite";
+import { EpogHubCorporateGiftsHub } from "./epog_hubs/EpogHubCorporateGiftsHub";
+import { EpogHubPhotoKeepsakesStudio } from "./epog_hubs/EpogHubPhotoKeepsakesStudio";
+import { EpogHubDesignAssistModal } from "./epog_hubs/EpogHubDesignAssistModal";
+import { EpogHubCorporateBusinessDesk } from "./epog_hubs/EpogHubCorporateBusinessDesk";
+import { EpogKioskNetwork, EPOG_KIOSKS, EpogKiosk } from "./epog_kiosk/EpogKioskNetwork";
+import { EpogCloudPrintStation } from "./epog_kiosk/EpogCloudPrintStation";
+import { EpogSmartSlotSimulator } from "./epog_kiosk/EpogSmartSlotSimulator";
+import { EpogEduWorksheetStudio, EPOG_EDU_WORKSHEETS, WorksheetItem } from "./epog_edu/EpogEduWorksheetStudio";
+import { EpogEduCompanionPlayer } from "./epog_edu/EpogEduCompanionPlayer";
+import { EpogDtfGangStudio } from "./epog_merch/EpogDtfGangStudio";
+import { EpogPdfToolbox } from "./epog_pdf/EpogPdfToolbox";
 
 export interface ThePrintingHubSuiteProps {
   currentLang?: string;
@@ -551,7 +551,7 @@ export const PRINT_PRODUCTS: PrintProduct[] = [
       { qty: 100, discountPercent: 35 }
     ]
   },
-  // 8. Printo Signature Innovations
+  // 8. ePOG Hub Signature Innovations
   {
     id: "prod-thesis-binding",
     category: "stationery",
@@ -559,7 +559,7 @@ export const PRINT_PRODUCTS: PrintProduct[] = [
     code: "THESIS-GOLD-FOIL",
     tagline: "University Approved Leatherette • Hot Foil Gold/Silver Embossed Spine",
     description: "Official PhD, Master's, and B.Tech thesis dissertation binding. Precision hot foil lettering on front and spine with satin ribbon marker.",
-    badge: "PRINTO CAMPUS",
+    badge: "EPOG HUB CAMPUS",
     minQty: 1,
     basePricePerUnit: 380,
     hsnCode: "4901",
@@ -759,11 +759,11 @@ export const PRINT_PRODUCTS: PrintProduct[] = [
       { qty: 250, discountPercent: 25 }
     ]
   },
-  // 9. Vendoprint & Ola Colour Innovations
+  // 9. ePOG AutoKiosk & ePOG EduPrint Innovations
   {
-    id: "prod-vendoprint-instant",
+    id: "prod-epog-autokiosk-instant",
     category: "stationery",
-    name: "Vendoprint 60s Automated Kiosk Print",
+    name: "ePOG AutoKiosk 60s Automated Kiosk Print",
     code: "VP-CLOUD-KIOSK",
     tagline: "High-Speed Laser Duplex • Patented Smart-Slot Locked Privacy",
     description: "Upload via phone or cloud, choose any 24/7 automated kiosk, pay cashless via UPI QR, and retrieve your document from a private servo-locked slot in <60 seconds.",
@@ -791,9 +791,9 @@ export const PRINT_PRODUCTS: PrintProduct[] = [
     ]
   },
   {
-    id: "prod-olacolour-worksheet",
+    id: "prod-epog-edu-worksheet",
     category: "stationery",
-    name: "Ola Colour Personalized Learning Worksheet",
+    name: "ePOG EduPrint Personalized Learning Worksheet",
     code: "OLA-PRINT-WS",
     tagline: "Screen-Free Vector Printables • Phonics Audio Companion QR",
     description: "Personalized educational worksheets with student name, school grade, and encouragement badge. High-contrast eco outline or vibrant laser color.",
@@ -820,9 +820,9 @@ export const PRINT_PRODUCTS: PrintProduct[] = [
     ]
   },
   {
-    id: "prod-olacolour-booklet",
+    id: "prod-epog-edu-booklet",
     category: "stationery",
-    name: "Ola Colour 24-Page Bound Activity Workbook",
+    name: "ePOG EduPrint 24-Page Bound Activity Workbook",
     code: "OLA-BOOKLET-24P",
     tagline: "Personalized Calm Learning Curriculum • Saddle-Stitch or Metal Wiro",
     description: "Complete curated activity workbook tailored to preschool, kindergarten, or early STEM. Includes 300 GSM laminated cover and child's nameplate.",
@@ -847,15 +847,15 @@ export const PRINT_PRODUCTS: PrintProduct[] = [
       { qty: 25, discountPercent: 25 }
     ]
   },
-  // 10. MyPrintWarrior DTF & EddiesPDF Innovations
+  // 10. ePOG MerchPOD DTF & ePOG PrepressPDF Innovations
   {
     id: "prod-mpw-dtf-gang",
     category: "apparel_gifts",
-    name: "MyPrintWarrior 24\" DTF Master Gang Sheet",
+    name: "ePOG MerchPOD 24\" DTF Master Gang Sheet",
     code: "MPW-DTF-GANG-24",
     tagline: "Direct-to-Film • 100% White Choke Underbase • 160°C Heat Press",
     description: "Multi-design gang sheet roll printing with thermoset polyurethane powder curing. Ready for instant 15-second heat transfer on 100% cotton, polyester, denim, and caps with 50+ wash longevity.",
-    badge: "MYPRINTWARRIOR DTF",
+    badge: "EPOG MERCHPOD DTF",
     minQty: 1,
     basePricePerUnit: 299,
     hsnCode: "8443",
@@ -880,7 +880,7 @@ export const PRINT_PRODUCTS: PrintProduct[] = [
   {
     id: "prod-mpw-uvdtf-stickers",
     category: "stickers",
-    name: "MyPrintWarrior UV DTF 3D Embossed Varnish Decal",
+    name: "ePOG MerchPOD UV DTF 3D Embossed Varnish Decal",
     code: "MPW-UVDTF-3D",
     tagline: "Cold Peel-and-Stick • Gloss Varnish Relief • Glass & Metal Decal",
     description: "No heat press required! Transfer full-color prints with raised 3D clear tactile varnish directly onto glass tumblers, metal flasks, wood plaques, laptops, and hard substrates.",
@@ -906,13 +906,13 @@ export const PRINT_PRODUCTS: PrintProduct[] = [
     ]
   },
   {
-    id: "prod-eddies-prepress-pdf",
+    id: "prod-epog-prepress-pdf",
     category: "stationery",
-    name: "EddiesPDF Prepress Imposition & CTP Plates",
-    code: "EDDIES-PREPRESS-CTP",
+    name: "ePOG PrepressPDF Prepress Imposition & CTP Plates",
+    code: "EPOG-PREPRESS-CTP",
     tagline: "100% In-Browser Privacy • Saddle-Stitch Booklets • 300 DPI CTP RIP",
     description: "Automated N-up booklet signature imposition, 3mm bleed margin expansion, printer crop marks, CMYK color density bars, and Bates numbering directly in the browser.",
-    badge: "EDDIESPDF ENGINE",
+    badge: "EPOG PDF ENGINE",
     minQty: 1,
     basePricePerUnit: 25,
     hsnCode: "4911",
@@ -1179,21 +1179,21 @@ export function ThePrintingHubSuite({
   onClose,
   onOpenStorePos
 }: ThePrintingHubSuiteProps) {
-  // Navigation tabs (Printo + Vendoprint + Ola Colour + MyPrintWarrior + EddiesPDF)
+  // Navigation tabs (ePOG Hub + ePOG AutoKiosk + ePOG EduPrint + ePOG MerchPOD + ePOG PrepressPDF)
   type HubTab =
     | "catalog"
     | "calculator"
-    | "myprintwarrior_dtf"
-    | "eddies_pdf"
+    | "epog_dtf_gang"
+    | "epog_pdf"
     | "store_locator"
     | "document_printing"
     | "corporate_gifts"
     | "photo_keepsakes"
-    | "vendoprint_kiosks"
-    | "vendoprint_cloud"
-    | "vendoprint_simulator"
-    | "olacolour_worksheets"
-    | "olacolour_player"
+    | "epog_autokiosks"
+    | "epog_cloud_station"
+    | "epog_slot_simulator"
+    | "epog_edu_worksheets"
+    | "epog_edu_player"
     | "preflight"
     | "mockup_studio"
     | "production"
@@ -1203,11 +1203,11 @@ export function ThePrintingHubSuite({
     | "templates";
 
   const [activeTab, setActiveTab] = useState<HubTab>("catalog");
-  const [selectedPrintoStore, setSelectedPrintoStore] = useState<PrintoStore>(PRINTO_STORES[0]);
+  const [selectedEpogHubStore, setSelectedEpogHubStore] = useState<EpogHubStore>(EPOG_HUB_STORES[0]);
   const [showDesignAssistModal, setShowDesignAssistModal] = useState<boolean>(false);
 
-  // Vendoprint 24/7 Automated Kiosk State
-  const [selectedVendoprintKiosk, setSelectedVendoprintKiosk] = useState<VendoprintKiosk>(VENDOPRINT_KIOSKS[0]);
+  // ePOG AutoKiosk 24/7 Automated Kiosk State
+  const [selectedEpogKiosk, setSelectedEpogKiosk] = useState<EpogKiosk>(EPOG_KIOSKS[0]);
   const [simulatorPin, setSimulatorPin] = useState<string>("849201");
   const [simulatorToken, setSimulatorToken] = useState<string>("VP-BLR-84920");
   const [simulatorJobDetails, setSimulatorJobDetails] = useState<any>({
@@ -1215,11 +1215,11 @@ export function ThePrintingHubSuite({
     totalPages: 12,
     totalAmount: 48,
     selectedBay: 3,
-    kioskName: VENDOPRINT_KIOSKS[0].name
+    kioskName: EPOG_KIOSKS[0].name
   });
 
-  // Ola Colour Educational Worksheets State
-  const [selectedOlaWorksheet, setSelectedOlaWorksheet] = useState<WorksheetItem>(OLA_WORKSHEETS[0]);
+  // ePOG EduPrint Educational Worksheets State
+  const [selectedOlaWorksheet, setSelectedOlaWorksheet] = useState<WorksheetItem>(EPOG_EDU_WORKSHEETS[0]);
 
   // Selected Category in Catalog
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -1716,7 +1716,7 @@ export function ThePrintingHubSuite({
                 </span>
               </div>
               <p className="text-xs text-gray-400 flex items-center gap-2">
-                Commercial Web-to-Print • MyPrintWarrior DTF &amp; UV • EddiesPDF Prepress • Vendoprint Kiosks • Ola Colour • Printo 40+ Hubs • 100% On-Spot (No Dropship)
+                Commercial Web-to-Print • ePOG MerchPOD DTF &amp; UV • ePOG PrepressPDF Prepress • ePOG AutoKiosk Kiosks • ePOG EduPrint • ePOG Hub 40+ Hubs • 100% On-Spot (No Dropship)
               </p>
             </div>
           </div>
@@ -1725,9 +1725,9 @@ export function ThePrintingHubSuite({
           <div className="flex items-center flex-wrap gap-2.5">
             {/* DTF Gang Sheet Quick Pill */}
             <button
-              onClick={() => setActiveTab("myprintwarrior_dtf")}
+              onClick={() => setActiveTab("epog_dtf_gang")}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 text-orange-300 text-xs font-semibold transition"
-              title="MyPrintWarrior 24-inch DTF & UV DTF Gang Sheet Roll Studio"
+              title="ePOG MerchPOD 24-inch DTF & UV DTF Gang Sheet Roll Studio"
             >
               <Flame className="w-3.5 h-3.5 text-orange-400 animate-pulse" />
               <span>DTF Gang Roll:</span>
@@ -1735,47 +1735,47 @@ export function ThePrintingHubSuite({
               <span className="text-[10px] text-amber-400 font-mono font-bold">• 160°C TPU</span>
             </button>
 
-            {/* EddiesPDF Prepress Pill */}
+            {/* ePOG PrepressPDF Prepress Pill */}
             <button
-              onClick={() => setActiveTab("eddies_pdf")}
+              onClick={() => setActiveTab("epog_pdf")}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-300 text-xs font-semibold transition"
-              title="EddiesPDF In-Browser Prepress PDF Swiss Army Knife"
+              title="ePOG PrepressPDF In-Browser Prepress PDF Swiss Army Knife"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
-              <span>EddiesPDF:</span>
+              <span>ePOG PrepressPDF:</span>
               <span className="text-white font-bold">Client CTP</span>
               <span className="text-[10px] text-emerald-400 font-mono font-bold">• 100% Private</span>
             </button>
 
-            {/* Vendoprint Kiosk Pill */}
+            {/* ePOG AutoKiosk Kiosk Pill */}
             <button
-              onClick={() => setActiveTab("vendoprint_kiosks")}
+              onClick={() => setActiveTab("epog_autokiosks")}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-semibold transition"
-              title="Vendoprint 24/7 automated kiosk network"
+              title="ePOG AutoKiosk 24/7 automated kiosk network"
             >
               <Cpu className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-              <span>Vendoprint:</span>
-              <span className="text-white font-bold">{selectedVendoprintKiosk.id}</span>
+              <span>ePOG AutoKiosk:</span>
+              <span className="text-white font-bold">{selectedEpogKiosk.id}</span>
               <span className="text-[10px] text-emerald-400 font-mono font-bold">&lt;60s Free</span>
             </button>
 
-            {/* Printo Store Selector Badge */}
+            {/* ePOG Hub Store Selector Badge */}
             <button
               onClick={() => setActiveTab("store_locator")}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-semibold transition"
-              title="Click to change Printo store pickup location"
+              title="Click to change ePOG Hub store pickup location"
             >
               <MapPin className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Printo:</span>
-              <span className="text-white font-bold">{selectedPrintoStore.name.replace("Printo ", "")}</span>
+              <span>ePOG Hub:</span>
+              <span className="text-white font-bold">{selectedEpogHubStore.name.replace("ePOG Hub ", "")}</span>
               <span className="text-[10px] text-emerald-400 font-mono font-bold">• 2-Hr</span>
             </button>
 
-            {/* Hire a Printo Designer Trigger */}
+            {/* Hire a ePOG Hub Designer Trigger */}
             <button
               onClick={() => setShowDesignAssistModal(true)}
               className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
-              title="Hire a Printo Designer for 30-min express assistance (₹299)"
+              title="Hire a ePOG Hub Designer for 30-min express assistance (₹299)"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
               <span>Hire Designer (₹299)</span>
@@ -1845,16 +1845,16 @@ export function ThePrintingHubSuite({
           {[
             { id: "catalog", label: "Product Catalog (50+)", icon: Package, badge: "Full Spectrum" },
             { id: "calculator", label: "Instant Price Calculator", icon: Sliders, badge: "On-Spot Slabs" },
-            { id: "myprintwarrior_dtf", label: "MyPrintWarrior DTF & UV", icon: Flame, badge: "24\" Gang Roll" },
-            { id: "eddies_pdf", label: "EddiesPDF Prepress Swiss Army", icon: FileText, badge: "Client-Side CTP" },
-            { id: "vendoprint_kiosks", label: "Vendoprint Kiosk Network", icon: Cpu, badge: "24/7 IoT Map" },
-            { id: "vendoprint_cloud", label: "Vendoprint Cloud Print", icon: Zap, badge: "<60s Dispenser" },
-            { id: "vendoprint_simulator", label: "Vendoprint Smart-Slot Kiosk", icon: Smartphone, badge: "Servo Bay" },
-            { id: "olacolour_worksheets", label: "Ola Colour Printables", icon: BookOpen, badge: "Screen-Free" },
-            { id: "olacolour_player", label: "Ola Colour Phonics Player", icon: Volume2, badge: "Pronounce" },
-            { id: "store_locator", label: "Printo Store Locator", icon: MapPin, badge: "40+ Hubs" },
+            { id: "epog_dtf_gang", label: "ePOG MerchPOD DTF & UV", icon: Flame, badge: "24\" Gang Roll" },
+            { id: "epog_pdf", label: "ePOG PrepressPDF Prepress Swiss Army", icon: FileText, badge: "Client-Side CTP" },
+            { id: "epog_autokiosks", label: "ePOG AutoKiosk Kiosk Network", icon: Cpu, badge: "24/7 IoT Map" },
+            { id: "epog_cloud_station", label: "ePOG AutoKiosk Cloud Print", icon: Zap, badge: "<60s Dispenser" },
+            { id: "epog_slot_simulator", label: "ePOG AutoKiosk Smart-Slot Kiosk", icon: Smartphone, badge: "Servo Bay" },
+            { id: "epog_edu_worksheets", label: "ePOG EduPrint Printables", icon: BookOpen, badge: "Screen-Free" },
+            { id: "epog_edu_player", label: "ePOG EduPrint Phonics Player", icon: Volume2, badge: "Pronounce" },
+            { id: "store_locator", label: "ePOG Hub Store Locator", icon: MapPin, badge: "40+ Hubs" },
             { id: "document_printing", label: "Document & Thesis Binding", icon: BookOpen, badge: "Gold Foil" },
-            { id: "corporate_gifts", label: "Corporate Gifting & Kits", icon: Gift, badge: "Printo Business" },
+            { id: "corporate_gifts", label: "Corporate Gifting & Kits", icon: Gift, badge: "ePOG Hub Business" },
             { id: "photo_keepsakes", label: "Photo Keepsakes & Acrylic", icon: Camera, badge: "Fine Art" },
             { id: "preflight", label: "Preflight Artwork Inspector", icon: FileCheck, badge: "DPI & Bleed" },
             { id: "mockup_studio", label: "Visual Customizer & 3D Mockup", icon: Palette, badge: "2D/3D Live" },
@@ -2486,121 +2486,121 @@ export function ThePrintingHubSuite({
         )}
 
         {/* ===================================================================
-            PRINTO TAB: 40+ RETAIL STORE LOCATOR & 2-HOUR PICKUP KIOSK
+            EPOG HUB TAB: 40+ RETAIL STORE LOCATOR & 2-HOUR PICKUP KIOSK
             =================================================================== */}
         {activeTab === "store_locator" && (
-          <PrintoStoreLocator
-            selectedStore={selectedPrintoStore}
+          <EpogHubStoreLocator
+            selectedStore={selectedEpogHubStore}
             onSelectStore={store => {
-              setSelectedPrintoStore(store);
+              setSelectedEpogHubStore(store);
             }}
           />
         )}
 
         {/* ===================================================================
-            PRINTO TAB: DOCUMENT PRINTING & THESIS / DISSERTATION BINDING
+            EPOG HUB TAB: DOCUMENT PRINTING & THESIS / DISSERTATION BINDING
             =================================================================== */}
         {activeTab === "document_printing" && (
-          <PrintoDocumentPrintingSuite
+          <EpogHubDocumentPrintingSuite
             onSpoolJob={onSpoolJob}
-            selectedStoreName={selectedPrintoStore.name}
+            selectedStoreName={selectedEpogHubStore.name}
           />
         )}
 
         {/* ===================================================================
-            PRINTO TAB: CORPORATE GIFTING & EMPLOYEE WELCOME ONBOARDING KITS
+            EPOG HUB TAB: CORPORATE GIFTING & EMPLOYEE WELCOME ONBOARDING KITS
             =================================================================== */}
         {activeTab === "corporate_gifts" && (
-          <PrintoCorporateGiftsHub
+          <EpogHubCorporateGiftsHub
             onSpoolJob={onSpoolJob}
-            selectedStoreName={selectedPrintoStore.name}
+            selectedStoreName={selectedEpogHubStore.name}
           />
         )}
 
         {/* ===================================================================
-            PRINTO TAB: PHOTO KEEPSAKES, FRAMELESS ACRYLIC & CANVAS ART
+            EPOG HUB TAB: PHOTO KEEPSAKES, FRAMELESS ACRYLIC & CANVAS ART
             =================================================================== */}
         {activeTab === "photo_keepsakes" && (
-          <PrintoPhotoKeepsakesStudio
+          <EpogHubPhotoKeepsakesStudio
             onSpoolJob={onSpoolJob}
-            selectedStoreName={selectedPrintoStore.name}
+            selectedStoreName={selectedEpogHubStore.name}
           />
         )}
 
         {/* ===================================================================
-            MYPRINTWARRIOR TAB: 24" DIRECT-TO-FILM (DTF) & UV DTF GANG ROLL
+            EPOG MERCHPOD TAB: 24" DIRECT-TO-FILM (DTF) & UV DTF GANG ROLL
             =================================================================== */}
-        {activeTab === "myprintwarrior_dtf" && (
-          <MyPrintWarriorStudio onSpoolJob={onSpoolJob} />
+        {activeTab === "epog_dtf_gang" && (
+          <EpogDtfGangStudio onSpoolJob={onSpoolJob} />
         )}
 
         {/* ===================================================================
-            EDDIESPDF TAB: 100% IN-BROWSER PREPRESS PDF SWISS ARMY KNIFE & CTP
+            EPOG PDF TAB: 100% IN-BROWSER PREPRESS PDF SWISS ARMY KNIFE & CTP
             =================================================================== */}
-        {activeTab === "eddies_pdf" && (
-          <EddiesPdfToolbox onSpoolJob={onSpoolJob} />
+        {activeTab === "epog_pdf" && (
+          <EpogPdfToolbox onSpoolJob={onSpoolJob} />
         )}
 
         {/* ===================================================================
-            VENDOPRINT TAB: 24/7 SELF-SERVICE AUTOMATED KIOSK NETWORK & IOT
+            EPOG AUTOKIOSK TAB: 24/7 SELF-SERVICE AUTOMATED KIOSK NETWORK & IOT
             =================================================================== */}
-        {activeTab === "vendoprint_kiosks" && (
-          <VendoprintKioskNetwork
-            selectedKiosk={selectedVendoprintKiosk}
-            onSelectKiosk={kiosk => setSelectedVendoprintKiosk(kiosk)}
-            onLaunchCloudPrint={() => setActiveTab("vendoprint_cloud")}
-            onLaunchSimulator={() => setActiveTab("vendoprint_simulator")}
+        {activeTab === "epog_autokiosks" && (
+          <EpogKioskNetwork
+            selectedKiosk={selectedEpogKiosk}
+            onSelectKiosk={kiosk => setSelectedEpogKiosk(kiosk)}
+            onLaunchCloudPrint={() => setActiveTab("epog_cloud_station")}
+            onLaunchSimulator={() => setActiveTab("epog_slot_simulator")}
           />
         )}
 
         {/* ===================================================================
-            VENDOPRINT TAB: INSTANT CLOUD PRINT STATION & DYNAMIC UPI QR
+            EPOG AUTOKIOSK TAB: INSTANT CLOUD PRINT STATION & DYNAMIC UPI QR
             =================================================================== */}
-        {activeTab === "vendoprint_cloud" && (
-          <VendoprintCloudPrintStation
-            selectedKiosk={selectedVendoprintKiosk}
+        {activeTab === "epog_cloud_station" && (
+          <EpogCloudPrintStation
+            selectedKiosk={selectedEpogKiosk}
             onSpoolJob={onSpoolJob}
             onLaunchKioskSimulator={(pin, token, details) => {
               setSimulatorPin(pin);
               setSimulatorToken(token);
               setSimulatorJobDetails(details);
-              setActiveTab("vendoprint_simulator");
+              setActiveTab("epog_slot_simulator");
             }}
           />
         )}
 
         {/* ===================================================================
-            VENDOPRINT TAB: PHYSICAL TOUCHSCREEN KIOSK & SMART-SLOT SIMULATOR
+            EPOG AUTOKIOSK TAB: PHYSICAL TOUCHSCREEN KIOSK & SMART-SLOT SIMULATOR
             =================================================================== */}
-        {activeTab === "vendoprint_simulator" && (
-          <VendoprintSmartSlotSimulator
+        {activeTab === "epog_slot_simulator" && (
+          <EpogSmartSlotSimulator
             initialPin={simulatorPin}
             initialToken={simulatorToken}
             jobDetails={simulatorJobDetails}
-            onClose={() => setActiveTab("vendoprint_kiosks")}
+            onClose={() => setActiveTab("epog_autokiosks")}
           />
         )}
 
         {/* ===================================================================
-            OLA COLOUR TAB: SCREEN-FREE EDUCATIONAL PRINTABLE WORKBOOK STUDIO
+            EPOG EDUPRINT TAB: SCREEN-FREE EDUCATIONAL PRINTABLE WORKBOOK STUDIO
             =================================================================== */}
-        {activeTab === "olacolour_worksheets" && (
-          <OlaColourWorksheetStudio
+        {activeTab === "epog_edu_worksheets" && (
+          <EpogEduWorksheetStudio
             onSpoolJob={onSpoolJob}
             onLaunchCompanionPlayer={ws => {
               setSelectedOlaWorksheet(ws);
-              setActiveTab("olacolour_player");
+              setActiveTab("epog_edu_player");
             }}
           />
         )}
 
         {/* ===================================================================
-            OLA COLOUR TAB: MULTIMODAL COMPANION AUDIO/VIDEO PRONUNCIATION PLAYER
+            EPOG EDUPRINT TAB: MULTIMODAL COMPANION AUDIO/VIDEO PRONUNCIATION PLAYER
             =================================================================== */}
-        {activeTab === "olacolour_player" && (
-          <OlaColourCompanionPlayer
+        {activeTab === "epog_edu_player" && (
+          <EpogEduCompanionPlayer
             currentWorksheet={selectedOlaWorksheet}
-            onClose={() => setActiveTab("olacolour_worksheets")}
+            onClose={() => setActiveTab("epog_edu_worksheets")}
           />
         )}
 
@@ -3851,11 +3851,11 @@ export function ThePrintingHubSuite({
         )}
 
         {/* ===================================================================
-            PRINTO TAB: ENTERPRISE BRAND VAULT, GST ITC & NET-30 PO CREDIT
+            EPOG HUB TAB: ENTERPRISE BRAND VAULT, GST ITC & NET-30 PO CREDIT
             =================================================================== */}
         {activeTab === "corporate_procurement" && (
-          <PrintoCorporateBusinessDesk
-            selectedStoreName={selectedPrintoStore.name}
+          <EpogHubCorporateBusinessDesk
+            selectedStoreName={selectedEpogHubStore.name}
             onSpoolJob={onSpoolJob}
           />
         )}
@@ -4358,12 +4358,12 @@ export function ThePrintingHubSuite({
       )}
 
       {/* =====================================================================
-          HIRE A PRINTO DESIGNER • EXPRESS DESIGN ASSIST MODAL (₹299)
+          HIRE A EPOG HUB DESIGNER • EXPRESS DESIGN ASSIST MODAL (₹299)
           ===================================================================== */}
-      <PrintoDesignAssistModal
+      <EpogHubDesignAssistModal
         isOpen={showDesignAssistModal}
         onClose={() => setShowDesignAssistModal(false)}
-        selectedStoreName={selectedPrintoStore.name}
+        selectedStoreName={selectedEpogHubStore.name}
         onApproveProof={proof => {
           handleSpoolOrderToQueue(
             `Designer Proof: ${proof.product}`,

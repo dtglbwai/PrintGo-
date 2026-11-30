@@ -4,16 +4,16 @@ import {
   RefreshCw, RotateCcw, Award, BookOpen, Heart,
   Globe, Sliders, ArrowRight, ShieldCheck, Check
 } from "lucide-react";
-import { WorksheetItem, OLA_WORKSHEETS } from "./OlaColourWorksheetStudio";
+import { WorksheetItem, EPOG_EDU_WORKSHEETS } from "./EpogEduWorksheetStudio";
 
-interface OlaColourCompanionPlayerProps {
+interface EpogEduCompanionPlayerProps {
   currentWorksheet?: WorksheetItem;
   onClose?: () => void;
   onSelectWorksheet?: (ws: WorksheetItem) => void;
 }
 
-export const OlaColourCompanionPlayer: React.FC<OlaColourCompanionPlayerProps> = ({
-  currentWorksheet = OLA_WORKSHEETS[0],
+export const EpogEduCompanionPlayer: React.FC<EpogEduCompanionPlayerProps> = ({
+  currentWorksheet = EPOG_EDU_WORKSHEETS[0],
   onClose,
   onSelectWorksheet
 }) => {
@@ -59,7 +59,7 @@ export const OlaColourCompanionPlayer: React.FC<OlaColourCompanionPlayerProps> =
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-xs font-bold mb-2">
             <Volume2 className="w-3.5 h-3.5 animate-pulse" />
-            OLA COLOUR COMPANION AUDIO/VIDEO PLAYER • SCREEN-FREE LEARNING
+            EPOG EDUPRINT COMPANION AUDIO/VIDEO PLAYER • SCREEN-FREE LEARNING
           </div>
           <h2 className="text-xl md:text-2xl font-black text-white">
             Multimodal Pronunciation &amp; Phonics Guide
@@ -230,11 +230,11 @@ export const OlaColourCompanionPlayer: React.FC<OlaColourCompanionPlayerProps> =
             </div>
           </div>
 
-          {/* Ola Colour Screen-Free Philosophy Card */}
+          {/* ePOG EduPrint Screen-Free Philosophy Card */}
           <div className="p-5 rounded-2xl bg-[#090517] border border-[#1d1240] space-y-2.5 text-xs text-gray-300">
             <div className="font-bold text-white flex items-center gap-1.5">
               <Heart className="w-4 h-4 text-pink-400" />
-              The Ola Colour Screen-Free Protocol:
+              The ePOG EduPrint Screen-Free Protocol:
             </div>
             <p className="text-gray-400 leading-relaxed text-[11px]">
               Children learn best with tangible tactile papers, crayons, and physical worksheets. The companion audio is designed for brief 2-minute auditory reference so the child spends 95% of their learning time interacting with real paper rather than staring at screens!

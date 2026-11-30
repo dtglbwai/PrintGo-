@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 
-interface VendoprintSmartSlotSimulatorProps {
+interface EpogSmartSlotSimulatorProps {
   initialPin?: string;
   initialToken?: string;
   jobDetails?: {
@@ -19,7 +19,7 @@ interface VendoprintSmartSlotSimulatorProps {
   onClose?: () => void;
 }
 
-export const VendoprintSmartSlotSimulator: React.FC<VendoprintSmartSlotSimulatorProps> = ({
+export const EpogSmartSlotSimulator: React.FC<EpogSmartSlotSimulatorProps> = ({
   initialPin = "849201",
   initialToken = "VP-BLR-84920",
   jobDetails = {
@@ -27,7 +27,7 @@ export const VendoprintSmartSlotSimulator: React.FC<VendoprintSmartSlotSimulator
     totalPages: 12,
     totalAmount: 48,
     selectedBay: 3,
-    kioskName: "Vendoprint Kiosk - Manyata Embassy Business Park"
+    kioskName: "ePOG AutoKiosk Kiosk - Manyata Embassy Business Park"
   },
   onClose
 }) => {
@@ -102,7 +102,7 @@ export const VendoprintSmartSlotSimulator: React.FC<VendoprintSmartSlotSimulator
             PATENTED HARDWARE SIMULATOR • SMART SLOT-SORTING ENGINE
           </div>
           <h2 className="text-xl md:text-2xl font-black text-white">
-            Vendoprint Kiosk Physical Touchscreen &amp; Servo Dispenser
+            ePOG AutoKiosk Kiosk Physical Touchscreen &amp; Servo Dispenser
           </h2>
           <p className="text-xs text-gray-400 mt-1">
             Simulating live hardware at: <span className="text-cyan-300 font-bold">{jobDetails.kioskName}</span>
@@ -127,7 +127,7 @@ export const VendoprintSmartSlotSimulator: React.FC<VendoprintSmartSlotSimulator
           <div className="flex items-center justify-between pb-3 border-b border-[#1b2b5d]">
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-emerald-400 animate-ping" />
-              <span className="font-mono text-xs font-black tracking-wider text-cyan-300">VENDOPRINT OS v4.2</span>
+              <span className="font-mono text-xs font-black tracking-wider text-cyan-300">EPOG KIOSK OS v4.2</span>
             </div>
             <div className="text-[11px] font-mono text-gray-400">
               TOUCHSCREEN READY • 24/7 ONLINE
@@ -389,7 +389,7 @@ export const VendoprintSmartSlotSimulator: React.FC<VendoprintSmartSlotSimulator
           <div className="p-4 rounded-xl bg-[#060c20] border border-[#1b2b5d] space-y-2 text-xs text-gray-300">
             <div className="font-bold text-white flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-cyan-400" />
-              Vendoprint Patented Hardware Innovations:
+              ePOG AutoKiosk Patented Hardware Innovations:
             </div>
             <ul className="list-disc list-inside space-y-1 text-gray-400 pl-1">
               <li>Smart Slot-Sorting System delivers printouts directly into isolated compartments.</li>

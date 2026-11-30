@@ -5,7 +5,7 @@ import {
   Sliders, BatteryCharging, Check, Lock, ChevronRight
 } from "lucide-react";
 
-export interface VendoprintKiosk {
+export interface EpogKiosk {
   id: string;
   name: string;
   location: string;
@@ -38,10 +38,10 @@ export interface VendoprintKiosk {
   lng: number;
 }
 
-export const VENDOPRINT_KIOSKS: VendoprintKiosk[] = [
+export const EPOG_KIOSKS: EpogKiosk[] = [
   {
     id: "VP-BLR-01",
-    name: "Vendoprint Kiosk - Manyata Embassy Business Park",
+    name: "ePOG AutoKiosk Kiosk - Manyata Embassy Business Park",
     location: "Block G3, Ground Floor Concierge, Outer Ring Rd",
     area: "Nagavara / Hebbal",
     city: "Bangalore",
@@ -60,7 +60,7 @@ export const VENDOPRINT_KIOSKS: VendoprintKiosk[] = [
   },
   {
     id: "VP-BLR-02",
-    name: "Vendoprint Kiosk - Kempegowda International Airport (T2)",
+    name: "ePOG AutoKiosk Kiosk - Kempegowda International Airport (T2)",
     location: "Departure Hall Check-In Bay 4, Near Gate 12",
     area: "Devanahalli",
     city: "Bangalore",
@@ -79,7 +79,7 @@ export const VENDOPRINT_KIOSKS: VendoprintKiosk[] = [
   },
   {
     id: "VP-BLR-03",
-    name: "Vendoprint Kiosk - WeWork Galaxy Residency Road",
+    name: "ePOG AutoKiosk Kiosk - WeWork Galaxy Residency Road",
     location: "43 Residency Rd, Shanthala Nagar, Atrium L1",
     area: "Residency Road / MG Road",
     city: "Bangalore",
@@ -98,7 +98,7 @@ export const VENDOPRINT_KIOSKS: VendoprintKiosk[] = [
   },
   {
     id: "VP-BLR-04",
-    name: "Vendoprint Kiosk - Indiranagar 100ft Metro Station",
+    name: "ePOG AutoKiosk Kiosk - Indiranagar 100ft Metro Station",
     location: "Platform 1 Concourse Level, Near Smart Gate B",
     area: "Indiranagar",
     city: "Bangalore",
@@ -117,7 +117,7 @@ export const VENDOPRINT_KIOSKS: VendoprintKiosk[] = [
   },
   {
     id: "VP-BLR-05",
-    name: "Vendoprint Kiosk - Forum Rex Walk Brigade Road",
+    name: "ePOG AutoKiosk Kiosk - Forum Rex Walk Brigade Road",
     location: "Ground Floor Atrium, Gaming & Food Zone Corridor",
     area: "Brigade Road / Ashok Nagar",
     city: "Bangalore",
@@ -136,7 +136,7 @@ export const VENDOPRINT_KIOSKS: VendoprintKiosk[] = [
   },
   {
     id: "VP-BLR-06",
-    name: "Vendoprint Kiosk - IISc Indian Institute of Science",
+    name: "ePOG AutoKiosk Kiosk - IISc Indian Institute of Science",
     location: "JRD Tata Memorial Library, Ground Concourse",
     area: "Malleshwaram",
     city: "Bangalore",
@@ -155,14 +155,14 @@ export const VENDOPRINT_KIOSKS: VendoprintKiosk[] = [
   }
 ];
 
-interface VendoprintKioskNetworkProps {
-  selectedKiosk: VendoprintKiosk;
-  onSelectKiosk: (kiosk: VendoprintKiosk) => void;
+interface EpogKioskNetworkProps {
+  selectedKiosk: EpogKiosk;
+  onSelectKiosk: (kiosk: EpogKiosk) => void;
   onLaunchCloudPrint: () => void;
   onLaunchSimulator: () => void;
 }
 
-export const VendoprintKioskNetwork: React.FC<VendoprintKioskNetworkProps> = ({
+export const EpogKioskNetwork: React.FC<EpogKioskNetworkProps> = ({
   selectedKiosk,
   onSelectKiosk,
   onLaunchCloudPrint,
@@ -172,7 +172,7 @@ export const VendoprintKioskNetwork: React.FC<VendoprintKioskNetworkProps> = ({
   const [filterCity] = useState("Bangalore");
   const [filterAvailability, setFilterAvailability] = useState<"all" | "available_now" | "24hrs">("all");
 
-  const filteredKiosks = VENDOPRINT_KIOSKS.filter(k => {
+  const filteredKiosks = EPOG_KIOSKS.filter(k => {
     const matchesSearch =
       k.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       k.area.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -193,13 +193,13 @@ export const VendoprintKioskNetwork: React.FC<VendoprintKioskNetworkProps> = ({
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs font-bold tracking-wide">
               <Cpu className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-              PATENTED SMART SLOT-SORTING KIOSKS • VENDOPRINT.IN TECHNOLOGY
+              PATENTED SMART SLOT-SORTING KIOSKS • EPOG AUTOKIOSK TECHNOLOGY
             </div>
             <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
               24/7 Automated Self-Service Cloud Printing Network
             </h2>
             <p className="text-sm text-gray-300 leading-relaxed">
-              Upload from your phone or laptop, pick your nearest automated Vendoprint kiosk, and retrieve your laser prints in <span className="text-cyan-300 font-semibold">under 60 seconds</span> from a private, servo-motor locked <span className="text-amber-300 font-semibold">Smart Slot</span> with zero human intervention and 100% military-grade file auto-purge.
+              Upload from your phone or laptop, pick your nearest automated ePOG AutoKiosk kiosk, and retrieve your laser prints in <span className="text-cyan-300 font-semibold">under 60 seconds</span> from a private, servo-motor locked <span className="text-amber-300 font-semibold">Smart Slot</span> with zero human intervention and 100% military-grade file auto-purge.
             </p>
           </div>
 
@@ -420,7 +420,7 @@ export const VendoprintKioskNetwork: React.FC<VendoprintKioskNetworkProps> = ({
                 filterAvailability === "all" ? "bg-cyan-500 text-gray-950 font-bold" : "text-gray-400 hover:text-white"
               }`}
             >
-              All Kiosks ({VENDOPRINT_KIOSKS.length})
+              All Kiosks ({EPOG_KIOSKS.length})
             </button>
             <button
               onClick={() => setFilterAvailability("available_now")}

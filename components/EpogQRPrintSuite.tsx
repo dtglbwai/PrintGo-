@@ -7,8 +7,9 @@ import {
   Info, ExternalLink, Send, Volume2, FileCheck, ArrowDown, ChevronDown, CheckCircle
 } from "lucide-react";
 import confetti from "canvas-confetti";
-import { PrintGoLogo } from "./PrintGoLogo";
+import { EpogLogo } from "./EpogLogo";
 import { playIndianLanguageVoiceAnnouncement } from "../data/languages";
+import { recordMinimalPrintLog } from "../utils/epogCacheMemory";
 
 // ---------------------------------------------------------------------------
 // Design Tokens & Color Palette
@@ -29,7 +30,7 @@ const C = {
   faint: "#5a6294",
 };
 
-export interface QRSePrintJob {
+export interface EpogQRPrintJob {
   id: string;
   customerName: string;
   phone: string;
@@ -98,12 +99,12 @@ const SAMPLE_DOCS = [
   { name: "Rental_Agreement_StampPaper_Legal.pdf", size: "1.1 MB", pages: 4, type: "legal" },
 ];
 
-export function QRSePrintSuite({
+export function EpogQRPrintSuite({
   currentLang = "en",
   onExternalSpool,
 }: {
   currentLang?: string;
-  onExternalSpool?: (job: QRSePrintJob) => void;
+  onExternalSpool?: (job: EpogQRPrintJob) => void;
 }) {
   // Main Suite Navigation
   const [activeTab, setActiveTab] = useState<
@@ -114,7 +115,7 @@ export function QRSePrintSuite({
   const [rates, setRates] = useState<ShopRates>(DEFAULT_RATES);
 
   // Active Job List
-  const [jobs, setJobs] = useState<QRSePrintJob[]>([
+  const [jobs, setJobs] = useState<EpogQRPrintJob[]>([
     {
       id: "QSP-9481",
       customerName: "Vikram Kumar",
@@ -180,7 +181,7 @@ export function QRSePrintSuite({
   const [activeCustomerStep, setActiveCustomerStep] = useState<"configure" | "preview" | "payment" | "printing_tracker" | "receipt">("configure");
   
   // Printing Tracker State
-  const [activeTrackingJob, setActiveTrackingJob] = useState<QRSePrintJob | null>(null);
+  const [activeTrackingJob, setActiveTrackingJob] = useState<EpogQRPrintJob | null>(null);
   const [printProgressPhase, setPrintProgressPhase] = useState<number>(1);
   const [isSimulatingPayment, setIsSimulatingPayment] = useState(false);
 
@@ -188,8 +189,8 @@ export function QRSePrintSuite({
   const [agentDaemonOnline, setAgentDaemonOnline] = useState(true);
   const [autoShredSeconds, setAutoShredSeconds] = useState(3);
   const [agentLogs, setAgentLogs] = useState<string[]>([
-    "[" + new Date().toLocaleTimeString() + "] [INFO] QR Se Print Desktop Agent v3.4.1 (x64 Windows) started.",
-    "[" + new Date().toLocaleTimeString() + "] [WS] Connected to wss://spooler.qrseprint.in/v2/stream [Shop: " + rates.shopName + "]",
+    "[" + new Date().toLocaleTimeString() + "] [INFO] ePOG QR-Print Desktop Agent v3.4.1 (x64 Windows) started.",
+    "[" + new Date().toLocaleTimeString() + "] [WS] Connected to wss://spooler.epog.print/v2/stream [Shop: " + rates.shopName + "]",
     "[" + new Date().toLocaleTimeString() + "] [PRINTER] HP LaserJet Pro M126 spooler mapped to PORT_RAW_9100 [ONLINE]",
     "[" + new Date().toLocaleTimeString() + "] [PRINTER] Epson EcoTank L3210 (Color) mapped to USB001 [ONLINE]",
     "[" + new Date().toLocaleTimeString() + "] [SECURITY] DoD 5220.22-M Zero-Trace Shredder Engine active.",
@@ -210,13 +211,13 @@ export function QRSePrintSuite({
   const [waAutoReplyOn, setWaAutoReplyOn] = useState(true);
   const [waRecipientNumber, setWaRecipientNumber] = useState("+91 ");
   const [waCustomMessage, setWaCustomMessage] = useState(
-    "Hello! Your print document is ready on Tray 1 at Sri Balaji DTP & Xerox Hub. Total amount paid: ₹18. Thank you for using QR Se Print! 📄⚡"
+    "Hello! Your print document is ready on Tray 1 at Sri Balaji DTP & Xerox Hub. Total amount paid: ₹18. Thank you for using ePOG QR-Print! 📄⚡"
   );
   const [waSentLogs, setWaSentLogs] = useState<{ time: string; to: string; text: string }[]>([
     {
       time: "10:14 AM",
       to: "+91 98450 12938",
-      text: "⚡ QR Se Print: Order #QSP-9481 (Karnataka_Land_RTC_Survey_52.pdf) printed & laminated! File securely shredded from server.",
+      text: "⚡ ePOG QR-Print: Order #QSP-9481 (Karnataka_Land_RTC_Survey_52.pdf) printed & laminated! File securely shredded from server.",
     },
   ]);
 
@@ -301,11 +302,11 @@ export function QRSePrintSuite({
 
       // Voice notification
       playIndianLanguageVoiceAnnouncement(
-        `₹${totalPrice} received on QR Se Print. Sending document to printer.`,
+        `₹${totalPrice} received on ePOG QR-Print. Sending document to printer.`,
         currentLang
       );
 
-      const newJob: QRSePrintJob = {
+      const newJob: EpogQRPrintJob = {
         id: `QSP-${Math.floor(1000 + Math.random() * 9000)}`,
         customerName: "Mobile User (Tabletop QR)",
         phone: "+91 98XXX X" + Math.floor(1000 + Math.random() * 9000),
@@ -348,6 +349,12 @@ export function QRSePrintSuite({
 
       setTimeout(() => {
         setPrintProgressPhase(4); // Completed & Zero-Trace Shredded!
+        recordMinimalPrintLog({
+          mobileNumber: newJob.phone,
+          bwPrints: colorMode === "bw" ? pagesToPrint * copies : 0,
+          colorPrints: colorMode === "color" ? pagesToPrint * copies : 0,
+          paperSize,
+        });
         setJobs((prev) =>
           prev.map((j) =>
             j.id === newJob.id
@@ -434,7 +441,7 @@ export function QRSePrintSuite({
 
   return (
     <div className="w-full bg-[#080b1a] text-slate-100 rounded-3xl border border-[#232d5c] shadow-2xl overflow-hidden">
-      {/* Top Banner: QR Se Print Official Header */}
+      {/* Top Banner: ePOG QR-Print Official Header */}
       <div className="bg-gradient-to-r from-[#0c1230] via-[#111a3d] to-[#0c1230] border-b border-[#232d5c] px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-300 shadow-lg shadow-cyan-500/10">
@@ -443,7 +450,7 @@ export function QRSePrintSuite({
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xl font-black tracking-tight text-white font-sans">
-                QR Se Print <span className="text-cyan-400">⚡</span>
+                ePOG QR-Print <span className="text-cyan-400">⚡</span>
               </span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                 0% Commission • Zero-Trace Privacy
@@ -479,7 +486,7 @@ export function QRSePrintSuite({
         </div>
       </div>
 
-      {/* Navigation Sub-Tabs of QR Se Print */}
+      {/* Navigation Sub-Tabs of ePOG QR-Print */}
       <div className="bg-[#0b1028] px-4 py-2 border-b border-[#232d5c] flex items-center gap-1.5 overflow-x-auto" style={{ scrollbarWidth: "none" }}>
         {[
           { key: "customer_flow", label: "📱 Customer Zero-App Portal", icon: Smartphone, badge: "Live Flow" },
@@ -891,14 +898,14 @@ export function QRSePrintSuite({
                     </p>
                   </div>
 
-                  {/* QR Se Print Zero-Trace Privacy Pledge */}
+                  {/* ePOG QR-Print Zero-Trace Privacy Pledge */}
                   <div className="bg-[#111a3d]/80 border border-emerald-500/30 rounded-2xl p-4 text-xs space-y-2">
                     <div className="flex items-center gap-2 text-emerald-400 font-bold">
                       <ShieldCheck size={16} />
                       <span>Zero-Trace Privacy Assurance</span>
                     </div>
                     <p className="text-gray-300 text-[11px] leading-relaxed">
-                      Unlike WhatsApp where cyber cafe operators retain your Aadhaar, bank statements, and photos on their computer forever, <strong>QR Se Print</strong> uses DoD 5220.22-M memory overwrite to automatically shred and wipe your file the microsecond it finishes printing!
+                      Unlike WhatsApp where cyber cafe operators retain your Aadhaar, bank statements, and photos on their computer forever, <strong>ePOG QR-Print</strong> uses DoD 5220.22-M memory overwrite to automatically shred and wipe your file the microsecond it finishes printing!
                     </p>
                     <div className="flex items-center gap-2 text-[10px] text-emerald-300/80 font-mono">
                       <span>✓ No File Left on Shop PC</span>
@@ -1102,7 +1109,7 @@ export function QRSePrintSuite({
                       <button
                         onClick={() => {
                           const waUrl = `https://wa.me/?text=${encodeURIComponent(
-                            `⚡ Print Invoice from ${rates.shopName}: Job #${activeTrackingJob.id} printed (${activeTrackingJob.actualPagesToPrint} pgs, ₹${activeTrackingJob.totalAmount}). File shredded safely via QR Se Print.`
+                            `⚡ Print Invoice from ${rates.shopName}: Job #${activeTrackingJob.id} printed (${activeTrackingJob.actualPagesToPrint} pgs, ₹${activeTrackingJob.totalAmount}). File shredded safely via ePOG QR-Print.`
                           )}`;
                           window.open(waUrl, "_blank");
                         }}
@@ -1166,7 +1173,7 @@ export function QRSePrintSuite({
                       ⚡
                     </span>
                     <span className="font-black text-base tracking-wide text-cyan-300">
-                      QR Se Print
+                      ePOG QR-Print
                     </span>
                   </div>
                   <span className="text-[10px] font-bold tracking-widest text-gray-300 uppercase font-mono">
@@ -1264,7 +1271,7 @@ export function QRSePrintSuite({
                 </div>
 
                 <div className="text-[10px] text-slate-500 font-medium mt-3">
-                  🔒 100% Confidential: Your files are automatically deleted after printing. Powered by qrseprint.in
+                  🔒 100% Confidential: Your files are automatically deleted after printing. Powered by epog.print
                 </div>
               </div>
 
@@ -1351,7 +1358,7 @@ export function QRSePrintSuite({
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => {
-                    const testJob: QRSePrintJob = {
+                    const testJob: EpogQRPrintJob = {
                       id: `QSP-${Math.floor(1000 + Math.random() * 9000)}`,
                       customerName: "Walk-in Customer",
                       phone: "+91 94481 " + Math.floor(10000 + Math.random() * 90000),
@@ -1479,7 +1486,7 @@ export function QRSePrintSuite({
                   </div>
                   <Monitor size={15} className="text-cyan-400" />
                   <span className="font-bold text-xs text-white font-mono">
-                    QRSePrint-Agent.exe (Windows 10/11 x64 Spooler Service)
+                    ePOG-QRPrint-Agent.exe (Windows 10/11 x64 Spooler Service)
                   </span>
                 </div>
 
@@ -1507,7 +1514,7 @@ export function QRSePrintSuite({
                       Cloud Gateway Link
                     </div>
                     <div className="text-sm font-black text-emerald-400 flex items-center gap-1.5 font-mono">
-                      <Wifi size={14} /> wss://spooler.qrseprint.in
+                      <Wifi size={14} /> wss://spooler.epog.print
                     </div>
                     <p className="text-[11px] text-gray-400 mt-1">
                       Latency: 14ms • Ping: OK • Shop ID: #BLJ-984
@@ -1809,7 +1816,7 @@ export function QRSePrintSuite({
 
                 <div className="bg-[#111a3d] border border-[#232d5c] rounded-xl p-3 text-xs space-y-1 font-mono">
                   <div className="text-gray-400 text-[10px]">WEBHOOK URL (n8n / ForgeChat):</div>
-                  <div className="text-cyan-300 font-bold truncate">https://api.qrseprint.in/v1/webhook/forgechat</div>
+                  <div className="text-cyan-300 font-bold truncate">https://api.epog.print/v1/webhook/notify</div>
                 </div>
 
                 <div className="space-y-2">

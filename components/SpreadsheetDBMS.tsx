@@ -56,7 +56,7 @@ export const SAAS_ROLES: SaaSUserRole[] = [
   {
     id: "usr_01",
     name: "Vikram Singhania (Super Admin)",
-    email: "admin@trueprintongo.in",
+    email: "admin@epog.print",
     roleKey: "super_admin",
     roleTitle: "Platform Super Admin & Owner",
     avatarBg: "from-cyan-500 to-blue-600",
@@ -75,7 +75,7 @@ export const SAAS_ROLES: SaaSUserRole[] = [
   {
     id: "usr_02",
     name: "Rajesh Sharma (Store Owner)",
-    email: "sharma.xerox@trueprintongo.in",
+    email: "sharma.xerox@epog.print",
     roleKey: "tenant_owner",
     roleTitle: "Tenant Store Owner / Franchise",
     avatarBg: "from-emerald-500 to-teal-600",
@@ -94,7 +94,7 @@ export const SAAS_ROLES: SaaSUserRole[] = [
   {
     id: "usr_03",
     name: "Rahul Verma (DTP Operator)",
-    email: "operator.rahul@trueprintongo.in",
+    email: "operator.rahul@epog.print",
     roleKey: "operator",
     roleTitle: "Counter Operator / DTP Specialist",
     avatarBg: "from-amber-500 to-orange-600",
@@ -113,7 +113,7 @@ export const SAAS_ROLES: SaaSUserRole[] = [
   {
     id: "usr_04",
     name: "Priya Nair (Cashier & Billing)",
-    email: "cashier.priya@trueprintongo.in",
+    email: "cashier.priya@epog.print",
     roleKey: "cashier",
     roleTitle: "Accounts & Cashier Desk",
     avatarBg: "from-purple-500 to-pink-600",

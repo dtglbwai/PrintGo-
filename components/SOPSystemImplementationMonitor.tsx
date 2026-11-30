@@ -8,7 +8,7 @@ import {
   Zap, Save
 } from "lucide-react";
 import confetti from "canvas-confetti";
-import { EPOGLogo } from "./PrintGoLogo";
+import { EPOGLogo } from "./EpogLogo";
 import { playIndianLanguageVoiceAnnouncement } from "../data/languages";
 
 export interface SOPStep {
@@ -101,7 +101,7 @@ export const OFFICIAL_SOPS: SOPProcedure[] = [
   {
     id: "sop_00_partner_onboarding",
     code: "SOP-ONB-01",
-    name: "Partner Network Onboarding & Self-Service Kiosk Deployment (PrintIt.cc Standard)",
+    name: "Partner Network Onboarding & Self-Service Kiosk Deployment (ePOG Cloud Standard)",
     shortDesc: "Comprehensive 4-phase standard operating procedure for onboarding retail DTP stores, Xerox centers, and kiosk partners onto the ePOG Print-on-Go Cloud Network.",
     department: "Partner Operations & Franchise Network",
     iconBg: "from-amber-500 via-pink-600 to-cyan-600",
@@ -321,7 +321,7 @@ export const OFFICIAL_SOPS: SOPProcedure[] = [
   {
     id: "sop_05_sla",
     code: "SOP-OPS-05",
-    name: "QR Se Print 15-Minute Hyper-Local Delivery SLA",
+    name: "ePOG QR-Print 15-Minute Hyper-Local Delivery SLA",
     shortDesc: "Standardized workflow from zero-app QR mobile scan to automatic pre-flighting, high-speed spooling, tamper-evident packing, and dispatch.",
     department: "Retail Dispatch & Express Fulfillment Desk",
     iconBg: "from-amber-500 via-orange-500 to-rose-600",
@@ -682,7 +682,7 @@ export const INITIAL_SOP_INCIDENTS: SOPAuditIncident[] = [
   {
     id: "INC-8820",
     sopCode: "SOP-OPS-05",
-    sopName: "QR Se Print 15-Minute SLA",
+    sopName: "ePOG QR-Print 15-Minute SLA",
     severity: "LOW",
     title: "Customer Heavy 180-Page Thesis Spooling",
     details: "High page count order queued. Multi-engine load balancer split pages across Engine-1 and Engine-2 to maintain 15-min delivery window.",
@@ -1067,7 +1067,7 @@ export const SOPSystemImplementationMonitor: React.FC<Props> = ({
       "3. Validating ePOGpay NPCI AePS & 4G Soundbox Switch... OK [Signal 96%]",
       "4. Scanning Class-3 Tehsildar DSC PKI Token... OK [Valid Cert]",
       "5. Verifying DoD 5220.22-M 7-Pass Kernel Shredder... OK [Queue Empty]",
-      "6. Checking QR Se Print Kiosk WebSocket Port 8443... OK [Listening]",
+      "6. Checking ePOG QR-Print Kiosk WebSocket Port 8443... OK [Listening]",
       "7. Validating State Revenue DBT API Gateway... OK [Handshake 200]",
       "8. Verifying Legal e-Stamp Treasury Challan Engine... OK [Verified]",
       "9. Testing Workstation Read-Only USB Sandbox... OK [0 Malware]",
@@ -1702,7 +1702,7 @@ export const SOPSystemImplementationMonitor: React.FC<Props> = ({
 
               <div className="bg-[#080d26] border border-[#1d2754] rounded-2xl p-4 space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-gray-300">QR Se Print 15-Min Delivery</span>
+                  <span className="font-bold text-gray-300">ePOG QR-Print 15-Min Delivery</span>
                   <span className="text-purple-400 font-mono font-bold">11m 40s Avg</span>
                 </div>
                 <div className="w-full h-2 rounded-full bg-gray-800 overflow-hidden">
@@ -1785,7 +1785,7 @@ export const SOPSystemImplementationMonitor: React.FC<Props> = ({
                   { name: "ePOGpay NPCI AePS & Soundbox Switch", status: "Heartbeat Connected (4G IoT)", latency: "42ms", state: "HEALTHY", sop: "SOP-FIN-03" },
                   { name: "Class-3 Tehsildar DSC Crypto Token", status: "ePass2003 Token Mounted", latency: "0ms", state: "SECURED", sop: "SOP-KYC-01" },
                   { name: "DoD 5220.22-M Kernel Shredder", status: "0 Temp Files in Queue", latency: "0ms", state: "CLEAN", sop: "SOP-SEC-04" },
-                  { name: "QR Se Print Kiosk WebSocket Listener", status: "WSS 8443 Standby", latency: "15ms", state: "HEALTHY", sop: "SOP-OPS-05" },
+                  { name: "ePOG QR-Print Kiosk WebSocket Listener", status: "WSS 8443 Standby", latency: "15ms", state: "HEALTHY", sop: "SOP-OPS-05" },
                   { name: "State Revenue DBT API & Family ID", status: "Samagra & PFMS Gateway 200 OK", latency: "28ms", state: "VERIFIED", sop: "SOP-SCH-07" },
                   { name: "e-Stamp Treasury Challan Validator", status: "State e-GRAS 2D Barcode Bridge", latency: "16ms", state: "VERIFIED", sop: "SOP-LEG-08" },
                   { name: "Workstation Read-Only USB Sandbox", status: "ClamAV Real-Time Heuristics", latency: "8ms", state: "SHIELDED", sop: "SOP-CYB-09" },

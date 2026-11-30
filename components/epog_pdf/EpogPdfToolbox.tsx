@@ -15,7 +15,7 @@ export type PdfToolMode =
   | "stamp_sign"
   | "flatten";
 
-interface EddiesPdfToolboxProps {
+interface EpogPdfToolboxProps {
   onSpoolJob?: (jobData: {
     id: string;
     productName: string;
@@ -26,7 +26,7 @@ interface EddiesPdfToolboxProps {
   }) => void;
 }
 
-export const EddiesPdfToolbox: React.FC<EddiesPdfToolboxProps> = ({
+export const EpogPdfToolbox: React.FC<EpogPdfToolboxProps> = ({
   onSpoolJob
 }) => {
   const [activeTool, setActiveTool] = useState<PdfToolMode>("imposition_booklet");
@@ -91,7 +91,7 @@ export const EddiesPdfToolbox: React.FC<EddiesPdfToolboxProps> = ({
     if (onSpoolJob) {
       onSpoolJob({
         id: `EDDIE-${Math.floor(10000 + Math.random() * 90000)}`,
-        productName: `EddiesPDF Prepress: ${activeFileName}`,
+        productName: `ePOG PrepressPDF Prepress: ${activeFileName}`,
         specs: `Tool: ${activeTool.toUpperCase()}, Pages: ${pageCount}, Impose: ${impositionType.toUpperCase()}, Bleed: ${bleedMm}mm, Color Bars: ${includeCmykBar ? "Yes" : "No"}`,
         qty: 1,
         totalAmount: 25.0
@@ -101,20 +101,20 @@ export const EddiesPdfToolbox: React.FC<EddiesPdfToolboxProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Hero Banner: EddiesPDF 100% In-Browser Client-Side Prepress Toolbox */}
+      {/* Hero Banner: ePOG PrepressPDF 100% In-Browser Client-Side Prepress Toolbox */}
       <div className="p-6 md:p-8 rounded-2xl bg-gradient-to-br from-[#0c182b] via-[#08111e] to-[#040810] border border-blue-500/40 shadow-2xl relative overflow-hidden">
         <div className="absolute right-0 top-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/40 text-blue-300 text-xs font-bold tracking-wide">
               <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
-              EDDIESPDF.COM STANDARDS • 100% CLIENT-SIDE PRIVATE PREPRESS PDF WORKSTATION
+              EPOG PDF STANDARDS • 100% CLIENT-SIDE PRIVATE PREPRESS PDF WORKSTATION
             </div>
             <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
               Prepress PDF Swiss Army Knife &amp; Imposition Engine
             </h2>
             <p className="text-sm text-gray-300 leading-relaxed">
-              Edit, merge, split, compress, and impose press-ready PDF documents directly in your web browser with zero server uploads. Includes professional <span className="text-blue-300 font-semibold">Prepress Saddle-Stitch Booklet Imposition</span>, 3mm bleed margin expansion, printer crop marks, CMYK density color bars, Bates page numbering, and 1-click spooling directly to the in-house commercial press or Vendoprint kiosks!
+              Edit, merge, split, compress, and impose press-ready PDF documents directly in your web browser with zero server uploads. Includes professional <span className="text-blue-300 font-semibold">Prepress Saddle-Stitch Booklet Imposition</span>, 3mm bleed margin expansion, printer crop marks, CMYK density color bars, Bates page numbering, and 1-click spooling directly to the in-house commercial press or ePOG AutoKiosk kiosks!
             </p>
           </div>
 

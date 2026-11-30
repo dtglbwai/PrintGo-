@@ -1,5 +1,5 @@
 import React from 'react';
-import { PrintGoLogo } from './PrintGoLogo';
+import { EpogLogo } from './EpogLogo';
 
 const Footer: React.FC = () => {
   return (
@@ -7,7 +7,7 @@ const Footer: React.FC = () => {
       <div className="container mx-auto px-6 py-12">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
-            <PrintGoLogo size="lg" showTagline={true} tagline="Retail DTP, Xerox & KYC Platform" />
+            <EpogLogo size="lg" showTagline={true} tagline="Retail DTP, Xerox & KYC Platform" />
             <p className="mt-4 text-sm text-gray-400">
               Your neighborhood 15-minute fast retail print, government KYC certificates, PVC smart card and merchant banking ecosystem.
             </p>
@@ -40,11 +40,8 @@ const Footer: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="mt-12 pt-8 border-t border-gray-800 text-center text-xs text-gray-500 space-y-2">
-          <p>&copy; {new Date().getFullYear()} PrintGo & ePOG. All rights reserved.</p>
-          <p className="font-mono text-cyan-400">
-            Ownership Code: SGSR14061977820DLVR | Contact: dtglbw@gmail.com | Encapsulated against unauthorized copying, replication, or distribution.
-          </p>
+        <div className="mt-12 pt-8 border-t border-gray-800 text-center text-xs text-gray-500">
+          <p>&copy; {new Date().getFullYear()} ePOG Print on Go. All rights reserved.</p>
         </div>
       </div>
     </footer>

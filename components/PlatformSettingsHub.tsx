@@ -7,7 +7,7 @@ import {
   ChevronRight, Smartphone, Fingerprint, IndianRupee, Layers,
   FileSpreadsheet, ShieldCheck, ClipboardCheck, Activity, Award, Car
 } from "lucide-react";
-import { EPOGLogo, TruePOGLogo } from "./PrintGoLogo";
+import { EPOGLogo, ePOGLogo } from "./EpogLogo";
 import { INDIAN_LANGUAGES, playIndianLanguageVoiceAnnouncement } from "../data/languages";
 import { PaymentGatewayIntegrationSuite } from "./PaymentGatewayIntegrationSuite";
 
@@ -136,7 +136,7 @@ export const DEFAULT_PLATFORM_SETTINGS: PlatformSettingsState = {
   autoBackupFrequency: "daily",
 };
 
-const STORAGE_KEY = "truepog_platform_settings_v1";
+const STORAGE_KEY = "epog_platform_settings_v1";
 
 interface Props {
   currentLang?: string;
@@ -213,7 +213,7 @@ export const PlatformSettingsHub: React.FC<Props> = ({
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();
-    showToast("✓ Exported TruePOG Platform Settings JSON backup file!");
+    showToast("✓ Exported ePOG Platform Settings JSON backup file!");
   };
 
   const handleImportJson = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -235,7 +235,7 @@ export const PlatformSettingsHub: React.FC<Props> = ({
 
   const handleTestSoundbox = () => {
     playIndianLanguageVoiceAnnouncement(
-      `TruePOG Soundbox test alert. Received payment of fifty rupees at ${settings.orgName}.`,
+      `ePOG Soundbox test alert. Received payment of fifty rupees at ${settings.orgName}.`,
       settings.defaultLanguage
     );
     showToast(`🔊 Playing Soundbox test voice at ${settings.soundboxVolume}% volume!`);
@@ -256,7 +256,7 @@ export const PlatformSettingsHub: React.FC<Props> = ({
       )}
 
       {/* ========================================================================= */}
-      {/* HEADER: TRUEPOG BRANDING & SETTINGS CONTROLS                               */}
+      {/* HEADER: EPOG BRANDING & SETTINGS CONTROLS                               */}
       {/* ========================================================================= */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#1f2854] relative z-10">
         <div>
@@ -529,7 +529,7 @@ export const PlatformSettingsHub: React.FC<Props> = ({
                     <option value="raw_9100">TCP Port 9100 RAW Socket (High-Speed Driverless)</option>
                     <option value="windows_spooler">Windows Print Spooler Service (Win32 GDI)</option>
                     <option value="cups_bridge">Linux / Mac CUPS Daemon</option>
-                    <option value="cloud_relay">TruePOG Cloud Remote Relay Bridge</option>
+                    <option value="cloud_relay">ePOG Cloud Remote Relay Bridge</option>
                   </select>
                 </div>
 
@@ -1192,7 +1192,7 @@ export const PlatformSettingsHub: React.FC<Props> = ({
                     onChange={(e) => updateSetting("visualTheme", e.target.value as any)}
                     className="w-full px-3 py-2 bg-[#080d24] border border-[#232d5c] rounded-xl text-white text-xs"
                   >
-                    <option value="cyber_navy">Deep Cyber Navy (Default TruePOG)</option>
+                    <option value="cyber_navy">Deep Cyber Navy (Default ePOG)</option>
                     <option value="obsidian_dark">Obsidian OLED Black (Ultra High-Contrast)</option>
                     <option value="slate_studio">Slate Studio Minimalist</option>
                     <option value="high_contrast">High-Contrast CSC Center</option>
@@ -1290,7 +1290,7 @@ export const PlatformSettingsHub: React.FC<Props> = ({
                 <div className="pt-2 flex flex-col gap-2">
                   <button
                     onClick={() => {
-                      localStorage.removeItem("truepog_cached_spool_jobs");
+                      localStorage.removeItem("epog_cached_spool_jobs");
                       showToast("✓ Temporary spool cache cleared!");
                     }}
                     className="w-full py-2 rounded-xl bg-[#141e48] hover:bg-[#1c2960] text-gray-200 border border-[#232d5c] font-bold text-xs flex items-center justify-center gap-2 transition-colors"

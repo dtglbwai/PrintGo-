@@ -7,6 +7,8 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PrintQR } from './PrintQR';
+import { EpogLogo } from './EpogLogo';
+import { holdFileInCache, recordMinimalPrintLog } from '../utils/epogCacheMemory';
 
 export interface CustomerPhoneLoginPrintProps {
   initialSessionId?: string;
@@ -67,6 +69,7 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
 
   // Document details
   const [selectedDoc, setSelectedDoc] = useState<UploadedDoc>(PRESET_DEMO_DOCS[0]);
+  const [activeCacheId, setActiveCacheId] = useState<string | undefined>(undefined);
   const [colorMode, setColorMode] = useState<'bw' | 'color'>('bw');
   const [copies, setCopies] = useState<number>(1);
   const [duplex, setDuplex] = useState<'single' | 'double'>('double');
@@ -116,7 +119,7 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
     }
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       const isPdf = file.name.endsWith('.pdf');
@@ -127,6 +130,8 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
         pages: estimatedPages,
         type: file.type || 'Custom Upload',
       });
+      const cached = await holdFileInCache(file, { ttlSeconds: 300 });
+      setActiveCacheId(cached.cacheId);
     }
   };
 
@@ -187,6 +192,17 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
         onJobSpoolComplete(newJob);
       }
 
+      // Log strictly Customer Mobile Number, B/W or Colour prints, Paper Size & purge temp file cache
+      const totalPrints = selectedDoc.pages * copies;
+      recordMinimalPrintLog({
+        mobileNumber: userProfile?.phone || phone,
+        bwPrints: colorMode === 'bw' ? totalPrints : 0,
+        colorPrints: colorMode === 'color' ? totalPrints : 0,
+        paperSize: paperType,
+        purgeCacheId: activeCacheId,
+      });
+      setActiveCacheId(undefined);
+
       // Also dispatch cross-tab event
       try {
         window.dispatchEvent(new CustomEvent('epog-remote-print-job', { detail: newJob }));
@@ -209,9 +225,8 @@ export const CustomerPhoneLoginPrint: React.FC<CustomerPhoneLoginPrintProps> = (
     <div className={`w-full max-w-md mx-auto ${isStandaloneMobile ? 'min-h-screen' : 'my-4'} flex flex-col bg-[#070b1e] border border-[#1d2753] rounded-[2.5rem] shadow-2xl text-slate-100 overflow-hidden relative font-sans`}>
       {/* PHONE STATUS NOTCH BAR */}
       <div className="bg-[#050816] px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-mono text-gray-400 border-b border-[#12193b]">
-        <div className="flex items-center gap-1.5 font-bold text-white">
-          <Smartphone size={13} className="text-cyan-400" />
-          <span>ePOG Mobile</span>
+        <div className="flex items-center gap-2 font-bold text-white">
+          <EpogLogo size="sm" />
         </div>
         <div className="flex items-center gap-2">
           <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">5G READY</span>

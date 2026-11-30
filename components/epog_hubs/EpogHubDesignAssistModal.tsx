@@ -6,19 +6,19 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 
-export interface PrintoDesignAssistModalProps {
+export interface EpogHubDesignAssistModalProps {
   isOpen: boolean;
   onClose: () => void;
   selectedStoreName?: string;
   onApproveProof?: (proofDetails: { proofId: string; designerName: string; product: string }) => void;
 }
 
-export function PrintoDesignAssistModal({
+export function EpogHubDesignAssistModal({
   isOpen,
   onClose,
-  selectedStoreName = "Printo Koramangala Hub",
+  selectedStoreName = "ePOG Hub Koramangala Hub",
   onApproveProof
-}: PrintoDesignAssistModalProps) {
+}: EpogHubDesignAssistModalProps) {
   const [step, setStep] = useState<"brief" | "designer_assigned" | "proof_review" | "approved">("proof_review");
   const [productType, setProductType] = useState<string>("Visiting Cards (Spot UV & Foil)");
   const [designInstructions, setDesignInstructions] = useState<string>(
@@ -82,7 +82,7 @@ export function PrintoDesignAssistModal({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base sm:text-lg font-black text-white">
-                  Hire a Printo Designer • Express Design Assist (₹299)
+                  Hire a ePOG Hub Designer • Express Design Assist (₹299)
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                   30-MIN TURNAROUND
@@ -114,7 +114,7 @@ export function PrintoDesignAssistModal({
                 <span className="text-[10px] text-emerald-400 font-mono">• Online at Hub Desk</span>
               </div>
               <div className="text-[11px] text-gray-400">
-                Senior Prepress Specialist • 12 Yrs Printo Experience • Adobe Certified
+                Senior Prepress Specialist • 12 Yrs ePOG Hub Experience • Adobe Certified
               </div>
             </div>
           </div>
@@ -171,9 +171,9 @@ export function PrintoDesignAssistModal({
                       <span className="text-[9px] text-gray-500 font-mono">Unsuitable for CTP Offset</span>
                     </div>
 
-                    {/* After (Printo Designer Fixed Proof) */}
+                    {/* After (ePOG Hub Designer Fixed Proof) */}
                     <div className="p-3 rounded-xl bg-[#0b163d] border border-emerald-500/50 text-center space-y-2 shadow-lg">
-                      <span className="text-[10px] font-mono text-emerald-400 font-bold">PRINTO DTP PROOF (300 DPI)</span>
+                      <span className="text-[10px] font-mono text-emerald-400 font-bold">EPOG DTP PROOF (300 DPI)</span>
                       <div className="w-full h-36 rounded bg-[#09153a] p-3 flex flex-col justify-between items-center text-white text-xs border border-cyan-400/50 relative overflow-hidden">
                         {/* 3mm Safety Guide */}
                         <div className="absolute inset-1 border border-dashed border-cyan-400/40 pointer-events-none" />

@@ -121,7 +121,7 @@ export const BiometricAuthModal: React.FC<BiometricAuthModalProps> = ({
       deviceModel: currentDev.name,
       qualityScore: qualityScore || 92,
       nfiqScore: 1,
-      pidXmlSample: `<?xml version="1.0" encoding="UTF-8"?><PidData><Resp errCode="0" errInfo="SUCCESS" fCount="1" fType="0" iCount="0" pCount="0" nmPoints="${qualityScore}" qScore="${qualityScore}"/><DeviceInfo dpId="${currentDev.vendor}" rdsId="RD_PRINTGO_V2" rdsVer="2.0.4" dc="${currentDev.id.toUpperCase()}" mi="MFS100" mc="04:D4:C4:8A:2F:10"/><Skey ci="20290615">MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...</Skey><Hmac>a8f3b29c018247...</Hmac><Data type="X">Z01PVlRFWEtZQ1NFQ1VSRVBJRA==</Data></PidData>`,
+      pidXmlSample: `<?xml version="1.0" encoding="UTF-8"?><PidData><Resp errCode="0" errInfo="SUCCESS" fCount="1" fType="0" iCount="0" pCount="0" nmPoints="${qualityScore}" qScore="${qualityScore}"/><DeviceInfo dpId="${currentDev.vendor}" rdsId="RD_EPOG_V2" rdsVer="2.0.4" dc="${currentDev.id.toUpperCase()}" mi="MFS100" mc="04:D4:C4:8A:2F:10"/><Skey ci="20290615">MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...</Skey><Hmac>a8f3b29c018247...</Hmac><Data type="X">Z01PVlRFWEtZQ1NFQ1VSRVBJRA==</Data></PidData>`,
       timestamp: new Date().toISOString(),
       verified: true,
       authTransactionId: `UIDAI-AUTH-${Math.floor(10000000 + Math.random() * 90000000)}`,
@@ -376,7 +376,7 @@ export const BiometricAuthModal: React.FC<BiometricAuthModalProps> = ({
               <div className="bg-[#111a3d] border border-[#232d5c] rounded-xl p-3 text-[11px] text-gray-300 flex items-start gap-2">
                 <Info size={16} className="text-cyan-400 shrink-0 mt-0.5" />
                 <span>
-                  PrintGo connects directly to local UIDAI Registered Device (RD) Service drivers installed on the store PC or mobile tablet without exposing raw biometric minutiae over cloud servers.
+                  ePOG connects directly to local UIDAI Registered Device (RD) Service drivers installed on the store PC or mobile tablet without exposing raw biometric minutiae over cloud servers.
                 </span>
               </div>
             </div>
@@ -392,7 +392,7 @@ export const BiometricAuthModal: React.FC<BiometricAuthModalProps> = ({
 {`<?xml version="1.0" encoding="UTF-8"?>
 <PidData>
   <Resp errCode="0" errInfo="SUCCESS" fCount="1" fType="0" nmPoints="${qualityScore || 88}" qScore="${qualityScore || 88}"/>
-  <DeviceInfo dpId="${currentDev.vendor}" rdsId="RD_PRINTGO_V2" rdsVer="2.0.4" dc="${currentDev.id.toUpperCase()}" mi="MFS100" mc="04:D4:C4:8A:2F:10"/>
+  <DeviceInfo dpId="${currentDev.vendor}" rdsId="RD_EPOG_V2" rdsVer="2.0.4" dc="${currentDev.id.toUpperCase()}" mi="MFS100" mc="04:D4:C4:8A:2F:10"/>
   <Skey ci="20290615">MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7k8a8...[2048-bit Encrypted Session Key]</Skey>
   <Hmac>a8f3b29c018247291a0b3f5c9e2d1a8c4f6b0e8d2a4f6c8e0b2d4f6a8c0e2b4</Hmac>
   <Data type="X">Z01PVlRFWEtZQ1NFQ1VSRVBJRFZFUklGSUVEQUFESEFBUg==</Data>

@@ -6,7 +6,7 @@ import {
   Eye, Save, RefreshCw, Palette, Layers, FileText, ArrowRight, X, AlertCircle
 } from "lucide-react";
 import confetti from "canvas-confetti";
-import { PrintGoLogo } from "./PrintGoLogo";
+import { EpogLogo } from "./EpogLogo";
 import { playIndianLanguageVoiceAnnouncement } from "../data/languages";
 
 export interface TenantFrontPageConfig {
@@ -293,7 +293,7 @@ export const TenantFrontPageCreator: React.FC<Props> = ({ currentLang = "en", on
               <div>
                 <label className="text-xs font-bold text-gray-300 mb-1 flex items-center justify-between">
                   <span>Storefront Custom Slug (URL)</span>
-                  <span className="text-[10px] text-gray-400">trueprintongo.in/@</span>
+                  <span className="text-[10px] text-gray-400">epog.print/@</span>
                 </label>
                 <div className="flex items-center gap-1.5 px-3 py-2 bg-[#12193b] border border-[#232d5c] rounded-xl text-xs">
                   <span className="text-cyan-400 font-mono">@</span>
@@ -544,7 +544,7 @@ export const TenantFrontPageCreator: React.FC<Props> = ({ currentLang = "en", on
                 <label className="text-xs font-bold text-gray-300 mb-2 block">Logo 3D Emboss & Shine Mode</label>
                 <div className="p-3 bg-[#12193b] border border-[#232d5c] rounded-xl flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <PrintGoLogo size="sm" />
+                    <EpogLogo size="sm" />
                     <div>
                       <div className="text-xs font-bold text-white">3D Embossed Shiny Chromatic Font</div>
                       <div className="text-[10px] text-gray-400">Deep extrusion with multi-color metallic specular highlights</div>
@@ -749,10 +749,10 @@ export const TenantFrontPageCreator: React.FC<Props> = ({ currentLang = "en", on
               <div className={`p-4 rounded-2xl border ${curTheme.border} ${curTheme.cardBg} shadow-xl relative overflow-hidden`}>
                 <div className="flex items-start justify-between gap-3 mb-2">
                   <div className="flex items-center gap-2.5">
-                    <PrintGoLogo size="sm" />
+                    <EpogLogo size="sm" />
                     <div>
                       <div className="text-[10px] uppercase font-black tracking-wider text-cyan-400">
-                        TRUEPRINTONGO CERTIFIED TENANT
+                        EPOG CERTIFIED TENANT
                       </div>
                       <h1 className="text-base font-black text-white leading-tight">
                         {config.shopName}

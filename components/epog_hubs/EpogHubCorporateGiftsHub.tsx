@@ -108,7 +108,7 @@ export const AVAILABLE_CATALOG_ITEMS: HamperItem[] = [
   { id: "cat-canvas-pouch", name: "Natural Jute & Canvas Cosmetic / Tech Pouch", category: "Accessory", unitPrice: 120, brandingTechnique: "Screen Printed", iconLabel: "Jute Pouch" }
 ];
 
-export interface PrintoCorporateGiftsHubProps {
+export interface EpogHubCorporateGiftsHubProps {
   onSpoolJob?: (job: {
     id: string;
     source: string;
@@ -123,10 +123,10 @@ export interface PrintoCorporateGiftsHubProps {
   selectedStoreName?: string;
 }
 
-export function PrintoCorporateGiftsHub({
+export function EpogHubCorporateGiftsHub({
   onSpoolJob,
-  selectedStoreName = "Printo Koramangala Hub"
-}: PrintoCorporateGiftsHubProps) {
+  selectedStoreName = "ePOG Hub Koramangala Hub"
+}: EpogHubCorporateGiftsHubProps) {
   const [selectedKit, setSelectedKit] = useState<CuratedKit>(PRESET_CURATED_KITS[0]);
   const [activeItems, setActiveItems] = useState<HamperItem[]>(PRESET_CURATED_KITS[0].items);
   const [orderQty, setOrderQty] = useState<number>(25);
@@ -172,7 +172,7 @@ export function PrintoCorporateGiftsHub({
     if (onSpoolJob) {
       onSpoolJob({
         id: jobId,
-        source: "Printo Corporate Gifts Hub",
+        source: "ePOG Hub Corporate Gifts Hub",
         file: `${companyName} Welcome Kits (${orderQty} Units)`,
         pages: activeItems.length,
         copies: orderQty,
@@ -200,7 +200,7 @@ export function PrintoCorporateGiftsHub({
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold mb-2">
               <Gift className="w-3.5 h-3.5" />
-              <span>Printo for Business • Corporate Gifting & Welcome Kits</span>
+              <span>ePOG Hub for Business • Corporate Gifting & Welcome Kits</span>
             </div>
             <h2 className="text-2xl font-black text-white flex items-center gap-2">
               Employee Onboarding & Corporate Gifting Studio

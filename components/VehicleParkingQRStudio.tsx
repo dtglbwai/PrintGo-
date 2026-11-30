@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import QRCode from "qrcode";
 import confetti from "canvas-confetti";
-import { EPOGLogo } from "./PrintGoLogo";
+import { EPOGLogo } from "./EpogLogo";
 import { playIndianLanguageVoiceAnnouncement } from "../data/languages";
 
 export interface VehicleParkingDetails {

@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 
-export interface PrintoCorporateBusinessDeskProps {
+export interface EpogHubCorporateBusinessDeskProps {
   selectedStoreName?: string;
   onSpoolJob?: (job: {
     id: string;
@@ -21,10 +21,10 @@ export interface PrintoCorporateBusinessDeskProps {
   }) => void;
 }
 
-export function PrintoCorporateBusinessDesk({
-  selectedStoreName = "Printo Koramangala Hub",
+export function EpogHubCorporateBusinessDesk({
+  selectedStoreName = "ePOG Hub Koramangala Hub",
   onSpoolJob
-}: PrintoCorporateBusinessDeskProps) {
+}: EpogHubCorporateBusinessDeskProps) {
   const [activeTab, setActiveTab] = useState<"brand_vault" | "gst_invoicing" | "po_credit" | "quote_generator">("brand_vault");
 
   // Corporate Brand Asset Vault State
@@ -65,7 +65,7 @@ export function PrintoCorporateBusinessDesk({
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs font-bold mb-2">
               <Building2 className="w-3.5 h-3.5" />
-              <span>Printo for Business • Enterprise Print & Gifting Procurement</span>
+              <span>ePOG Hub for Business • Enterprise Print & Gifting Procurement</span>
             </div>
             <h2 className="text-2xl font-black text-white flex items-center gap-2">
               Corporate Brand Asset Vault & Procurement Desk
@@ -191,7 +191,7 @@ export function PrintoCorporateBusinessDesk({
                     <span>Brand Enforcement Protocol Active</span>
                   </div>
                   <div className="text-[11px] text-gray-400">
-                    All branch orders at 40+ Printo stores automatically inherit these calibrated vector files and Pantone values.
+                    All branch orders at 40+ ePOG Hub stores automatically inherit these calibrated vector files and Pantone values.
                   </div>
                 </div>
                 <button
@@ -279,7 +279,7 @@ export function PrintoCorporateBusinessDesk({
               </div>
 
               <div className="text-[11px] text-gray-400 leading-relaxed">
-                Printo issues automated B2B GST tax invoices synchronized directly with the GSTN portal for instant GSTR-2B reflection.
+                ePOG Hub issues automated B2B GST tax invoices synchronized directly with the GSTN portal for instant GSTR-2B reflection.
               </div>
             </div>
           </div>
@@ -290,7 +290,7 @@ export function PrintoCorporateBusinessDesk({
               <span>Multi-Store Centralized Billing</span>
             </div>
             <p className="text-gray-300 leading-relaxed">
-              Consolidate employee orders placed at any of Printo's 40+ outlets in Bengaluru, Chennai, Hyderabad, NCR, or Pune into a single monthly corporate invoice billable to your registered headquarters.
+              Consolidate employee orders placed at any of ePOG Hub's 40+ outlets in Bengaluru, Chennai, Hyderabad, NCR, or Pune into a single monthly corporate invoice billable to your registered headquarters.
             </p>
 
             <div className="p-3.5 rounded-xl bg-[#070b1c] border border-[#1b2652] space-y-1 font-mono text-[11px]">
@@ -395,13 +395,13 @@ export function PrintoCorporateBusinessDesk({
           <div className="p-6 rounded-2xl bg-white text-slate-900 font-sans shadow-inner space-y-4 text-xs">
             <div className="flex justify-between items-start border-b border-gray-300 pb-4">
               <div>
-                <div className="text-lg font-black text-cyan-700 tracking-wider">PRINTO FOR BUSINESS</div>
-                <div className="text-[10px] text-gray-600 font-mono">PRINTO CENTRUM SOLUTIONS PRIVATE LIMITED</div>
+                <div className="text-lg font-black text-cyan-700 tracking-wider">EPOG FOR BUSINESS</div>
+                <div className="text-[10px] text-gray-600 font-mono">EPOG PRINT TECHNOLOGIES</div>
                 <div className="text-[10px] text-gray-500">GSTIN: 29AABCP1892Q1ZT • HSN: 4911 / 7323 / 6109</div>
               </div>
               <div className="text-right">
                 <div className="font-bold text-sm">PROFORMA ESTIMATE</div>
-                <div className="font-mono text-[10px] text-gray-600">REF: PRINTO-CORP-2026-9481</div>
+                <div className="font-mono text-[10px] text-gray-600">REF: EPOG-CORP-2026-9481</div>
                 <div className="font-mono text-[10px] text-gray-500">DATE: {new Date().toLocaleDateString("en-IN")}</div>
               </div>
             </div>

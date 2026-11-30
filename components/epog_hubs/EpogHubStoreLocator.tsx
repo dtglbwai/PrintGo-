@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 
-export interface PrintoStore {
+export interface EpogHubStore {
   id: string;
   name: string;
   city: "Bengaluru" | "Chennai" | "Hyderabad" | "NCR" | "Pune";
@@ -24,11 +24,11 @@ export interface PrintoStore {
   managerName: string;
 }
 
-export const PRINTO_STORES: PrintoStore[] = [
+export const EPOG_HUB_STORES: EpogHubStore[] = [
   // BENGALURU
   {
     id: "blr-koramangala",
-    name: "Printo Koramangala Flagship Hub",
+    name: "ePOG Hub Koramangala Flagship Hub",
     city: "Bengaluru",
     area: "Koramangala 80 Feet Road",
     address: "#320, 80 Feet Road, 7th Block, Koramangala, Bengaluru 560095",
@@ -45,7 +45,7 @@ export const PRINTO_STORES: PrintoStore[] = [
   },
   {
     id: "blr-indiranagar",
-    name: "Printo Indiranagar Store",
+    name: "ePOG Hub Indiranagar Store",
     city: "Bengaluru",
     area: "100 Feet Road",
     address: "#543, 100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038",
@@ -62,7 +62,7 @@ export const PRINTO_STORES: PrintoStore[] = [
   },
   {
     id: "blr-whitefield",
-    name: "Printo Whitefield ITPL Hub",
+    name: "ePOG Hub Whitefield ITPL Hub",
     city: "Bengaluru",
     area: "ITPL Main Road",
     address: "Unit 12, Ground Floor, Forum Shantiniketan Mall, Whitefield, Bengaluru 560067",
@@ -79,7 +79,7 @@ export const PRINTO_STORES: PrintoStore[] = [
   },
   {
     id: "blr-hsr",
-    name: "Printo HSR Layout Store",
+    name: "ePOG Hub HSR Layout Store",
     city: "Bengaluru",
     area: "Sector 1, 27th Main",
     address: "#1088, 27th Main Road, Sector 1, HSR Layout, Bengaluru 560102",
@@ -96,7 +96,7 @@ export const PRINTO_STORES: PrintoStore[] = [
   },
   {
     id: "blr-mg-road",
-    name: "Printo MG Road Corporate Center",
+    name: "ePOG Hub MG Road Corporate Center",
     city: "Bengaluru",
     area: "MG Road / Brigade Road",
     address: "#44, Dickenson Road, Off MG Road, Bengaluru 560042",
@@ -114,7 +114,7 @@ export const PRINTO_STORES: PrintoStore[] = [
   // CHENNAI
   {
     id: "chn-tnagar",
-    name: "Printo Chennai T. Nagar Store",
+    name: "ePOG Hub Chennai T. Nagar Store",
     city: "Chennai",
     area: "Gopathy Narayana Road",
     address: "#18, Gopathy Narayana Road, T. Nagar, Chennai 600017",
@@ -131,7 +131,7 @@ export const PRINTO_STORES: PrintoStore[] = [
   },
   {
     id: "chn-adyar",
-    name: "Printo Chennai Adyar Hub",
+    name: "ePOG Hub Chennai Adyar Hub",
     city: "Chennai",
     area: "LB Road",
     address: "#82, Lattice Bridge Road, Adyar, Chennai 600020",
@@ -149,7 +149,7 @@ export const PRINTO_STORES: PrintoStore[] = [
   // HYDERABAD
   {
     id: "hyd-madhapur",
-    name: "Printo Hyderabad Madhapur Hub",
+    name: "ePOG Hub Hyderabad Madhapur Hub",
     city: "Hyderabad",
     area: "Hitec City / Madhapur",
     address: "#2-48/1, Ground Floor, Kavuri Hills, Madhapur, Hyderabad 500081",
@@ -166,7 +166,7 @@ export const PRINTO_STORES: PrintoStore[] = [
   },
   {
     id: "hyd-banjara",
-    name: "Printo Banjara Hills Store",
+    name: "ePOG Hub Banjara Hills Store",
     city: "Hyderabad",
     area: "Road No. 12, Banjara Hills",
     address: "#8-2-686, Road No. 12, Banjara Hills, Hyderabad 500034",
@@ -184,7 +184,7 @@ export const PRINTO_STORES: PrintoStore[] = [
   // NCR
   {
     id: "ncr-cybercity",
-    name: "Printo Gurugram Cyber City Corporate Hub",
+    name: "ePOG Hub Gurugram Cyber City Corporate Hub",
     city: "NCR",
     area: "DLF Cyber City, Phase 2",
     address: "Shop 14, Building 10-A, DLF Cyber City, Gurugram 122002",
@@ -201,7 +201,7 @@ export const PRINTO_STORES: PrintoStore[] = [
   },
   {
     id: "ncr-cp",
-    name: "Printo New Delhi Connaught Place Store",
+    name: "ePOG Hub New Delhi Connaught Place Store",
     city: "NCR",
     area: "Inner Circle, Connaught Place",
     address: "#F-22, Inner Circle, Connaught Place, New Delhi 110001",
@@ -219,7 +219,7 @@ export const PRINTO_STORES: PrintoStore[] = [
   // PUNE
   {
     id: "pune-vimannagar",
-    name: "Printo Pune Viman Nagar Hub",
+    name: "ePOG Hub Pune Viman Nagar Hub",
     city: "Pune",
     area: "Viman Nagar",
     address: "#35, Phoenix Marketcity Road, Viman Nagar, Pune 411014",
@@ -236,22 +236,22 @@ export const PRINTO_STORES: PrintoStore[] = [
   }
 ];
 
-export interface PrintoStoreLocatorProps {
-  selectedStore: PrintoStore;
-  onSelectStore: (store: PrintoStore) => void;
+export interface EpogHubStoreLocatorProps {
+  selectedStore: EpogHubStore;
+  onSelectStore: (store: EpogHubStore) => void;
   onClose?: () => void;
 }
 
-export function PrintoStoreLocator({
+export function EpogHubStoreLocator({
   selectedStore,
   onSelectStore,
   onClose
-}: PrintoStoreLocatorProps) {
+}: EpogHubStoreLocatorProps) {
   const [cityFilter, setCityFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [pickupSlot, setPickupSlot] = useState<string>("today_express");
 
-  const filteredStores = PRINTO_STORES.filter(store => {
+  const filteredStores = EPOG_HUB_STORES.filter(store => {
     const matchesCity = cityFilter === "all" || store.city === cityFilter;
     const matchesSearch =
       store.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -272,10 +272,10 @@ export function PrintoStoreLocator({
               <span>40+ Retail Stores Across India • Same-Day Store Pickup</span>
             </div>
             <h2 className="text-2xl font-black text-white flex items-center gap-2">
-              Printo Store Locator & 2-Hour Kiosk Pickup Hub
+              ePOG Hub Store Locator & 2-Hour Kiosk Pickup Hub
             </h2>
             <p className="text-xs text-gray-300 max-w-2xl mt-1">
-              Order online and collect your fresh prints directly at a nearby Printo retail store within 90 to 120 minutes.
+              Order online and collect your fresh prints directly at a nearby ePOG Hub retail store within 90 to 120 minutes.
               Enjoy <strong>₹0 shipping fees</strong>, live on-spot paper inspection, and direct counter handoff.
             </p>
           </div>
@@ -442,7 +442,7 @@ export function PrintoStoreLocator({
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-emerald-400" />
           <span>
-            <strong>Printo Express Store Pickup Guarantee:</strong> If your order is placed before the store cutoff time,
+            <strong>ePOG Hub Express Store Pickup Guarantee:</strong> If your order is placed before the store cutoff time,
             your printed batch will be packaged and ready for collection at Counter Bay within 2 hours. Zero delivery charges apply.
           </span>
         </div>

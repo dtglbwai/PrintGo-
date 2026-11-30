@@ -5,6 +5,7 @@ import {
   Layers, MapPin, DollarSign, ChevronRight, CheckCircle2, Copy
 } from "lucide-react";
 import { PrintQR } from "./PrintQR";
+import { EpogLogo } from "./EpogLogo";
 import confetti from "canvas-confetti";
 import { MessageSquare, Download, Volume2 } from "lucide-react";
 
@@ -120,9 +121,8 @@ export const Hero: React.FC<HeroProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* TOP BRANDING HERO HEADLINE */}
         <div className="text-center max-w-4xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold tracking-wider mb-4 shadow-inner">
-            <Zap size={14} className="text-cyan-400 animate-pulse" />
-            <span>ePOG • PRINT ON GO CLOUD PRINTING PLATFORM</span>
+          <div className="flex justify-center mb-4">
+            <EpogLogo size="xl" />
           </div>
 
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight tracking-tight font-sans">

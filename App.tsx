@@ -19,10 +19,10 @@ import { DigiPayMerchantHub } from "./components/DigiPayMerchantHub";
 import { LAMINATION_OPTIONS } from "./data/laminationOptions";
 import { CENTRAL_KYC_SERVICES, STATE_KYC_SERVICES, ALL_KYC_SERVICES } from "./data/kycServices";
 import { KYCServiceItem, LaminationType } from "./types";
-import { EPOGLogo, TruePOGLogo, PrintGoLogo } from "./components/PrintGoLogo";
+import { EPOGLogo, ePOGLogo, EpogLogo } from "./components/EpogLogo";
 import { LanguageSelector } from "./components/LanguageSelector";
 import { INDIAN_LANGUAGES, getTranslation, playIndianLanguageVoiceAnnouncement } from "./data/languages";
-import { QRSePrintSuite, QRSePrintJob } from "./components/QRSePrintSuite";
+import { EpogQRPrintSuite, EpogQRPrintJob } from "./components/EpogQRPrintSuite";
 import { CustomerFillingForm } from "./components/CustomerFillingForm";
 import { CommercialSaaSHub } from "./components/CommercialSaaSHub";
 import { TenantFrontPageCreator } from "./components/TenantFrontPageCreator";
@@ -40,15 +40,16 @@ import { PartnerSelfInstallationPackage } from "./components/PartnerSelfInstalla
 import { StorePartnerDashboard } from "./components/StorePartnerDashboard";
 import { ThePrintingHubSuite } from "./components/ThePrintingHubSuite";
 import EPOGkidzWorksheetGenerator from "./components/ePOGkidzWorksheetGenerator";
-import { MerchPODHub } from "./components/dtf_warrior/MerchPODHub";
+import { MerchPODHub } from "./components/epog_merch/MerchPODHub";
 import AgenticAIDocumentInspectorModal from "./components/AgenticAIDocumentInspectorModal";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import { PrintQR } from "./components/PrintQR";
 import { CustomerQREntryGate } from "./components/CustomerQREntryGate";
 import { CustomerPhoneLoginPrint } from "./components/CustomerPhoneLoginPrint";
-import { VistaprintHubSuite } from "./components/vistaprint/VistaprintHubSuite";
-import { ProjectOwnershipSeal } from "./components/ProjectOwnershipSeal";
+import { EpogPressHubSuite } from "./components/epog_press/EpogPressHubSuite";
+import { EPOGDemoStation } from "./components/epog_station/ePOGDemoStation";
+import { TempCacheAndLogHub } from "./components/TempCacheAndLogHub";
 
 
 
@@ -176,7 +177,7 @@ function StatusBar() {
   return (
     <div className="flex items-center justify-between px-6 pt-3 pb-1 text-[11px]" style={{ color: C.faint, ...fMono }}>
       <span>10:30</span>
-      <span className="font-bold tracking-wider text-[10px]" style={{ color: C.cyan }}>TRUEPRINTGO 5G</span>
+      <span className="font-bold tracking-wider text-[10px]" style={{ color: C.cyan }}>EPOG 5G 5G</span>
       <span>98%</span>
     </div>
   );
@@ -241,7 +242,7 @@ function HomeScreen({
   onOpenLiveCamera,
   onOpenBiometric,
   onOpenSoundbox,
-  onOpenQRSePrint,
+  onOpenEpogQRPrint,
   onOpenFillingForm,
   onOpenSaaSHub,
 }: {
@@ -251,7 +252,7 @@ function HomeScreen({
   onOpenLiveCamera: () => void;
   onOpenBiometric: () => void;
   onOpenSoundbox: () => void;
-  onOpenQRSePrint?: () => void;
+  onOpenEpogQRPrint?: () => void;
   onOpenFillingForm?: () => void;
   onOpenSaaSHub?: () => void;
 }) {
@@ -414,10 +415,10 @@ function HomeScreen({
         </div>
       )}
 
-      {/* QR Se Print Flagship Banner (qrseprint.in) */}
-      {onOpenQRSePrint && (
+      {/* ePOG QR-Print Flagship Banner (epog.print) */}
+      {onOpenEpogQRPrint && (
         <div
-          onClick={onOpenQRSePrint}
+          onClick={onOpenEpogQRPrint}
           className="flex items-center gap-3 rounded-2xl p-3 mb-2 cursor-pointer active:scale-98 transition-transform"
           style={{ background: `linear-gradient(90deg, #22d3ee18, #0c1230)`, border: `1px solid #22d3ee50` }}
         >
@@ -426,7 +427,7 @@ function HomeScreen({
           </div>
           <div className="flex-1">
             <div className="text-xs font-bold flex items-center gap-1.5 text-white">
-              <span>QR Se Print (qrseprint.in)</span>
+              <span>ePOG QR-Print (epog.print)</span>
               <span className="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold bg-cyan-400 text-black">
                 ZERO-TRACE
               </span>
@@ -1141,7 +1142,7 @@ function CustomerApp({
   onOpenLiveCamera,
   onOpenBiometric,
   onOpenSoundbox,
-  onOpenQRSePrint,
+  onOpenEpogQRPrint,
   onOpenFillingForm,
   onOpenSaaSHub,
 }: {
@@ -1149,7 +1150,7 @@ function CustomerApp({
   onOpenLiveCamera: () => void;
   onOpenBiometric: () => void;
   onOpenSoundbox: () => void;
-  onOpenQRSePrint?: () => void;
+  onOpenEpogQRPrint?: () => void;
   onOpenFillingForm?: () => void;
   onOpenSaaSHub?: () => void;
 }) {
@@ -1170,7 +1171,7 @@ function CustomerApp({
           onOpenLiveCamera={onOpenLiveCamera}
           onOpenBiometric={onOpenBiometric}
           onOpenSoundbox={onOpenSoundbox}
-          onOpenQRSePrint={onOpenQRSePrint}
+          onOpenEpogQRPrint={onOpenEpogQRPrint}
           onOpenFillingForm={() => {
             if (onOpenFillingForm) {
               onOpenFillingForm();
@@ -1705,7 +1706,7 @@ function AdminPanel() {
     <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden bg-[#0c1230] border border-[#232d5c] p-5 shadow-2xl">
       <div className="flex items-center justify-between mb-5">
         <div>
-          <h2 className="text-base font-bold text-white">PrintGo Platform Admin Engine</h2>
+          <h2 className="text-base font-bold text-white">ePOG Platform Admin Engine</h2>
           <p className="text-xs text-gray-400">Kalaburagi City Cluster Operations & Central/State KYC Network</p>
         </div>
         <Chip color={C.emerald}>Network Healthy</Chip>
@@ -1778,7 +1779,7 @@ function AdminPanel() {
 // ---------------------------------------------------------------------------
 export default function App() {
   const [activeRole, setActiveRole] = useState<
-    "saas_hub" | "epogkidz" | "vistaprint" | "printing_hub" | "merch_pod" | "suvidha_kendra" | "quantum_computing" | "partner_installer" | "govt_schemes" | "front_page_creator" | "spreadsheet_db" | "filling_form" | "qrseprint" | "customer" | "kyc_hub" | "digipay" | "payment_gateway" | "partner" | "agent" | "admin" | "sop_monitor" | "vehicle_parking_qr" | "settings"
+    "saas_hub" | "demo_station" | "cache_memory" | "epogkidz" | "epog_press" | "printing_hub" | "merch_pod" | "suvidha_kendra" | "quantum_computing" | "partner_installer" | "govt_schemes" | "front_page_creator" | "spreadsheet_db" | "filling_form" | "epog_qrprint" | "customer" | "kyc_hub" | "digipay" | "payment_gateway" | "partner" | "agent" | "admin" | "sop_monitor" | "vehicle_parking_qr" | "settings"
   >("saas_hub");
   const [viewLayout, setViewLayout] = useState<"grid_in_front" | "workspace_in_front" | "split_view">("grid_in_front");
   const [currentLang, setCurrentLang] = useState<string>("en");
@@ -1873,7 +1874,7 @@ export default function App() {
     { pid: "PID-103", key: "front_page_creator", name: "Dynamic Storefront Engine", port: "VFS Cache", status: "Standby", cpu: "0.1%", memory: "22 MB", event: "Tenant banner templates cached" },
     { pid: "PID-104", key: "spreadsheet_db", name: "Spreadsheet DBMS & RBAC", port: "IndexedDB", status: "Ready", cpu: "0.8%", memory: "32 MB", event: "Multi-format CSV/XLSX parser loaded" },
     { pid: "PID-105", key: "filling_form", name: "Smart Form OCR Pre-Parser", port: "Tesseract", status: "Ready", cpu: "0.4%", memory: "28 MB", event: "DoD 7-pass temp wipe primed" },
-    { pid: "PID-106", key: "qrseprint", name: "QR Se Print Kiosk Listener", port: "WSS 8443", status: "Listening", cpu: "1.1%", memory: "29 MB", event: "Zero-app QR polling active" },
+    { pid: "PID-106", key: "epog_qrprint", name: "ePOG QR-Print Kiosk Listener", port: "WSS 8443", status: "Listening", cpu: "1.1%", memory: "29 MB", event: "Zero-app QR polling active" },
     { pid: "PID-107", key: "customer", name: "Customer Order Dispatcher", port: "REST API", status: "Active", cpu: "0.9%", memory: "25 MB", event: "15-minute delivery radius synced" },
     { pid: "PID-108", key: "kyc_hub", name: "UIDAI L1 RD Service Bridge", port: "USB / HID", status: "Ready", cpu: "0.5%", memory: "19 MB", event: "Mantra/Morpho STQC biometric paired" },
     { pid: "PID-109", key: "digipay", name: "ePOGpay NPCI AePS Switch", port: "ISO 8583", status: "Online", cpu: "1.8%", memory: "42 MB", event: "Soundbox audio driver heartbeat OK" },
@@ -1886,7 +1887,9 @@ export default function App() {
     { pid: "PID-116", key: "vehicle_parking_qr", name: "Vehicle Parking QR Decal Engine", port: "Vector 480dpi", status: "Active", cpu: "0.3%", memory: "18 MB", event: "All-India RTO plates & WhatsApp bridge ready" },
     { pid: "PID-117", key: "suvidha_kendra", name: "Suvidha Kendra & GST Switch", port: "GSTN / BBPS", status: "Active", cpu: "0.5%", memory: "28 MB", event: "G2C & Tax compliance queue online" },
     { pid: "PID-118", key: "quantum_computing", name: "Quantum Physics Statevector Daemon", port: "Qubit Matrix", status: "Active", cpu: "1.4%", memory: "36 MB", event: "Bloch sphere 3D & QKD BB84 ready" },
-    { pid: "PID-119", key: "vistaprint", name: "Vistaprint Fogra 39 Color Daemon", port: "ICC Engine", status: "Active", cpu: "0.8%", memory: "31 MB", event: "Bleed & Pre-flight pipeline online" },
+    { pid: "PID-119", key: "epog_press", name: "ePOG BrandPress Fogra 39 Color Daemon", port: "ICC Engine", status: "Active", cpu: "0.8%", memory: "31 MB", event: "Bleed & Pre-flight pipeline online" },
+    { pid: "PID-120", key: "demo_station", name: "ePOG Demo Station Cloud Daemon", port: "IPP / WSS", status: "Active", cpu: "0.7%", memory: "27 MB", event: "Walk-up PIN & auto-color spooler online" },
+    { pid: "PID-121", key: "cache_memory", name: "Ephemeral File Cache & Print Log", port: "RAM / CacheAPI", status: "Active", cpu: "0.3%", memory: "Volatile", event: "Temp hold for images/docs/PDFs & 4-field log" },
   ], []);
 
   // Global Quick Launch Modals
@@ -1897,7 +1900,9 @@ export default function App() {
 
   const roles = [
     { key: "saas_hub", label: "🏭 Hardware & SaaS Hub", icon: Cpu },
-    { key: "vistaprint", label: "📇 Vistaprint India Commercial Print & Merch Suite", icon: Sparkles },
+    { key: "demo_station", label: "🖨️ ePOG Instant Demo Print Station", icon: QrCode },
+    { key: "cache_memory", label: "💾 Temp File Cache & Minimal Print Log", icon: Database },
+    { key: "epog_press", label: "📇 ePOG BrandPress Commercial Print & Merch Suite", icon: Sparkles },
     { key: "epogkidz", label: "✏️ ePOGkidz Worksheet Generator Studio", icon: BookOpen },
     { key: "suvidha_kendra", label: "🏛️ Digital Suvidha Kendra & GST Hub", icon: Landmark },
     { key: "quantum_computing", label: "⚛️ Quantum Physics Computing Studio", icon: Atom },
@@ -1906,7 +1911,7 @@ export default function App() {
     { key: "front_page_creator", label: "🌐 Front Page Creator", icon: Globe },
     { key: "spreadsheet_db", label: "📊 Spreadsheet DBMS & RBAC", icon: Database },
     { key: "filling_form", label: "📝 Smart Filling Form", icon: FileText },
-    { key: "qrseprint", label: "⚡ QR Se Print (qrseprint.in SaaS)", icon: QrCode },
+    { key: "epog_qrprint", label: "⚡ ePOG QR-Print (epog.print SaaS)", icon: QrCode },
     { key: "customer", label: "📱 Customer App (15-Min Delivery)", icon: ShoppingCart },
     { key: "kyc_hub", label: "🏛️ Central & State KYC Desk", icon: Landmark },
     { key: "digipay", label: "💳 ePOGpay Banking & CSP Desk", icon: CreditCard },
@@ -2030,6 +2035,22 @@ export default function App() {
           />
         </div>
       )}
+      {activeRole === "demo_station" && (
+        <div className="max-w-7xl mx-auto">
+          <EPOGDemoStation
+            onSpoolJob={(job) => setJobs((prev) => [job, ...prev])}
+            onClose={() => setViewLayout("grid_in_front")}
+          />
+        </div>
+      )}
+      {activeRole === "cache_memory" && (
+        <div className="max-w-7xl mx-auto">
+          <TempCacheAndLogHub
+            onSpoolJob={(job) => setJobs((prev) => [job, ...prev])}
+            onClose={() => setViewLayout("grid_in_front")}
+          />
+        </div>
+      )}
       {activeRole === "epogkidz" && (
         <div className="max-w-7xl mx-auto">
           <EPOGkidzWorksheetGenerator
@@ -2039,9 +2060,9 @@ export default function App() {
           />
         </div>
       )}
-      {activeRole === "vistaprint" && (
+      {activeRole === "epog_press" && (
         <div className="max-w-7xl mx-auto">
-          <VistaprintHubSuite
+          <EpogPressHubSuite
             onSpoolJob={(job) => setJobs((prev) => [job, ...prev])}
             onClose={() => setViewLayout("grid_in_front")}
           />
@@ -2165,11 +2186,11 @@ export default function App() {
           />
         </div>
       )}
-      {activeRole === "qrseprint" && (
+      {activeRole === "epog_qrprint" && (
         <div className="max-w-7xl mx-auto">
-          <QRSePrintSuite
+          <EpogQRPrintSuite
             currentLang={currentLang}
-            onExternalSpool={(job: QRSePrintJob) => {
+            onExternalSpool={(job: EpogQRPrintJob) => {
               setJobs((prev) => [
                 {
                   id: job.id,
@@ -2194,7 +2215,7 @@ export default function App() {
           onOpenLiveCamera={() => setIsGlobalCameraOpen(true)}
           onOpenBiometric={() => setIsGlobalBiometricOpen(true)}
           onOpenSoundbox={() => setIsGlobalSoundboxOpen(true)}
-          onOpenQRSePrint={() => setActiveRole("qrseprint")}
+          onOpenEpogQRPrint={() => setActiveRole("epog_qrprint")}
           onOpenFillingForm={() => setActiveRole("filling_form")}
           onOpenSaaSHub={() => setActiveRole("saas_hub")}
         />
@@ -2459,7 +2480,7 @@ export default function App() {
           {/* ========================================================================= */}
           {viewLayout === "grid_in_front" && (
             <div className="space-y-6 animate-fadeIn">
-              {/* PRINTIT.CC CLOUD PRINT HERO & 4-STEP SELF-SERVICE WIDGET */}
+              {/* EPOG CLOUD CLOUD PRINT HERO & 4-STEP SELF-SERVICE WIDGET */}
               <Hero
                 onSpoolJobToApp={(job) => setJobs((prev) => [job, ...prev])}
                 onOpenKidzStudio={() => {
@@ -2576,7 +2597,7 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Widget 4: QR Se Print Express Queue */}
+                {/* Widget 4: ePOG QR-Print Express Queue */}
                 <div className="bg-[#0b102e] border border-[#232d5c] hover:border-indigo-400/50 rounded-2xl p-3.5 transition-all shadow-lg flex flex-col justify-between group">
                   <div className="flex items-center justify-between pb-2 border-b border-[#182350]">
                     <div className="flex items-center gap-2">
@@ -2584,7 +2605,7 @@ export default function App() {
                         <QrCode size={16} />
                       </div>
                       <div>
-                        <div className="text-xs font-black text-white">QR Se Print SaaS</div>
+                        <div className="text-xs font-black text-white">ePOG QR-Print SaaS</div>
                         <div className="text-[10px] font-mono text-indigo-400">15-Min Delivery</div>
                       </div>
                     </div>
@@ -2597,7 +2618,7 @@ export default function App() {
                   <div className="flex items-center justify-between pt-2 border-t border-[#182350] text-[10px] font-mono text-gray-400">
                     <span>Kiosk Standby</span>
                     <button
-                      onClick={() => { setActiveRole("qrseprint"); setViewLayout("workspace_in_front"); }}
+                      onClick={() => { setActiveRole("epog_qrprint"); setViewLayout("workspace_in_front"); }}
                       className="px-2 py-0.5 rounded bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/30"
                     >
                       Kiosk View
@@ -3037,9 +3058,6 @@ export default function App() {
           </div>
         </div>
       )}
-
-      {/* PROJECT OWNERSHIP SEAL & IP PROTECTION BANNER */}
-      <ProjectOwnershipSeal />
     </div>
   );
 }

@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 
-export interface VistaprintPreflightInspectorProps {
+export interface EpogPressPreflightInspectorProps {
   documentTitle?: string;
   onApproveForPress?: () => void;
   onSpoolJob?: (job: any) => void;
@@ -23,7 +23,7 @@ interface PreflightCheckItem {
   canAutoFix: boolean;
 }
 
-export const VistaprintPreflightInspector: React.FC<VistaprintPreflightInspectorProps> = ({
+export const EpogPressPreflightInspector: React.FC<EpogPressPreflightInspectorProps> = ({
   documentTitle = "Swiggy_Visiting_Card_Offset.pdf",
   onApproveForPress,
   onSpoolJob,
@@ -152,7 +152,7 @@ export const VistaprintPreflightInspector: React.FC<VistaprintPreflightInspector
         <div>
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-300 font-bold px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-500/40">
-              VISTAPRINT PREFLIGHT AI
+              EPOG PREFLIGHT AI
             </span>
             <span className="text-xs text-gray-400 font-mono">Job: {documentTitle}</span>
           </div>
@@ -340,7 +340,7 @@ export const VistaprintPreflightInspector: React.FC<VistaprintPreflightInspector
           <button
             onClick={() => {
               confetti({ particleCount: 30, spread: 60 });
-              alert("Vistaprint ISO 12647-2 Technical Pre-Flight Audit Report downloaded!");
+              alert("ePOG BrandPress ISO 12647-2 Technical Pre-Flight Audit Report downloaded!");
             }}
             className="py-3 px-5 rounded-2xl bg-[#11193d] hover:bg-[#182352] border border-[#232d5c] text-white font-bold text-xs flex items-center gap-2 transition-all"
           >
@@ -353,4 +353,4 @@ export const VistaprintPreflightInspector: React.FC<VistaprintPreflightInspector
   );
 };
 
-export default VistaprintPreflightInspector;
+export default EpogPressPreflightInspector;

@@ -9,7 +9,7 @@ import {
 import confetti from "canvas-confetti";
 import { PrintQR } from "../PrintQR";
 
-export interface VistaprintDesignStudioProps {
+export interface EpogPressDesignStudioProps {
   onSpoolJob?: (job: {
     id: string;
     source: string;
@@ -24,7 +24,7 @@ export interface VistaprintDesignStudioProps {
   onOpenPreflight?: () => void;
 }
 
-export type VistaprintProductType = "visiting_card" | "coffee_mug" | "tshirt" | "letterhead" | "rubber_stamp" | "standee";
+export type EpogPressProductType = "visiting_card" | "coffee_mug" | "tshirt" | "letterhead" | "rubber_stamp" | "standee";
 
 interface TemplateOption {
   id: string;
@@ -171,11 +171,11 @@ const PAPER_FINISHES = [
   { id: "pvc_waterproof", name: "CR80 PVC Tear-Proof Plastic", priceAdd: 300, desc: "100% waterproof durable smart plastic" },
 ];
 
-export const VistaprintDesignStudio: React.FC<VistaprintDesignStudioProps> = ({
+export const EpogPressDesignStudio: React.FC<EpogPressDesignStudioProps> = ({
   onSpoolJob,
   onOpenPreflight,
 }) => {
-  const [selectedProduct, setSelectedProduct] = useState<VistaprintProductType>("visiting_card");
+  const [selectedProduct, setSelectedProduct] = useState<EpogPressProductType>("visiting_card");
   const [cardSide, setCardSide] = useState<"front" | "back">("front");
   const [showGuidelines, setShowGuidelines] = useState(true);
   const [previewMode3D, setPreviewMode3D] = useState(false);
@@ -234,7 +234,7 @@ export const VistaprintDesignStudio: React.FC<VistaprintDesignStudioProps> = ({
   const handleSpoolOrder = () => {
     const job = {
       id: `VP-${Math.floor(1000 + Math.random() * 9000)}`,
-      source: "Vistaprint Studio",
+      source: "ePOG BrandPress Studio",
       file: `${company.replace(/\s+/g, "_")}_${selectedProduct.toUpperCase()}.pdf`,
       pages: cardSide === "front" ? 1 : 2,
       copies: selectedTier.qty,
@@ -268,7 +268,7 @@ export const VistaprintDesignStudio: React.FC<VistaprintDesignStudioProps> = ({
       <div className="bg-[#0c1230] border border-[#232d5c] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-300 font-bold px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-500/40">
-            VISTAPRINT.IN STUDIO
+            EPOG BRANDPRESS STUDIO
           </span>
           <span className="text-sm font-bold text-white">Interactive WYSIWYG Print Customizer</span>
         </div>
@@ -665,7 +665,7 @@ export const VistaprintDesignStudio: React.FC<VistaprintDesignStudioProps> = ({
             <div className="flex items-center justify-between mb-3">
               <div>
                 <h4 className="text-xs font-bold text-white uppercase tracking-wider">
-                  Vistaprint Indian Industry Templates
+                  ePOG BrandPressn Industry Templates
                 </h4>
                 <p className="text-[11px] text-gray-400">1-Tap apply curated layouts with relevant regulatory credentials</p>
               </div>
@@ -912,7 +912,7 @@ export const VistaprintDesignStudio: React.FC<VistaprintDesignStudioProps> = ({
           {/* PAPER FINISH SELECTOR */}
           <div className="bg-[#0c1230] border border-[#232d5c] rounded-2xl p-4 space-y-3">
             <h4 className="text-xs font-bold text-white uppercase tracking-wider">
-              Select Vistaprint Paper Quality & Finish
+              Select ePOG BrandPress Paper Quality & Finish
             </h4>
             <div className="space-y-1.5">
               {PAPER_FINISHES.map((f) => {
@@ -1029,4 +1029,4 @@ export const VistaprintDesignStudio: React.FC<VistaprintDesignStudioProps> = ({
   );
 };
 
-export default VistaprintDesignStudio;
+export default EpogPressDesignStudio;

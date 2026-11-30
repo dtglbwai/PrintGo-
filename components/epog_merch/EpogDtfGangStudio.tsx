@@ -18,7 +18,7 @@ export interface GangItem {
   type: "text" | "logo" | "badge";
 }
 
-interface MyPrintWarriorStudioProps {
+interface EpogDtfGangStudioProps {
   onSpoolJob?: (jobData: {
     id: string;
     productName: string;
@@ -29,7 +29,7 @@ interface MyPrintWarriorStudioProps {
   }) => void;
 }
 
-export const MyPrintWarriorStudio: React.FC<MyPrintWarriorStudioProps> = ({
+export const EpogDtfGangStudio: React.FC<EpogDtfGangStudioProps> = ({
   onSpoolJob
 }) => {
   // Transfer Technology Mode
@@ -51,7 +51,7 @@ export const MyPrintWarriorStudio: React.FC<MyPrintWarriorStudioProps> = ({
   // Selected preset fabric or hard substrate
   const [targetSubstrate, setTargetSubstrate] = useState<string>("100% Bio-Wash Combed Cotton (Apparel)");
 
-  // Price Calculation formula based on linear meters / inches (MyPrintWarrior Delhi standards)
+  // Price Calculation formula based on linear meters / inches (ePOG MerchPOD Delhi standards)
   // 24" wide roll at ~₹250-₹350 per linear foot (approx ₹25 per 100 sq inch)
   const totalSquareInches = rollWidth * sheetLengthInches;
   const ratePerSquareInch = transferType === "dtf_textile" ? 0.28 : 0.45; // UV DTF with 3D varnish is slightly premium
@@ -115,7 +115,7 @@ export const MyPrintWarriorStudio: React.FC<MyPrintWarriorStudioProps> = ({
     if (onSpoolJob) {
       onSpoolJob({
         id: `MPW-${transferType === "dtf_textile" ? "DTF" : "UVDTF"}-${Math.floor(10000 + Math.random() * 90000)}`,
-        productName: `MyPrintWarrior ${transferType === "dtf_textile" ? "Direct-to-Film (DTF) Textile" : "UV DTF 3D Varnish"} Gang Sheet`,
+        productName: `ePOG MerchPOD ${transferType === "dtf_textile" ? "Direct-to-Film (DTF) Textile" : "UV DTF 3D Varnish"} Gang Sheet`,
         specs: `${rollWidth}" × ${sheetLengthInches}" Roll (${gangItems.length} nested designs), White Underbase: ${whiteUnderbase.toUpperCase()}, Peel: ${peelType.toUpperCase()}, Cured TPU Powder`,
         qty: 1,
         totalAmount: totalPayable
@@ -125,14 +125,14 @@ export const MyPrintWarriorStudio: React.FC<MyPrintWarriorStudioProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Hero Banner: MyPrintWarrior Direct-to-Film (DTF) & UV DTF Powerhouse */}
+      {/* Hero Banner: ePOG MerchPOD Direct-to-Film (DTF) & UV DTF Powerhouse */}
       <div className="p-6 md:p-8 rounded-2xl bg-gradient-to-br from-[#1c0e0b] via-[#140b08] to-[#0a0504] border border-orange-500/40 shadow-2xl relative overflow-hidden">
         <div className="absolute right-0 top-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 border border-orange-400/40 text-orange-300 text-xs font-bold tracking-wide">
               <Flame className="w-3.5 h-3.5 text-orange-400 animate-pulse" />
-              MYPRINTWARRIOR.COM STANDARDS • DIRECT-TO-FILM (DTF) &amp; UV DTF ROLL STUDIO
+              EPOG MERCHPOD STANDARDS • DIRECT-TO-FILM (DTF) &amp; UV DTF ROLL STUDIO
             </div>
             <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
               Commercial DTF &amp; UV DTF Gang Sheet Transfer Engine
@@ -408,7 +408,7 @@ export const MyPrintWarriorStudio: React.FC<MyPrintWarriorStudioProps> = ({
                   Live Roll Visualizer ({rollWidth}" W × {sheetLengthInches}" L)
                 </span>
                 <h3 className="text-base font-extrabold text-white">
-                  MyPrintWarrior High-Precision Gang Canvas
+                  ePOG MerchPOD High-Precision Gang Canvas
                 </h3>
               </div>
 

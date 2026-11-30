@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Printer, Landmark, CreditCard, BookOpen, Layers, FileText, Shirt, 
-  Wallet, Store, Settings, Home, ChevronLeft, ChevronRight, Sparkles, QrCode
+  Wallet, Store, Settings, Home, ChevronLeft, ChevronRight, Sparkles, QrCode, Database
 } from 'lucide-react';
-import { PrintGoLogo } from './PrintGoLogo';
+import { EpogLogo } from './EpogLogo';
 
 export interface HeaderProps {
   activeRole?: string;
@@ -17,14 +17,16 @@ export interface HeaderProps {
 
 const MENU_ITEMS = [
   { id: 'home', label: 'Explore', icon: Home, color: '#22d3ee', roleKey: 'customer', tag: 'All' },
-  { id: 'vistaprint', label: 'Vistaprint India', icon: Sparkles, color: '#06b6d4', roleKey: 'vistaprint' },
+  { id: 'demo_station', label: 'Demo Station', icon: QrCode, color: '#10b981', roleKey: 'demo_station' },
+  { id: 'cache_memory', label: 'Temp Cache & Log', icon: Database, color: '#38bdf8', roleKey: 'cache_memory' },
+  { id: 'epog_press', label: 'ePOG BrandPress', icon: Sparkles, color: '#06b6d4', roleKey: 'epog_press' },
   { id: 'xerox', label: 'Xerox & Prints', icon: Printer, color: '#22d3ee', roleKey: 'customer', catId: 'xerox' },
   { id: 'kyc_desk', label: 'Govt KYC', icon: Landmark, color: '#f59e0b', roleKey: 'kyc', catId: 'kyc_desk' },
   { id: 'idcards', label: 'PVC Cards', icon: CreditCard, color: '#8b5cf6', roleKey: 'customer', catId: 'idcards' },
   { id: 'spiral', label: 'Binding', icon: BookOpen, color: '#f59e0b', roleKey: 'customer', catId: 'spiral' },
   { id: 'lamination', label: 'Lamination', icon: Layers, color: '#8b5cf6', roleKey: 'customer', catId: 'lamination' },
   { id: 'project', label: 'Thesis & DTP', icon: FileText, color: '#22d3ee', roleKey: 'customer', catId: 'project' },
-  { id: 'dtf', label: 'Apparel DTF', icon: Shirt, color: '#ec4899', roleKey: 'dtf_warrior' },
+  { id: 'dtf', label: 'Apparel DTF', icon: Shirt, color: '#ec4899', roleKey: 'epog_merch' },
   { id: 'digipay', label: 'AEPS & Utility', icon: Wallet, color: '#10b981', roleKey: 'digipay' },
   { id: 'partner', label: 'Partner SaaS', icon: Store, color: '#eab308', roleKey: 'partner' },
   { id: 'settings', label: 'Settings', icon: Settings, color: '#a855f7', roleKey: 'settings' },
@@ -73,7 +75,7 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
         {/* LEFT: Branding & Logo */}
         <div className="flex items-center gap-2 shrink-0">
-          <PrintGoLogo size="sm" showTagline={false} />
+          <EpogLogo size="sm" showTagline={false} />
           <span className="hidden xl:inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
             {activeRole === 'partner' ? 'STORE SAAS' : 'PRINT ON GO'}
           </span>

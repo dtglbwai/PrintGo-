@@ -5,11 +5,11 @@ import {
   Layers, Download, CheckCircle2, ChevronRight, Award, Zap
 } from "lucide-react";
 import confetti from "canvas-confetti";
-import { VistaprintDesignStudio } from "./VistaprintDesignStudio";
-import { VistaprintPreflightInspector } from "./VistaprintPreflightInspector";
-import { VistaprintCorporateGstDesk } from "./VistaprintCorporateGstDesk";
+import { EpogPressDesignStudio } from "./EpogPressDesignStudio";
+import { EpogPressPreflightInspector } from "./EpogPressPreflightInspector";
+import { EpogPressCorporateGstDesk } from "./EpogPressCorporateGstDesk";
 
-export interface VistaprintHubSuiteProps {
+export interface EpogPressHubSuiteProps {
   onSpoolJob?: (job: {
     id: string;
     source: string;
@@ -24,7 +24,7 @@ export interface VistaprintHubSuiteProps {
   onClose?: () => void;
 }
 
-export const VistaprintHubSuite: React.FC<VistaprintHubSuiteProps> = ({
+export const EpogPressHubSuite: React.FC<EpogPressHubSuiteProps> = ({
   onSpoolJob,
   onClose,
 }) => {
@@ -121,7 +121,7 @@ export const VistaprintHubSuite: React.FC<VistaprintHubSuiteProps> = ({
 
   return (
     <div className="space-y-6 text-slate-100">
-      {/* VISTAPRINT MASTER BRAND HEADER */}
+      {/* EPOG BRANDPRESS MASTER HEADER */}
       <div className="bg-gradient-to-r from-[#070b22] via-[#0d163d] to-[#0a1236] border-2 border-cyan-500/40 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -129,11 +129,11 @@ export const VistaprintHubSuite: React.FC<VistaprintHubSuiteProps> = ({
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 text-xs font-bold tracking-wider mb-2">
               <Zap size={14} className="text-cyan-400 animate-pulse" />
-              <span>VISTAPRINT.IN CLOUD PRINT ARCHITECTURE</span>
+              <span>EPOG BRANDPRESS CLOUD PRINT ARCHITECTURE</span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
-              Vistaprint India • Commercial Print & Merch Suite
+              ePOG BrandPress • Commercial Print & Merch Suite
             </h1>
             <p className="text-xs sm:text-sm text-gray-300 max-w-2xl mt-1 leading-relaxed">
               Full-spectrum print-on-demand platform: WYSIWYG 2D/3D Design Studio, Pre-Flight ISO 12647-2 Quality Inspector, B2B GST Invoicing, and ePOG universal hardware spooler.
@@ -209,7 +209,7 @@ export const VistaprintHubSuite: React.FC<VistaprintHubSuiteProps> = ({
       {/* TAB 1: INTERACTIVE DESIGN STUDIO                                          */}
       {/* ========================================================================= */}
       {activeTab === "studio" && (
-        <VistaprintDesignStudio
+        <EpogPressDesignStudio
           onSpoolJob={onSpoolJob}
           onOpenPreflight={() => setActiveTab("preflight")}
         />
@@ -219,7 +219,7 @@ export const VistaprintHubSuite: React.FC<VistaprintHubSuiteProps> = ({
       {/* TAB 2: PRE-FLIGHT PRESS QUALITY INSPECTOR                                 */}
       {/* ========================================================================= */}
       {activeTab === "preflight" && (
-        <VistaprintPreflightInspector
+        <EpogPressPreflightInspector
           onApproveForPress={() => {
             confetti({ particleCount: 60, spread: 70 });
             alert("Preflight validation complete! Job dispatched to commercial queue.");
@@ -232,7 +232,7 @@ export const VistaprintHubSuite: React.FC<VistaprintHubSuiteProps> = ({
       {/* TAB 3: CORPORATE B2B & GST INVOICING DESK                                 */}
       {/* ========================================================================= */}
       {activeTab === "corporate_gst" && (
-        <VistaprintCorporateGstDesk onSpoolJob={onSpoolJob} />
+        <EpogPressCorporateGstDesk onSpoolJob={onSpoolJob} />
       )}
 
       {/* ========================================================================= */}
@@ -243,7 +243,7 @@ export const VistaprintHubSuite: React.FC<VistaprintHubSuiteProps> = ({
           {/* CATEGORY FILTER PILLS */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-bold no-scrollbar">
             {[
-              { id: "all", label: "All Vistaprint Products" },
+              { id: "all", label: "All ePOG BrandPress Products" },
               { id: "cards", label: "Visiting Cards" },
               { id: "stationery", label: "Letterheads & Stamps" },
               { id: "apparel", label: "Custom Apparel" },
@@ -305,7 +305,7 @@ export const VistaprintHubSuite: React.FC<VistaprintHubSuiteProps> = ({
                         if (onSpoolJob) {
                           onSpoolJob({
                             id: `VP-CAT-${Math.floor(1000 + Math.random() * 9000)}`,
-                            source: "Vistaprint Catalog",
+                            source: "ePOG BrandPress Catalog",
                             file: `${prod.title.replace(/\s+/g, "_")}.pdf`,
                             pages: 1,
                             copies: 100,
@@ -333,4 +333,4 @@ export const VistaprintHubSuite: React.FC<VistaprintHubSuiteProps> = ({
   );
 };
 
-export default VistaprintHubSuite;
+export default EpogPressHubSuite;

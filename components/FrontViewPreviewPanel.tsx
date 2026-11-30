@@ -4,9 +4,9 @@ import {
   RefreshCw, Sparkles, ShieldCheck, QrCode, CreditCard, Landmark,
   Cpu, FileText, CheckCircle2, ChevronDown, ChevronUp, Zap, Volume2,
   Fingerprint, ExternalLink, Sliders, Play, Layers, Car, Atom, Boxes, Award,
-  FileCheck, Building2, BookOpen
+  FileCheck, Building2, BookOpen, Database
 } from "lucide-react";
-import { EPOGLogo } from "./PrintGoLogo";
+import { EPOGLogo } from "./EpogLogo";
 
 interface Props {
   activeRole: string;
@@ -46,6 +46,7 @@ export default function FrontViewPreviewPanel({
 
   const previewModules = [
     { key: "front_grid", roleKey: "saas_hub", label: "🎛️ ePOG OS Desktop Grid", desc: "Front View Modules Matrix & Hardware Spooler" },
+    { key: "qr_kiosk", roleKey: "demo_station", label: "🖨️ ePOG Demo Print Station", desc: "Walk-Up QR, Smart Color Auto-Detect, PIN Release & Telemetry" },
     { key: "printing_hub", roleKey: "printing_hub", label: "🖨️ ThePrintingHub Commercial Web-to-Print", desc: "Dynamic Price Calculator, 300 DPI Preflight, 3D Mockup Studio & Instant On-Spot Production" },
     { key: "partner_installer", roleKey: "partner_installer", label: "📦 Partner Self-Install Package", desc: "Zero-Touch Drivers, Unattended PowerShell, mTLS Vault & Certificates" },
     { key: "quantum_physics", roleKey: "quantum_computing", label: "⚛️ Quantum Physics Studio", desc: "Bloch Sphere 3D Vector & Multi-Qubit Visual Circuit Engine" },
@@ -55,7 +56,7 @@ export default function FrontViewPreviewPanel({
     { key: "logo_branding", roleKey: "settings", label: "💎 ePOG 3D Logo Studio", desc: "Interactive 3D Embossed Logo & Unique Artistic Typography Engine" },
     { key: "schemes_dbt", roleKey: "govt_schemes", label: "🇮🇳 36 States DBT & DSC", desc: "Citizen Welfare Schemes & Tehsildar DSC Approval" },
     { key: "digipay_csp", roleKey: "digipay", label: "💳 ePOGpay AePS & Soundbox", desc: "NPCI Micro-ATM, Biometric Cashout & Voice Alerts" },
-    { key: "qr_kiosk", roleKey: "qrseprint", label: "⚡ QR Se Print Express Kiosk", desc: "Zero-App Mobile Scan-to-Print Kiosk Interface" },
+    { key: "qr_kiosk", roleKey: "epog_qrprint", label: "⚡ ePOG QR-Print Express Kiosk", desc: "Zero-App Mobile Scan-to-Print Kiosk Interface" },
     { key: "pvc_kyc", roleKey: "kyc_hub", label: "🪪 Central KYC Smart Cards", desc: "UIDAI L1 Aadhaar, PAN & Driving Licence PVC Print" },
   ];
 
@@ -293,7 +294,9 @@ export default function FrontViewPreviewPanel({
                         { label: "36 States Govt Schemes", code: "PFMS DBT", role: "govt_schemes", color: "from-amber-500/20 to-orange-500/20", border: "border-amber-500/40", icon: Landmark },
                         { label: "Front Page Creator", code: "VFS Page", role: "front_page_creator", color: "from-teal-500/20 to-emerald-500/20", border: "border-teal-500/40", icon: Sparkles },
                         { label: "Spreadsheet DBMS", code: "CSV / XLSX", role: "spreadsheet_db", color: "from-blue-500/20 to-indigo-500/20", border: "border-blue-500/40", icon: FileText },
-                        { label: "QR Se Print SaaS", code: "Zero App", role: "qrseprint", color: "from-indigo-500/20 to-purple-500/20", border: "border-indigo-500/40", icon: QrCode },
+                        { label: "ePOG Demo Station", code: "Walk-Up PIN", role: "demo_station", color: "from-emerald-500/20 to-cyan-500/20", border: "border-emerald-500/40", icon: QrCode },
+                        { label: "Temp Cache & Log", code: "Zero-Doc Log", role: "cache_memory", color: "from-sky-500/20 to-indigo-500/20", border: "border-sky-500/40", icon: Database },
+                        { label: "ePOG QR-Print SaaS", code: "Zero App", role: "epog_qrprint", color: "from-indigo-500/20 to-purple-500/20", border: "border-indigo-500/40", icon: QrCode },
                         { label: "Central & State KYC", code: "PVC Smart", role: "kyc_hub", color: "from-rose-500/20 to-pink-500/20", border: "border-rose-500/40", icon: CheckCircle2 },
                         { label: "ePOGpay CSP & ATM", code: "AePS DMT", role: "digipay", color: "from-emerald-500/20 to-teal-500/20", border: "border-emerald-500/40", icon: CreditCard },
                         { label: "Platform Settings", code: "Unified", role: "settings", color: "from-purple-500/20 to-pink-500/20", border: "border-purple-500/40", icon: Sliders },
@@ -455,7 +458,7 @@ export default function FrontViewPreviewPanel({
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <QrCode size={18} className="text-indigo-400" />
-                          <span className="text-sm font-bold text-white">QR Se Print (qrseprint.in SaaS) Kiosk</span>
+                          <span className="text-sm font-bold text-white">ePOG QR-Print (epog.print SaaS) Kiosk</span>
                         </div>
                         <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
                           Zero-App Mobile Kiosk
@@ -464,7 +467,7 @@ export default function FrontViewPreviewPanel({
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                         <div className="bg-[#080d2b] p-2.5 rounded-lg border border-[#1b2554] text-center">
                           <div className="text-gray-400 text-[10px]">1. Citizen Scans QR</div>
-                          <div className="font-mono text-cyan-300 text-xs mt-1 font-bold">qrseprint.in/kiosk/992</div>
+                          <div className="font-mono text-cyan-300 text-xs mt-1 font-bold">epog.print/kiosk/992</div>
                         </div>
                         <div className="bg-[#080d2b] p-2.5 rounded-lg border border-[#1b2554] text-center">
                           <div className="text-gray-400 text-[10px]">2. Upload & Configure</div>
@@ -477,13 +480,22 @@ export default function FrontViewPreviewPanel({
                       </div>
                       <div className="flex items-center justify-between pt-2 border-t border-[#1b2554] text-xs">
                         <span className="text-gray-400 text-[11px]">15-minute hyper-local delivery or express self-pickup.</span>
-                        <button
-                          onClick={() => onOpenWorkspace("qrseprint")}
-                          className="px-3 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 font-bold border border-indigo-500/40 text-xs flex items-center gap-1"
-                        >
-                          <span>Open QR Se Print Suite</span>
-                          <ExternalLink size={12} />
-                        </button>
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={() => onOpenWorkspace("demo_station")}
+                            className="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold border border-emerald-500/40 text-xs flex items-center gap-1"
+                          >
+                            <span>Open Demo Station</span>
+                            <ExternalLink size={12} />
+                          </button>
+                          <button
+                            onClick={() => onOpenWorkspace("epog_qrprint")}
+                            className="px-3 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 font-bold border border-indigo-500/40 text-xs flex items-center gap-1"
+                          >
+                            <span>Open ePOG QR-Print Suite</span>
+                            <ExternalLink size={12} />
+                          </button>
+                        </div>
                       </div>
                     </div>
                   )}
@@ -548,11 +560,10 @@ export default function FrontViewPreviewPanel({
                           <span className="text-[10px] font-mono text-cyan-300 uppercase tracking-widest font-bold">
                             Photorealistic 3D Octane Render
                           </span>
-                          <div className="rounded-xl overflow-hidden border border-cyan-500/30 p-1 bg-gradient-to-tr from-cyan-500/20 via-blue-500/10 to-amber-500/20 shadow-lg w-full">
+                          <div className="rounded-xl overflow-hidden border border-cyan-500/30 p-2 bg-white shadow-lg w-full flex items-center justify-center">
                             <img
-                              src="/src/assets/images/epog_artistic_logo_1791460046461.jpg"
-                              alt="ePOG 3D Embossed Logo"
-                              referrerPolicy="no-referrer"
+                              src="/assets/aistudio/file_00000000cd8081fda8ffa30fb0bb348b_50666766.png"
+                              alt="ePOG Print on Go Logo"
                               className="w-full h-auto max-h-36 object-contain rounded-lg"
                             />
                           </div>
@@ -834,17 +845,17 @@ export default function FrontViewPreviewPanel({
                       <div className="flex items-center justify-between flex-wrap gap-2">
                         <div className="flex items-center gap-2">
                           <Printer size={18} className="text-cyan-400" />
-                          <span className="text-sm font-bold text-white">MyPrintWarrior, EddiesPDF, Vendoprint &amp; Printo Commercial Web-to-Print OS</span>
+                          <span className="text-sm font-bold text-white">ePOG MerchPOD, ePOG PrepressPDF, ePOG AutoKiosk &amp; ePOG Hub Commercial Web-to-Print OS</span>
                         </div>
                         <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">
-                          24" DTF GANG ROLLS • EDDIESPDF CTP • 24/7 KIOSKS • PRINTO 40+ HUBS • ZERO DROPSHIP
+                          24" DTF GANG ROLLS • EPOG PDF CTP • 24/7 KIOSKS • EPOG HUB 40+ HUBS • ZERO DROPSHIP
                         </span>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
                         <div className="p-3 bg-[#080d26] border border-orange-500/30 rounded-xl space-y-1">
                           <div className="font-bold text-orange-400 flex items-center gap-1.5">
-                            <Zap size={14} /> MyPrintWarrior 24" DTF Roll
+                            <Zap size={14} /> ePOG MerchPOD 24" DTF Roll
                           </div>
                           <p className="text-[11px] text-gray-300">
                             Direct-to-Film textile gang rolls with white choke underbase &amp; TPU powder cure (160°C press), plus UV DTF 3D tactile varnish decals.
@@ -853,7 +864,7 @@ export default function FrontViewPreviewPanel({
 
                         <div className="p-3 bg-[#080d26] border border-blue-500/30 rounded-xl space-y-1">
                           <div className="font-bold text-blue-300 flex items-center gap-1.5">
-                            <FileCheck size={14} /> EddiesPDF Client-Side CTP
+                            <FileCheck size={14} /> ePOG PrepressPDF Client-Side CTP
                           </div>
                           <p className="text-[11px] text-gray-300">
                             100% in-browser private PDF saddle-stitch booklet imposition, 3mm bleeds, printer crop marks, and 300 DPI image resampling.
@@ -862,7 +873,7 @@ export default function FrontViewPreviewPanel({
 
                         <div className="p-3 bg-[#080d26] border border-cyan-500/30 rounded-xl space-y-1">
                           <div className="font-bold text-cyan-300 flex items-center gap-1.5">
-                            <Sliders size={14} /> Vendoprint 24/7 Kiosks (&lt;60s)
+                            <Sliders size={14} /> ePOG AutoKiosk 24/7 Kiosks (&lt;60s)
                           </div>
                           <p className="text-[11px] text-gray-300">
                             Patented automated self-service kiosks with smart slot-sorting, servo-locked privacy bays, UPI QR payment, and auto-purge file security.
@@ -871,16 +882,16 @@ export default function FrontViewPreviewPanel({
 
                         <div className="p-3 bg-[#080d26] border border-amber-500/30 rounded-xl space-y-1">
                           <div className="font-bold text-amber-300 flex items-center gap-1.5">
-                            <BookOpen size={14} /> Printo &amp; Ola Colour Hubs
+                            <BookOpen size={14} /> ePOG Hub &amp; ePOG EduPrint Hubs
                           </div>
                           <p className="text-[11px] text-gray-300">
-                            Gold foil thesis binding, corporate hampers, acrylic fine art, "Hire a Designer (₹299)", and Ola Colour educational printables.
+                            Gold foil thesis binding, corporate hampers, acrylic fine art, "Hire a Designer (₹299)", and ePOG EduPrint educational printables.
                           </p>
                         </div>
                       </div>
 
                       <div className="flex items-center justify-between pt-2 border-t border-[#1b2554] text-xs">
-                        <span className="text-gray-400 text-[11px]">Integrated with in-house Canon imagePRESS C810 digital press, Duplo auto slitter, DTF curing shakers, Vendoprint kiosks, and Printo hubs.</span>
+                        <span className="text-gray-400 text-[11px]">Integrated with in-house Canon imagePRESS C810 digital press, Duplo auto slitter, DTF curing shakers, ePOG AutoKiosk kiosks, and ePOG Hub hubs.</span>
                         <button
                           onClick={() => onOpenWorkspace("printing_hub")}
                           className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-md shadow-cyan-500/20 active:scale-95"
@@ -921,11 +932,11 @@ export default function FrontViewPreviewPanel({
 
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <button
-                      onClick={() => onOpenWorkspace("qrseprint")}
+                      onClick={() => onOpenWorkspace("epog_qrprint")}
                       className="p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-left hover:scale-105 transition-all"
                     >
                       <QrCode size={18} className="text-cyan-300 mb-1" />
-                      <div className="font-bold text-white">QR Se Print</div>
+                      <div className="font-bold text-white">ePOG QR-Print</div>
                       <div className="text-[10px] text-gray-400">Upload PDF Now</div>
                     </button>
 
@@ -994,7 +1005,7 @@ export default function FrontViewPreviewPanel({
 
                   <div className="grid grid-cols-2 gap-3 my-4">
                     <div
-                      onClick={() => onOpenWorkspace("qrseprint")}
+                      onClick={() => onOpenWorkspace("epog_qrprint")}
                       className="bg-[#0e1642] border-2 border-cyan-400 p-4 rounded-2xl text-center cursor-pointer hover:bg-cyan-500/20 transition-all flex flex-col items-center justify-center gap-2 shadow-lg"
                     >
                       <QrCode size={32} className="text-cyan-300" />
