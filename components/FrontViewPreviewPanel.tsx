@@ -46,6 +46,7 @@ export default function FrontViewPreviewPanel({
 
   const previewModules = [
     { key: "front_grid", roleKey: "saas_hub", label: "🎛️ ePOG OS Desktop Grid", desc: "Front View Modules Matrix & Hardware Spooler" },
+    { key: "estamp_preview", roleKey: "estamp_govt", label: "📜 ePOG e-Stamp & Govt Business", desc: "CRA Non-Judicial Certificates, UIN Verification & e-Court Fees" },
     { key: "qr_kiosk", roleKey: "demo_station", label: "🖨️ ePOG Demo Print Station", desc: "Walk-Up QR, Smart Color Auto-Detect, PIN Release & Telemetry" },
     { key: "printing_hub", roleKey: "printing_hub", label: "🖨️ ThePrintingHub Commercial Web-to-Print", desc: "Dynamic Price Calculator, 300 DPI Preflight, 3D Mockup Studio & Instant On-Spot Production" },
     { key: "partner_installer", roleKey: "partner_installer", label: "📦 Partner Self-Install Package", desc: "Zero-Touch Drivers, Unattended PowerShell, mTLS Vault & Certificates" },

@@ -50,6 +50,7 @@ import { CustomerPhoneLoginPrint } from "./components/CustomerPhoneLoginPrint";
 import { EpogPressHubSuite } from "./components/epog_press/EpogPressHubSuite";
 import { EPOGDemoStation } from "./components/epog_station/ePOGDemoStation";
 import { TempCacheAndLogHub } from "./components/TempCacheAndLogHub";
+import { EpogEstampGovernmentHub } from "./components/epog_estamp/EpogEstampGovernmentHub";
 
 
 
@@ -1779,7 +1780,7 @@ function AdminPanel() {
 // ---------------------------------------------------------------------------
 export default function App() {
   const [activeRole, setActiveRole] = useState<
-    "saas_hub" | "demo_station" | "cache_memory" | "epogkidz" | "epog_press" | "printing_hub" | "merch_pod" | "suvidha_kendra" | "quantum_computing" | "partner_installer" | "govt_schemes" | "front_page_creator" | "spreadsheet_db" | "filling_form" | "epog_qrprint" | "customer" | "kyc_hub" | "digipay" | "payment_gateway" | "partner" | "agent" | "admin" | "sop_monitor" | "vehicle_parking_qr" | "settings"
+    "saas_hub" | "estamp_govt" | "demo_station" | "cache_memory" | "epogkidz" | "epog_press" | "printing_hub" | "merch_pod" | "suvidha_kendra" | "quantum_computing" | "partner_installer" | "govt_schemes" | "front_page_creator" | "spreadsheet_db" | "filling_form" | "epog_qrprint" | "customer" | "kyc_hub" | "digipay" | "payment_gateway" | "partner" | "agent" | "admin" | "sop_monitor" | "vehicle_parking_qr" | "settings"
   >("saas_hub");
   const [viewLayout, setViewLayout] = useState<"grid_in_front" | "workspace_in_front" | "split_view">("grid_in_front");
   const [currentLang, setCurrentLang] = useState<string>("en");
@@ -1890,6 +1891,7 @@ export default function App() {
     { pid: "PID-119", key: "epog_press", name: "ePOG BrandPress Fogra 39 Color Daemon", port: "ICC Engine", status: "Active", cpu: "0.8%", memory: "31 MB", event: "Bleed & Pre-flight pipeline online" },
     { pid: "PID-120", key: "demo_station", name: "ePOG Demo Station Cloud Daemon", port: "IPP / WSS", status: "Active", cpu: "0.7%", memory: "27 MB", event: "Walk-up PIN & auto-color spooler online" },
     { pid: "PID-121", key: "cache_memory", name: "Ephemeral File Cache & Print Log", port: "RAM / CacheAPI", status: "Active", cpu: "0.3%", memory: "Volatile", event: "Temp hold for images/docs/PDFs & 4-field log" },
+    { pid: "PID-122", key: "estamp_govt", name: "CRA e-Stamping & C-SDAS Gateway", port: "CRA / HSM", status: "Active", cpu: "0.5%", memory: "24 MB", event: "22 states treasury & 20-digit UIN signer online" },
   ], []);
 
   // Global Quick Launch Modals
@@ -1900,6 +1902,7 @@ export default function App() {
 
   const roles = [
     { key: "saas_hub", label: "🏭 Hardware & SaaS Hub", icon: Cpu },
+    { key: "estamp_govt", label: "📜 ePOG e-Stamp & Govt Business", icon: Stamp },
     { key: "demo_station", label: "🖨️ ePOG Instant Demo Print Station", icon: QrCode },
     { key: "cache_memory", label: "💾 Temp File Cache & Minimal Print Log", icon: Database },
     { key: "epog_press", label: "📇 ePOG BrandPress Commercial Print & Merch Suite", icon: Sparkles },
@@ -2032,6 +2035,15 @@ export default function App() {
                 ...prev,
               ]);
             }}
+          />
+        </div>
+      )}
+      {activeRole === "estamp_govt" && (
+        <div className="max-w-7xl mx-auto">
+          <EpogEstampGovernmentHub
+            onSpoolJob={(job) => setJobs((prev) => [job, ...prev])}
+            onClose={() => setViewLayout("grid_in_front")}
+            currentLang={currentLang}
           />
         </div>
       )}

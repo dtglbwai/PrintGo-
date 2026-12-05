@@ -6,7 +6,7 @@ import {
   LayoutGrid, Grid, ArrowUpRight, Volume2, Printer, Fingerprint, Camera,
   RefreshCw, Sliders, X, Wifi, Server, Activity, BarChart3, Lock, Check,
   IndianRupee, Download, Upload, Copy, Share2, HelpCircle, Settings, Save, Key, ClipboardCheck, Car, Smartphone, Atom, Boxes,
-  MapPin, BookOpen, Hash, FileCheck
+  MapPin, BookOpen, Hash, FileCheck, Stamp
 } from "lucide-react";
 import { playIndianLanguageVoiceAnnouncement, getTranslation } from "../data/languages";
 
@@ -46,6 +46,35 @@ export interface ModuleTile {
 }
 
 export const MODULE_TILES: ModuleTile[] = [
+  {
+    key: "estamp_govt",
+    title: "ePOG e-Stamp & Government Business",
+    subtitle: "Central Record Keeping Agency (CRA) • Online Verification • e-Court Fees • SRO Deeds",
+    description: "Official non-judicial e-Stamping and citizen e-governance desk: generate authentic 20-digit UIN stamp certificates with green guilloche border, online verification, e-Court fee receipts, SRO property e-registration appointments, and ACC counter float management.",
+    icon: Stamp,
+    iconBg: "from-emerald-500 via-teal-500 to-cyan-600",
+    borderColor: "border-emerald-500/50 hover:border-emerald-400",
+    glowColor: "shadow-emerald-500/20",
+    badge: "CRA e-STAMPING & e-COURT",
+    category: "gov",
+    stats: "22 States Online • 20-Digit UIN • SRO Token",
+    actionText: "Launch e-Stamp & Govt Desk",
+    highlights: ["Non-Judicial Stamp Certificates", "Online UIN Authenticity Check", "e-Court Fee & Bar Welfare", "ACC Counter Float & Ledger"],
+    systemStatus: {
+      state: "online",
+      label: "C-SDAS CRA GATEWAY READY",
+      ping: "All 22 States Online",
+      subtext: "Treasury reconciliation & HSM signer active",
+    },
+    guiMetrics: {
+      metric1: { label: "Stamp Types", value: "8 Standard Articles" },
+      metric2: { label: "Verification", value: "Instant 24x7 CRA" },
+    },
+    quickActions: [
+      { id: "issue_stamp", label: "Issue e-Stamp", icon: Stamp, accent: "text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20" },
+      { id: "verify_stamp", label: "Verify UIN", icon: Search, accent: "text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20" },
+    ],
+  },
   {
     key: "demo_station",
     title: "ePOG Instant Cloud Print Demo Station",

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Printer, Landmark, CreditCard, BookOpen, Layers, FileText, Shirt, 
-  Wallet, Store, Settings, Home, ChevronLeft, ChevronRight, Sparkles, QrCode, Database
+  Wallet, Store, Settings, Home, ChevronLeft, ChevronRight, Sparkles, QrCode, Database, Stamp
 } from 'lucide-react';
 import { EpogLogo } from './EpogLogo';
 
@@ -17,6 +17,7 @@ export interface HeaderProps {
 
 const MENU_ITEMS = [
   { id: 'home', label: 'Explore', icon: Home, color: '#22d3ee', roleKey: 'customer', tag: 'All' },
+  { id: 'estamp_govt', label: 'e-Stamp & Govt', icon: Stamp, color: '#10b981', roleKey: 'estamp_govt' },
   { id: 'demo_station', label: 'Demo Station', icon: QrCode, color: '#10b981', roleKey: 'demo_station' },
   { id: 'cache_memory', label: 'Temp Cache & Log', icon: Database, color: '#38bdf8', roleKey: 'cache_memory' },
   { id: 'epog_press', label: 'ePOG BrandPress', icon: Sparkles, color: '#06b6d4', roleKey: 'epog_press' },
